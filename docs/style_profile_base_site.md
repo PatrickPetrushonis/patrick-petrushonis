@@ -157,11 +157,11 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon`, `.social-github`, `.social-linkedin` | Brand bar |
 | `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
-| `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects` | Themed |
+| `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_projects` | `.project__item`, `.project__link`, `.project__image`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
-| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__small--alt` | Layout only |
+| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 

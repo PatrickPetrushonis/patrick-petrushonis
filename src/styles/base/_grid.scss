@@ -12,10 +12,6 @@
   flex-wrap: wrap;
 }
 
-.flex__small--alt {
-  align-items: stretch;
-}
-
 // Shared by every column class, independent of class order in markup.
 %flex-item {
   flex: 1 1 100%;

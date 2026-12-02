@@ -22,3 +22,8 @@
 
 .section__rule--about { @include rule-icon('about'); }
 .section__rule--projects { @include rule-icon('projects'); }
+
+// Modifier for a .flex-content row: its columns stretch to the row height.
+.flex__small--alt {
+  align-items: stretch;
+}
