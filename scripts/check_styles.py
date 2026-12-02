@@ -39,6 +39,10 @@ STACK = ''
 # Core minimums for the roles every profile defines (guide 3.5.1); a profile may add roles.
 CORE_MIN = {'text': 4.5, 'text-muted': 4.5, 'link': 4.5, 'focus': 3.0, 'border-strong': 3.0,
             'fill-strong': 3.0, 'border': None, 'border-subtle': None}
+# Tokens every profile defines (guide 2.2.1); rule 2.1.1 does not report them as unused.
+CORE_TOKENS = {'color-map', 'small-screen', 'medium-screen', 'large-screen', 'font-family',
+               'space-xs', 'space-sm', 'space-md', 'space-lg', 'transition', 'grid-columns',
+               'grid-gutter'}
 SCRIPT_EXT = ('.ts', '.tsx', '.js', '.jsx', '.mjs')
 PROFILE_MARKERS = ('## 1.1 Layout', '## 2.2 Token reference', '## 3.2 Roles', '**3.5.1**',
                    '## 12.2 Script-affected selectors', '## 12.3 Components and hooks',
@@ -481,7 +485,7 @@ def check_tokens_and_roles(p, rep):
             rep.count('3.3.1')
             if role not in p.roles['light']:
                 rep.error('3.3.1', f'{p.rel(f)}: theme({role}) has no definition in _themes.scss')
-    for role in sorted(set(p.roles['light']) - used_roles):
+    for role in sorted(set(p.roles['light']) - used_roles - set(CORE_MIN)):
         rep.warn('3.3.1', f'role --{role} is defined but never read with theme()')
     for theme in ('light', 'dark'):
         for role in p.roles[theme]:
@@ -510,7 +514,7 @@ def check_tokens_and_roles(p, rep):
     outside = '\n'.join(t for f, t in p.code.items() if f != p.variables_file)
     for v in sorted(variables):
         rep.count('2.1.1')
-        if not re.search(r'\$' + re.escape(v) + r'\b', outside):
+        if v not in CORE_TOKENS and not re.search(r'\$' + re.escape(v) + r'\b', outside):
             rep.warn('2.1.1', f'${v} is defined in _variables.scss but never used')
     for f, t in p.code.items():
         for name in re.findall(r'(?:^|\s)\$([\w-]+)\s*:', t):
@@ -1213,6 +1217,19 @@ def self_test():
         root = build_tree(work, 'exempt-other')
         edit_file(root, ('replace', T, '  --focus: #{color(primary, light)};', '  --focus: #{color(gray, dark)};'))
         report('3.5.1' in check(root).hit(), '[3.5.1] another dark role below its threshold is reported')
+        root = build_tree(work, 'token-core')
+        edit_file(root, ('append', V, '$space-lg: 44px;\n'))
+        report('2.1.1' not in check(root).hit(), '[2.1.1] an unused token every profile defines (2.2.1) is not reported')
+        root = build_tree(work, 'token-other')
+        edit_file(root, ('append', V, '$unused-gap: 33px;\n'))
+        report('2.1.1' in check(root).hit(), '[2.1.1] any other unused token is still reported')
+        root = build_tree(work, 'role-core')
+        edit_file(root, ('replace', W, 'theme(border)', 'theme(text-muted)'))
+        report('3.3.1' not in check(root).hit(), '[3.3.1] an unread role every profile defines (3.2.1) is not reported')
+        root = build_tree(work, 'role-other')
+        edit_file(root, ('replace', T, "  --surface: #{color(gray, light)};", "  --surface: #{color(gray, light)};\n  --extra: #{color(gray, mild)};"))
+        edit_file(root, ('replace', T, "  --surface: #{color(gray, jet)};", "  --surface: #{color(gray, jet)};\n  --extra: #{color(gray, mild)};"))
+        report('3.3.1' in check(root).hit(), '[3.3.1] any other unread role is still reported')
 
         root = build_tree(work, 'prefix')
         edit_file(root, ('replace', X, '`widget__note widget__note--${tone}`', "'widget__note'"))
