@@ -1,5 +1,17 @@
 @use '../utilities' as *;
 
+@mixin social-icon($name) {
+  background-image: url('/app/img/logo-' + $name + '.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: block;
+  height: 22px;
+  width: 22px;
+
+  @include lift-on-hover;
+}
+
 .footer-container {
   position: absolute;
   bottom: 0;

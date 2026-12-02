@@ -19,7 +19,7 @@ src/styles/
 │   ├── _index.scss           forwards functions, mixins, variables
 │   ├── _variables.scss       every token
 │   ├── _functions.scss       color(), theme()
-│   ├── _mixins.scss          breakpoint(), lift-on-hover, social-icon(), rule-icon()
+│   ├── _mixins.scss          breakpoint(), lift-on-hover
 │   ├── _themes.scss          emits the theme custom properties
 │   └── _helpers.scss         single-purpose utility classes
 ├── base/
@@ -92,10 +92,10 @@ Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. Th
 
 ## 4.3 Image mixins
 
-| Mixin | Path built |
-|---|---|
-| `social-icon` | `/app/img/logo-<name>.svg` |
-| `rule-icon` | `/app/img/rule-<name>.svg` |
+| Mixin | Defined in | Path built |
+|---|---|---|
+| `social-icon` | `components/_footer` | `/app/img/logo-<name>.svg` |
+| `rule-icon` | `components/_sections` | `/app/img/rule-<name>.svg` |
 
 ## 7.1 Rows outside the grid
 
