@@ -733,7 +733,7 @@ def check_classes_and_comments(p, rep):
     used = in_attribute | in_literal
     rules = {c for f in p.scss for c in p.classes_in(f)}
     n = re.search(r'\$grid-columns\s*:\s*(\d+)', p.code.get(p.variables_file, ''))
-    generated = {f'flex__{k}--{i}' for k in ('small', 'large') for i in range(1, int(n.group(1)) + 1)} if n else set()
+    generated = {f'flex__{k}--{i}' for k in ('small', 'large', 'wide') for i in range(1, int(n.group(1)) + 1)} if n else set()
     helpers = set(re.findall(r'\.([A-Za-z_][\w-]*)', p.code.get(p.helpers_file, '')))
     helpers |= {f'{a}-{s}-0' for a in ('marg', 'pad') for s in ('top', 'right', 'bottom', 'left')}
     for c in sorted(rules - generated):
