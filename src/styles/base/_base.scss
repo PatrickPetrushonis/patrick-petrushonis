@@ -65,8 +65,8 @@ a {
   }
 }
 
-// Keyboard focus. Header and footer override the color because they
-// sit on the dark brand bars in both themes.
+// Keyboard focus. A component on a fixed-appearance brand bar overrides the
+// color because the bar is dark in both themes.
 :focus-visible {
   outline: 2px solid theme(focus);
   outline-offset: 2px;
