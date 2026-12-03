@@ -162,7 +162,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_about` | `.about__portrait` | Themed |
 | `_projects` | `.project__item`, `.project__link`, `.project__image`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
-| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N` | Layout only |
+| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 

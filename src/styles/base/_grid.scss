@@ -40,3 +40,16 @@
     }
   }
 }
+
+// Columns from $medium-screen up. Emitted after the large set so a
+// wide class wins when an element carries both.
+@for $i from 1 through $grid-columns {
+  .flex__wide--#{$i} {
+    @extend %flex-item;
+
+    @include breakpoint($medium-screen) {
+      flex: 1 1 grid-basis($i);
+      padding: 0 $space-sm;
+    }
+  }
+}
