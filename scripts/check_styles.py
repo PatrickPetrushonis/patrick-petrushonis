@@ -325,6 +325,14 @@ class Project:
             for role, g, tone in re.findall(
                     r'--([\w-]+)\s*:\s*#\{color\(\s*(\w+)\s*,\s*(\w+)\s*\)\}', body or ''):
                 roles[theme][role] = (g, tone)
+        # Site roles: entries of the form `role group tone` in $site-roles-<theme> (_variables.scss).
+        variables = self.code.get(self.variables_file, '')
+        for theme in roles:
+            match = re.search(r'\$site-roles-' + theme + r'\s*:\s*\(([^;]*)\)\s*;', variables)
+            for entry in (match.group(1).split(',') if match else []):
+                parts = entry.split()
+                if len(parts) == 3:
+                    roles[theme][parts[0]] = (parts[1], parts[2])
         return roles
 
     def variables(self):
@@ -951,7 +959,7 @@ FIXTURE = {
     'styles/utilities/_variables.scss': (
         "$color-map: (\n  primary: (\n    light: #009bff,\n    mild: #006cb2,\n    mid: #005d99,\n    dark: #002e4c\n  ),\n"
         "  gray: (\n    light: #f5f5f5,\n    mild: #bdbdbd,\n    mid: #616161,\n    dark: #424242,\n    jet: #212121\n  )\n);\n\n"
-        "$small-screen: 768px;\n$space-sm: 11px;\n$space-md: 22px;\n$transition: all 0.3s ease-out;\n"),
+        "$small-screen: 768px;\n$space-sm: 11px;\n$space-md: 22px;\n$transition: all 0.3s ease-out;\n$site-roles-light: ();\n$site-roles-dark: ();\n"),
     'styles/utilities/_functions.scss': (
         "@use 'variables' as *;\n@use 'sass:map';\n\n@function color($color, $tone: 'light') {\n"
         "  @return map.get(map.get($color-map, $color), $tone);\n}\n\n@function theme($role) {\n  @return var(--#{$role});\n}\n"),
@@ -959,14 +967,14 @@ FIXTURE = {
         "@use 'variables' as *;\n\n@mixin breakpoint($point) {\n  @media screen and (min-width: $point) { @content; }\n}\n\n"
         "@mixin lift-on-hover {\n  transition: $transition;\n\n  &:hover { transform: translateY(-4px); }\n}\n"),
     'styles/utilities/_themes.scss': (
-        "@use 'functions' as *;\n\n@mixin theme-light {\n  --border: #{color(gray, mid)};\n  --border-strong: #{color(gray, mid)};\n"
+        "@use 'functions' as *;\n@use 'variables' as *;\n\n@mixin theme-light {\n  --border: #{color(gray, mid)};\n  --border-strong: #{color(gray, mid)};\n"
         "  --border-subtle: #{color(gray, mild)};\n  --fill-strong: #{color(gray, jet)};\n  --focus: #{color(primary, mild)};\n"
         "  --link: #{color(primary, mild)};\n  --surface: #{color(gray, light)};\n  --text: #{color(gray, jet)};\n"
-        "  --text-muted: #{color(gray, mid)};\n  color-scheme: light;\n}\n\n"
+        "  --text-muted: #{color(gray, mid)};\n\n  @each $role, $group, $tone in $site-roles-light {\n    --#{$role}: #{color($group, $tone)};\n  }\n\n  color-scheme: light;\n}\n\n"
         "@mixin theme-dark {\n  --border: #{color(gray, mid)};\n  --border-strong: #{color(gray, mild)};\n"
         "  --border-subtle: #{color(gray, dark)};\n  --fill-strong: #{color(gray, mild)};\n  --focus: #{color(primary, light)};\n"
         "  --link: #{color(primary, light)};\n  --surface: #{color(gray, jet)};\n  --text: #{color(gray, light)};\n"
-        "  --text-muted: #{color(gray, mild)};\n  color-scheme: dark;\n}\n\n:root { @include theme-light; }\n\n"
+        "  --text-muted: #{color(gray, mild)};\n\n  @each $role, $group, $tone in $site-roles-dark {\n    --#{$role}: #{color($group, $tone)};\n  }\n\n  color-scheme: dark;\n}\n\n:root { @include theme-light; }\n\n"
         ":root[data-theme='dark'] { @include theme-dark; }\n\n@media (prefers-color-scheme: dark) {\n"
         "  :root:not([data-theme]) { @include theme-dark; }\n}\n"),
     'styles/utilities/_helpers.scss': (
@@ -1061,6 +1069,11 @@ CASES = [
     ('calc without interpolation', '14.8', [('append', W, "\n.widget__a {\n  width: calc(100% - $space-sm);\n}\n")]),
     ('long line', '14.9', [('append', W, '// ' + 'x' * 120 + '\n')]),
     ('unbalanced braces', 'syntax', [('append', W, "\n.widget__a {\n")]),
+    ('site role in one theme only', '3.3.1',
+     [('replace', V, '$site-roles-light: ();', '$site-roles-light: (alert gray dark);')]),
+    ('site role missing from the profile', '15.7',
+     [('replace', V, '$site-roles-light: ();', '$site-roles-light: (alert gray dark);'),
+      ('replace', V, '$site-roles-dark: ();', '$site-roles-dark: (alert gray light);')]),
 ]
 
 
@@ -1076,6 +1089,7 @@ _index.scss _variables.scss _functions.scss _mixins.scss _themes.scss _helpers.s
 | Breakpoints | `$small-screen` 768px |
 | Spacing | `$space-sm` 11px, `$space-md` 22px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark` |
 
 ## 3.2 Roles
 

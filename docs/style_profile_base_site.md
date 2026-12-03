@@ -39,6 +39,7 @@ None. This is the reference site for other profiles.
 | Group | Tokens |
 |---|---|
 | Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |

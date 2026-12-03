@@ -16,6 +16,11 @@ $color-map: (
   )
 );
 
+// Site roles: theme roles beyond the core nine, one `role group tone`
+// entry each. _themes.scss emits a custom property per entry in both themes.
+$site-roles-light: ();
+$site-roles-dark: ();
+
 // Media query lower bounds (mobile first)
 $small-screen: 768px;
 $medium-screen: 1024px;

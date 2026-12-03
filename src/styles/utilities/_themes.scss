@@ -1,4 +1,5 @@
 @use 'functions' as *;
+@use 'variables' as *;
 
 // Theme roles. Every theme-dependent color in the stylesheets is read
 // through theme(<role>) from these custom properties.
@@ -17,6 +18,12 @@
   --surface: #{color(gray, light)};
   --text: #{color(gray, jet)};
   --text-muted: #{color(gray, mid)};
+
+  // Site roles (_variables.scss).
+  @each $role, $group, $tone in $site-roles-light {
+    --#{$role}: #{color($group, $tone)};
+  }
+
   color-scheme: light;
 }
 
@@ -30,6 +37,12 @@
   --surface: #{color(gray, jet)};
   --text: #{color(gray, light)};
   --text-muted: #{color(gray, mild)};
+
+  // Site roles (_variables.scss).
+  @each $role, $group, $tone in $site-roles-dark {
+    --#{$role}: #{color($group, $tone)};
+  }
+
   color-scheme: dark;
 }
 
