@@ -547,6 +547,16 @@ def check_tokens_and_roles(p, rep):
                 rep.error('3.4.2', f'theme storage key differs between {THEME_KEY_FILES[0]} and {THEME_KEY_FILES[1]}')
 
 
+def text_shadow_files():
+    """Files the profile's 15.9 `text-shadow files` row lists (rule 9.1.4)."""
+    import sys
+    argv = sys.argv
+    if '--profile' not in argv or argv.index('--profile') + 1 >= len(argv):
+        return set()
+    row = re.search(r'^\|\s*`text-shadow files`\s*\|(.*)\|\s*$', open(argv[argv.index('--profile') + 1]).read(), re.M)
+    return set(re.findall(r'`([^`]+)`', row.group(1))) if row else set()
+
+
 def check_forbidden(p, rep):
     """Rules 3.1.3, 3.3.4, 5.1.2, 5.1.3, 5.3.1, 5.4.4, 6.2, 6.5, 9.1.4."""
     for f, t in p.code.items():
@@ -586,7 +596,7 @@ def check_forbidden(p, rep):
         if re.search(r'@extend\s+\.', t):
             rep.error('5.4.4', f'{r}: @extend of a class; extend a placeholder')
         rep.count('9.1.4')
-        if 'text-shadow' in t:
+        if 'text-shadow' in t and r not in text_shadow_files():
             rep.error('9.1.4', f'{r}: text-shadow')
 
 
