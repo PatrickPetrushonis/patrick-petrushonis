@@ -24,3 +24,5 @@ pnpm-debug.log*
 
 # VS Code setting folder
 .vscode/
+.env.*
+!.env.example
