@@ -26,3 +26,4 @@ pnpm-debug.log*
 .vscode/
 .env.*
 !.env.example
+*.log
