@@ -367,7 +367,7 @@ class Project:
     def classes_in(self, f):
         """Every class name that appears in a selector in one file."""
         t = re.sub(r'url\([^)]*\)', '', self.code[f])
-        t = re.sub(r'\b(?:map|math|list|string|meta)\.[\w-]+', '', t)
+        t = re.sub(r'\b(?:color|map|math|list|selector|string|meta)\.[\w-]+', '', t)
         return {c for c in re.findall(r'\.([A-Za-z_][\w-]*)', t) if not c.endswith('-')}
 
     def top_classes(self, f):
@@ -385,6 +385,17 @@ def check_preconditions(root, rep):
     if not os.path.isdir(os.path.join(root, 'styles')):
         sys.exit(f'ERROR: [1.1.1] {root}/styles does not exist; pass the src directory as the first argument')
     rep.count('1.1.1')
+
+
+def add_token_partials(p, loaded):
+    """Adds to `loaded` each `_<name>-tokens.scss` that its loaded sibling `_<name>.scss` loads by bare name."""
+    for f in sorted(loaded):
+        if f in p.code:
+            d, n = os.path.split(f)
+            name = n[1:-len('.scss')]
+            tokens = os.path.join(d, f'_{name}-tokens.scss')
+            if tokens in p.code and re.search(r"@use\s+'" + re.escape(f'{name}-tokens') + "'", p.code[f]):
+                loaded.add(tokens)
 
 
 def check_syntax_and_modules(p, rep):
@@ -436,6 +447,7 @@ def check_syntax_and_modules(p, rep):
         for u in uses:
             d, n = os.path.split(os.path.normpath(os.path.join(p.styles, u)))
             loaded.add(os.path.join(d, '_' + n + '.scss'))
+        add_token_partials(p, loaded)
         support = {'_functions.scss', '_mixins.scss', '_variables.scss', '_index.scss'}
         for f in p.scss:
             if f != p.main_file and os.path.basename(f) not in support:
@@ -459,6 +471,49 @@ def check_syntax_and_modules(p, rep):
         forwarded = sorted(re.findall(r"@forward\s+'([^']+)'", p.raw[index]))
         if forwarded != ['functions', 'mixins', 'variables']:
             rep.error('1.2.5', f'utilities/_index.scss forwards {forwarded}; expected functions, mixins, variables')
+
+
+QUALIFIED_VARIABLE = re.compile(r'\b([A-Za-z_][\w-]*)\.\$([\w-]+)')
+
+
+def resolve_module(p, frm, path):
+    """The scss file that a @use or @forward path in file `frm` names; None for a sass: module or a missing file."""
+    if path.startswith('sass:'):
+        return None
+    base = os.path.normpath(os.path.join(os.path.dirname(frm), path))
+    d, n = os.path.split(base)
+    for c in (base + '.scss', os.path.join(d, '_' + n + '.scss'), os.path.join(base, '_index.scss')):
+        if c in p.code:
+            return c
+    return None
+
+
+def defined_variables(p, f, seen=None):
+    """Names that the module in file `f` defines with `$name:`, including those of the modules it forwards."""
+    seen = seen if seen is not None else set()
+    if f in seen:
+        return set()
+    seen.add(f)
+    names = set(re.findall(r'^\s*\$([\w-]+)\s*:', p.code[f], re.M))
+    for path in re.findall(r"@forward\s+'([^']+)'", p.code[f]):
+        target = resolve_module(p, f, path)
+        if target:
+            names |= defined_variables(p, target, seen)
+    return names
+
+
+def undefined_qualified(p, f):
+    """Messages for each `namespace.$name` in file `f` that the namespace's module does not define (rule 2.1.1)."""
+    t = p.code[f]
+    modules = {}
+    for path, alias in re.findall(r"@use\s+'([^']+)'(?:\s+as\s+([\w*-]+))?", t):
+        modules[alias or os.path.basename(path).lstrip('_')] = path
+    found = []
+    for ns, v in sorted(set(QUALIFIED_VARIABLE.findall(t))):
+        target = resolve_module(p, f, modules[ns]) if ns in modules else None
+        if target and v not in defined_variables(p, target):
+            found.append(f'{p.rel(f)}: {ns}.${v} is not defined in {p.rel(target)}')
+    return found
 
 
 def check_tokens_and_roles(p, rep):
@@ -515,10 +570,13 @@ def check_tokens_and_roles(p, rep):
     for f, t in p.code.items():
         local = (set(re.findall(r'\$([\w-]+)\s*:', t)) | set(re.findall(r'[(,]\s*\$([\w-]+)', t))
                  | set(re.findall(r'@(?:for|each)\s+\$([\w-]+)', t)))
-        for v in set(re.findall(r'\$([\w-]+)', t)):
+        for v in set(re.findall(r'\$([\w-]+)', QUALIFIED_VARIABLE.sub('', t))):
             rep.count('2.1.1')
             if v not in variables and v not in local:
                 rep.error('2.1.1', f'{p.rel(f)}: ${v} is not defined')
+        for message in undefined_qualified(p, f):
+            rep.count('2.1.1')
+            rep.error('2.1.1', message)
     outside = '\n'.join(t for f, t in p.code.items() if f != p.variables_file)
     for v in sorted(variables):
         rep.count('2.1.1')
@@ -555,6 +613,12 @@ def text_shadow_files():
         return set()
     row = re.search(r'^\|\s*`text-shadow files`\s*\|(.*)\|\s*$', open(argv[argv.index('--profile') + 1]).read(), re.M)
     return set(re.findall(r'`([^`]+)`', row.group(1))) if row else set()
+
+
+def without_token_shadow(t):
+    """Text without the two forms that hold no shadow: `text-shadow: namespace.$name;` and a text-shadow token set to null."""
+    t = re.sub(r'text-shadow\s*:\s*[A-Za-z_][\w-]*\.\$[\w-]+\s*;', '', t)
+    return re.sub(r'^\s*\$[\w-]*text-shadow[\w-]*\s*:\s*null\s*;', '', t, flags=re.M)
 
 
 def check_forbidden(p, rep):
@@ -596,7 +660,7 @@ def check_forbidden(p, rep):
         if re.search(r'@extend\s+\.', t):
             rep.error('5.4.4', f'{r}: @extend of a class; extend a placeholder')
         rep.count('9.1.4')
-        if 'text-shadow' in t and r not in text_shadow_files():
+        if 'text-shadow' in without_token_shadow(t) and r not in text_shadow_files():
             rep.error('9.1.4', f'{r}: text-shadow')
 
 
@@ -1018,6 +1082,8 @@ V = 'styles/utilities/_variables.scss'
 T = 'styles/utilities/_themes.scss'
 M = 'styles/main.scss'
 X = 'components/Widget.tsx'
+WT = 'styles/components/_widget-tokens.scss'
+TOKEN_USE = ('replace', W, "@use '../utilities' as *;\n", "@use '../utilities' as *;\n@use 'widget-tokens' as tokens;\n")
 CASES = [
     ('missing themes file', '1.1.1', [('delete', T)]),
     ('duplicate @use', '1.2.1', [('replace', M, "@use 'components/widget';", "@use 'components/widget';\n@use 'components/widget';")]),
@@ -1078,6 +1144,11 @@ CASES = [
     ('uppercase hex', '14.7', [('replace', V, '#f5f5f5', '#F5F5F5')]),
     ('calc without interpolation', '14.8', [('append', W, "\n.widget__a {\n  width: calc(100% - $space-sm);\n}\n")]),
     ('long line', '14.9', [('append', W, '// ' + 'x' * 120 + '\n')]),
+    ('tokens partial no sibling loads', '1.2.8', [('create', 'styles/components/_orphan-tokens.scss', "@use '../utilities' as *;\n\n$x: null;\n")]),
+    ('undefined namespaced variable', '2.1.1', [('create', WT, "@use '../utilities' as *;\n\n$pad: 22px;\n"), TOKEN_USE,
+                                                ('append', W, "\n.widget__a {\n  padding: tokens.$nope;\n}\n")]),
+    ('text-shadow value in a tokens partial', '9.1.4', [('create', WT, "@use '../utilities' as *;\n\n$text-shadow: 0 0 1px theme(text);\n"), TOKEN_USE,
+                                                         ('append', W, "\n.widget__a {\n  text-shadow: tokens.$text-shadow;\n}\n")]),
     ('unbalanced braces', 'syntax', [('append', W, "\n.widget__a {\n")]),
     ('site role in one theme only', '3.3.1',
      [('replace', V, '$site-roles-light: ();', '$site-roles-light: (alert gray dark);')]),
@@ -1254,6 +1325,22 @@ def self_test():
         edit_file(root, ('replace', T, "  --surface: #{color(gray, light)};", "  --surface: #{color(gray, light)};\n  --extra: #{color(gray, mild)};"))
         edit_file(root, ('replace', T, "  --surface: #{color(gray, jet)};", "  --surface: #{color(gray, jet)};\n  --extra: #{color(gray, mild)};"))
         report('3.3.1' in check(root).hit(), '[3.3.1] any other unread role is still reported')
+
+        root = build_tree(work, 'token-partial')
+        for edit in (('create', WT, "@use '../utilities' as *;\n\n// Widget values.\n$pad: 22px;\n"), TOKEN_USE,
+                     ('replace', W, "  padding: $space-md;\n  transition", "  padding: tokens.$pad;\n  transition")):
+            edit_file(root, edit)
+        hit = check(root).hit()
+        report('1.2.8' not in hit and '2.1.1' not in hit,
+               '[1.2.8] [2.1.1] a tokens partial that its sibling loads, and its namespaced variables, are accepted')
+        root = build_tree(work, 'token-null-shadow')
+        for edit in (('create', WT, "@use '../utilities' as *;\n\n$text-shadow: null;\n"), TOKEN_USE,
+                     ('append', W, "\n.widget__a {\n  text-shadow: tokens.$text-shadow;\n}\n")):
+            edit_file(root, edit)
+        report('9.1.4' not in check(root).hit(), '[9.1.4] text-shadow set from a null token is not reported')
+        root = build_tree(work, 'color-call')
+        edit_file(root, ('append', V, "$tint: color.change(color(gray, light), $alpha: 0.5);\n"))
+        report(not any('.change ' in w for w in check(root).warnings), '[4.1.4] a Sass color function call is not read as a class')
 
         root = build_tree(work, 'prefix')
         edit_file(root, ('replace', X, '`widget__note widget__note--${tone}`', "'widget__note'"))
