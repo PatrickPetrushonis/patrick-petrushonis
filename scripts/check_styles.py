@@ -808,13 +808,14 @@ def check_classes_and_comments(p, rep):
     rules = {c for f in p.scss for c in p.classes_in(f)}
     n = re.search(r'\$grid-columns\s*:\s*(\d+)', p.code.get(p.variables_file, ''))
     generated = {f'flex__{k}--{i}' for k in ('small', 'large', 'wide') for i in range(1, int(n.group(1)) + 1)} if n else set()
+    generated.add('flex-content')
     helpers = set(re.findall(r'\.([A-Za-z_][\w-]*)', p.code.get(p.helpers_file, '')))
     helpers |= {f'{a}-{s}-0' for a in ('marg', 'pad') for s in ('top', 'right', 'bottom', 'left')}
-    for c in sorted(rules - generated):
+    for c in sorted(rules - generated - SCRIPT_TOGGLED):
         rep.count('4.1.1')
         if not BEM.match(c):
             rep.warn('4.1.1', f'.{c} does not follow block__element--modifier kebab-case')
-    for c in sorted(in_attribute - rules - generated - NO_RULE_HOOKS):
+    for c in sorted(in_attribute - rules - generated - helpers - NO_RULE_HOOKS):
         rep.count('4.1.4')
         rep.warn('4.1.4', f'class "{c}" is used in markup but has no rule')
     for c in sorted(rules - used - SCRIPT_TOGGLED - generated - helpers - {'jpg', 'svg', 'webp'}):
@@ -1341,6 +1342,30 @@ def self_test():
         root = build_tree(work, 'color-call')
         edit_file(root, ('append', V, "$tint: color.change(color(gray, light), $alpha: 0.5);\n"))
         report(not any('.change ' in w for w in check(root).warnings), '[4.1.4] a Sass color function call is not read as a class')
+
+        root = build_tree(work, 'helper-class')
+        edit_file(root, ('replace', X, '`widget__note widget__note--${tone}`', "'widget__note marg-bottom-0 marg-middle-0'"))
+        warned = ' '.join(check(root).warnings)
+        report('"marg-bottom-0"' not in warned and '"marg-middle-0"' in warned,
+               '[4.1.4] a helper class the library generates has a rule; an unknown one is reported')
+        root = build_tree(work, 'grid-container')
+        edit_file(root, ('append', W, "\n.flex-content {\n  display: flex;\n}\n"))
+        report(not any('.flex-content ' in w for w in check(root).warnings),
+               '[4.1.4] the grid container needs no markup use')
+        root = build_tree(work, 'package-class')
+        edit_file(root, ('append', W, "\n// Set at runtime by a package: .package__closeIcon.\n.package__closeIcon {\n  display: block;\n}\n"))
+        row = '| `.is-open` | `Widget.tsx` | `.widget` | `_widget.scss` |\n'
+        listed = row + '| `.package__closeIcon` | a package | the package element | `_widget.scss` |\n'
+        open(profile_of(root), 'w').write(PROFILE_FIXTURE)
+        before = ' '.join(check(root).warnings)
+        open(profile_of(root), 'w').write(PROFILE_FIXTURE.replace(row, listed, 1))
+        after = ' '.join(check(root).warnings)
+        listed_ok = row in PROFILE_FIXTURE and 'package__closeIcon' in before and 'package__closeIcon' not in after
+        report(listed_ok, '[4.1.1] [4.1.4] a class that section 12.2 lists keeps its package name and needs no markup use')
+        if not listed_ok:
+            print('      row in fixture:', row in PROFILE_FIXTURE)
+            print('      before:', before[:300])
+            print('      after:', after[:300])
 
         root = build_tree(work, 'prefix')
         edit_file(root, ('replace', X, '`widget__note widget__note--${tone}`', "'widget__note'"))
