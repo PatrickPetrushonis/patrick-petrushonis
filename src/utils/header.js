@@ -11,7 +11,7 @@ export function initHeader() {
   const navToggle = document.getElementById('nav-toggle');
   const navList = document.getElementById('nav-list');
 
-  // .show-nav is the real class _header.scss's ul.show-nav rule
+  // .show-nav is the real class _header-bar.scss's ul.show-nav rule
   // reacts to - the checkbox's own :checked state only drives the
   // icon animation via CSS; showing/hiding the list itself needs this
   // explicit toggle.

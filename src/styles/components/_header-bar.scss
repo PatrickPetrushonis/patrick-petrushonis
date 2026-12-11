@@ -2,8 +2,8 @@
 
 // Header bar: a fixed brand bar, identical in both themes.
 // Script-toggled: .show-nav on #nav-list and .header-container--slim on
-// .header-container (both set by Header.astro). .fixed is written into
-// the markup by Header.astro.
+// .header-container (both set by the header component). .fixed is written into
+// the markup by the header component.
 .header-container {
   position: fixed;
   top: -$header-height-mobile;

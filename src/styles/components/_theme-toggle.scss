@@ -4,9 +4,9 @@
 // left of the hamburger below $small-screen and rightmost above it
 // (the hamburger is hidden there). 40px tall with 12px margins matches
 // the 64px hamburger row; 38px with $space-sm margins matches .button.
-// Script-toggled: .header-container--slim (Header.astro) removes the
+// Script-toggled: .header-container--slim (the header component) removes the
 // vertical margins above $small-screen; [data-theme] on <html>
-// (Layout.astro, ThemeToggle.astro) selects which icon shows.
+// (the inline theme script and the toggle component) selects which icon shows.
 .theme-toggle {
   align-items: center;
   background: transparent;

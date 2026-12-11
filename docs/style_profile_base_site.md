@@ -26,7 +26,7 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _header.scss  _theme-toggle.scss  _footer.scss  _buttons.scss
+    ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss
     └── _sections.scss  _about.scss  _projects.scss  _prose.scss
 ```
 
@@ -104,7 +104,7 @@ Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. Th
 
 ## 8.1 Coupled sub-blocks
 
-`.nav-icon` in `_header`, `.social-icon*` in `_footer`, `.chapter*` in `_prose`.
+`.nav-icon` in `_header-bar`, `.social-icon*` in `_footer`, `.chapter*` in `_prose`.
 
 ## 8.2 Hover and transitions
 
@@ -142,9 +142,9 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `Layout.astro` inline script; `theme.js` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
-| `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
-| `.header-container--slim` | `header.js` (`initScrollThresholdClass`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
-| `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header.scss` |
+| `.fixed` | markup (hard-coded) | `.header-container` | `_header-bar.scss` |
+| `.header-container--slim` | `header.js` (`initScrollThresholdClass`, 100px) | `.header-container` | `_header-bar.scss`, `_theme-toggle.scss` |
+| `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
 | `.is-visible` | `scroll.js` (`initScrollThresholdClass`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.selected` | `tabs.js` | `.project__link`, `.project__details` | `_projects.scss` |
 
@@ -154,7 +154,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 
 | Partial | Classes | Appearance |
 |---|---|---|
-| `_header` | `.header-container`, `.header-controls`, `.header-logo`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
+| `_header-bar` | `.header-container`, `.header-controls`, `.header-logo`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon`, `.social-github`, `.social-linkedin` | Brand bar |
 | `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
@@ -168,7 +168,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 
 Markup hooks with no rule: `.content`, `.project-tabs`.
 
-The `.content` hook wraps the page slot in `Layout.astro`. The `.project-tabs` hook is the container that `utils/tabs.js` queries. Brand bars: `_header`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`. The `.project-tabs` hook is the container that `utils/tabs.js` queries. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 
