@@ -63,7 +63,7 @@ const isHomePage = Astro.url.pathname === '/';
           <slot />
         </div>
 
-        {pagename !== 'Home' && <ScrollToTop />}
+        <ScrollToTop />
 
         <Footer />
       </div>
