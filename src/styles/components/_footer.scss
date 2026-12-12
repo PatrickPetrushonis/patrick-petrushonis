@@ -1,22 +1,14 @@
 @use '../utilities' as *;
-
-@mixin social-icon($name) {
-  background-image: url('/app/img/logo-' + $name + '.svg');
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  display: block;
-  height: 22px;
-  width: 22px;
-
-  @include lift-on-hover;
-}
+@use 'footer-tokens' as tokens;
 
 .footer-container {
   position: absolute;
   bottom: 0;
   left: 0;
-  background-color: color(primary, dark);
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-top: tokens.$border-top;
+  box-sizing: tokens.$box-sizing;
   min-height: $footer-height;
   width: 100%;
 
@@ -33,7 +25,7 @@
   }
 
   .footer-signature {
-    color: color(gray, light);
+    color: tokens.$signature-color;
     display: inline-block;
     font-size: 12px;
     line-height: 16px;
@@ -48,20 +40,44 @@
 }
 
 .social-icon__container {
-  position: absolute;
-  top: 0;
-  right: 0;
   height: auto;
   line-height: $footer-height;
   list-style: none;
+  margin: 0;
   padding: 0 $space-sm;
   width: auto;
 
   .social-icon {
     float: left;
-    padding: 0 8px;
+    padding: 0 16px 0 0;
+  }
 
-    .social-github { @include social-icon('github'); }
-    .social-linkedin { @include social-icon('linkedin'); }
+  .social-icon a {
+    color: tokens.$social-icon-color;
+    display: inline-flex;
+    vertical-align: middle;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.75;
+    }
+  }
+
+  .social-icon svg {
+    fill: currentColor;
+    height: tokens.$social-icon-size;
+    width: tokens.$social-icon-size;
+  }
+
+  @include breakpoint($small-screen) {
+    line-height: 32px;
+    padding: 0;
+    text-align: center;
+
+    .social-icon {
+      display: inline-block;
+      float: none;
+      padding: 0 8px;
+    }
   }
 }

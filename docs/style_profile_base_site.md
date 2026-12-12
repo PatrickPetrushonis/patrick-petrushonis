@@ -27,7 +27,7 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss
-    ├── _header-bar-tokens.scss  _theme-toggle-tokens.scss
+    ├── _header-bar-tokens.scss  _theme-toggle-tokens.scss  _footer-tokens.scss
     └── _sections.scss  _about.scss  _projects.scss  _prose.scss
 ```
 
@@ -96,7 +96,6 @@ Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. Th
 
 | Mixin | Defined in | Path built |
 |---|---|---|
-| `social-icon` | `components/_footer` | `/app/img/logo-<name>.svg` |
 | `rule-icon` | `components/_sections` | `/app/img/rule-<name>.svg` |
 
 ## 7.1 Rows outside the grid
@@ -157,7 +156,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 |---|---|---|
 | `_header-bar` | `.header-container`, `.header-controls`, `.header-logo`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
-| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon`, `.social-github`, `.social-linkedin` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
