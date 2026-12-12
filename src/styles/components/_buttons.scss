@@ -26,8 +26,10 @@
   position: fixed;
   right: $space-sm;
   bottom: $return-top-offset;
-  background-color: theme(fill-strong);
+  background-color: color(primary, dark);
+  border: 2px solid color(gray, light);
   border-radius: 50%;
+  box-sizing: border-box;
   color: color(gray, light);
   height: 44px;
   line-height: 44px;

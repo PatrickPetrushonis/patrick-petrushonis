@@ -58,7 +58,7 @@ Script constants that mirror a CSS value: the offset `77` in `smoothScrollTo` an
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, and the brand fills `.button` and `.project__link`.
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, and the brand fills `.button`, `.button__return-top` and `.project__link`.
 
 ## 3.2 Roles
 
@@ -158,7 +158,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_header-bar` | `.header-container`, `.header-controls`, `.header-logo`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon`, `.social-github`, `.social-linkedin` | Brand bar |
-| `_buttons` | `.button`, `.button__return-top` | Brand text; themed fill on return-to-top |
+| `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_projects` | `.project__item`, `.project__link`, `.project__image`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
