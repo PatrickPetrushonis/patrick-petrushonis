@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use 'header-bar-tokens' as tokens;
 
 // Header bar: a fixed brand bar, identical in both themes.
 // Script-toggled: .show-nav on #nav-list and .header-container--slim on
@@ -7,8 +8,8 @@
 .header-container {
   position: fixed;
   top: -$header-height-mobile;
-  background-color: color(primary, dark);
-  border-bottom: 1px solid color(primary, mid);
+  background-color: tokens.$background-color;
+  border-bottom: tokens.$border-bottom;
   opacity: 0;
   overflow: hidden;
   transition: $transition;
@@ -29,7 +30,7 @@
     margin: $space-sm 0;
   }
 
-  :focus-visible { outline-color: color(gray, light); }
+  :focus-visible { outline-color: tokens.$focus-outline-color; }
 }
 
 .header-container--slim {
@@ -101,7 +102,7 @@
     // The checkbox is transparent, so the focus ring is drawn on the
     // icon bar that follows it.
     &:focus-visible + span {
-      outline: 2px solid color(gray, light);
+      outline: 2px solid tokens.$focus-outline-color;
       outline-offset: 3px;
     }
 
@@ -116,14 +117,14 @@
 .nav-icon {
   position: absolute;
   top: 9.5px;
-  background: color(gray, light);
+  background: tokens.$toggle-color;
   height: 5px;
   width: 100%;
 
   &:before,
   &:after {
     position: absolute;
-    background: color(gray, light);
+    background: tokens.$toggle-color;
     content: '';
     height: 5px;
     transition: $transition;

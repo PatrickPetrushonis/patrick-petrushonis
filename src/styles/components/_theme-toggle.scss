@@ -1,4 +1,5 @@
 @use '../utilities' as *;
+@use 'theme-toggle-tokens' as tokens;
 
 // Sits in .header-controls after the hamburger. Floats right, so it is
 // left of the hamburger below $small-screen and rightmost above it
@@ -12,7 +13,7 @@
   background: transparent;
   border: none;
   border-radius: 0;
-  color: color(gray, light);
+  color: tokens.$color;
   cursor: pointer;
   display: flex;
   float: right;
@@ -23,7 +24,7 @@
   transition: $transition;
   width: 40px;
 
-  &:hover { background-color: color(primary, mild); }
+  &:hover { background-color: tokens.$hover-background-color; }
 
   @include breakpoint($small-screen) {
     height: 38px;

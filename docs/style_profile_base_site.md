@@ -27,6 +27,7 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 └── components/
     ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss
+    ├── _header-bar-tokens.scss  _theme-toggle-tokens.scss
     └── _sections.scss  _about.scss  _projects.scss  _prose.scss
 ```
 

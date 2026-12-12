@@ -1,0 +1,6 @@
+@use '../utilities' as *;
+
+// Theme toggle values. A value left null leaves its declaration out of the
+// compiled CSS.
+$color: color(gray, light);
+$hover-background-color: color(primary, mild);

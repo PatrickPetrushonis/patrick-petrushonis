@@ -1,0 +1,8 @@
+@use '../utilities' as *;
+
+// Header bar values. A value left null leaves its declaration out of the
+// compiled CSS.
+$background-color: color(primary, dark);
+$border-bottom: 1px solid color(primary, mid);
+$focus-outline-color: color(gray, light);
+$toggle-color: color(gray, light);
