@@ -3,8 +3,8 @@
 
 // Sits in .header-controls after the hamburger. Floats right, so it is
 // left of the hamburger below $small-screen and rightmost above it
-// (the hamburger is hidden there). 40px tall with 12px margins matches
-// the 64px hamburger row; 38px with $space-sm margins matches .button.
+// (the hamburger is hidden there). 42px tall with $space-sm margins makes a
+// 64px row, like the hamburger row; the bar adds the 1px border.
 // Script-toggled: .header-container--slim (the header component) removes the
 // vertical margins above $small-screen; [data-theme] on <html>
 // (the inline theme script and the toggle component) selects which icon shows.
@@ -17,19 +17,17 @@
   cursor: pointer;
   display: flex;
   float: right;
-  height: 40px;
+  height: 42px;
   justify-content: center;
-  margin: 12px 0;
+  margin: $space-sm 0;
   padding: 0;
   transition: $transition;
-  width: 40px;
+  width: 42px;
 
   &:hover { background-color: tokens.$hover-background-color; }
 
   @include breakpoint($small-screen) {
-    height: 38px;
     margin: $space-sm $space-md $space-sm 0;
-    width: 38px;
   }
 }
 

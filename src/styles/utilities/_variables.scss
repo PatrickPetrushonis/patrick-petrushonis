@@ -35,9 +35,10 @@ $space-sm: 11px;
 $space-md: 22px;
 $space-lg: 44px;
 
-// Fixed-bar geometry. The header is 61px tall at >=768px and 65px tall
-// below it (set by the hamburger); the footer is 55px.
-$header-height: 61px;
+// Fixed-bar geometry. The header is 65px tall at every width: the 42px theme
+// toggle with its $space-sm margins and the hamburger row are both 64px,
+// plus the 1px border; the footer is 55px.
+$header-height: 65px;
 $header-height-mobile: 65px;
 $footer-height: 55px;
 $return-top-offset: $footer-height + $space-sm;

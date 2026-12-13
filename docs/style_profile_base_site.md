@@ -44,7 +44,7 @@ None. This is the reference site for other profiles.
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 61px, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
+| Fixed-bar geometry | `$header-height` 65px, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 | Long-form reading | `$prose-measure` 68ch, `$prose-font-size` 18px, `$prose-line-height` 1.7 |
@@ -52,7 +52,7 @@ None. This is the reference site for other profiles.
 
 ## 2.3 Derived values
 
-`$header-height` equals the header's `.button` box (16px line-height + 2 × `$space-sm` padding = 38px) + 2 × `$space-sm` margins + the 1px border. `$header-height-mobile` equals the hamburger (24px) + 2 × 20px margins + the border. A change to `.button` padding, line-height, or header margins updates the matching token in the same change.
+`$header-height` and `$header-height-mobile` are both 65px: the theme toggle (42px) + 2 × `$space-sm` margins + the 1px border, and the hamburger (24px) + 2 × 20px margins + the border, are each 65px. A change to the toggle height, the hamburger, or the header margins updates both tokens in the same change.
 
 Script constants that mirror a CSS value: the offset `77` in `smoothScrollTo` and `initHashNavigationOnLoad` (`utils/scroll.js`), in the `smoothScrollTo` call in `utils/header.js`, and in the `initHashNavigationOnLoad(77)` call in `Layout.astro` mirrors the header geometry.
 
@@ -131,7 +131,7 @@ Chapter metadata is `.chapter__meta` (14px, `text-muted`, centered). Chapter nav
 
 ## 11.5 Control sizes
 
-The theme toggle is 38px (wide) and 40px (narrow); return-to-top is 44px; the hamburger (28 × 24px) is exempt, because its size sets `$header-height-mobile` (2.3).
+The theme toggle is 42px; return-to-top is 44px; the hamburger (28 × 24px) is exempt, because its size sets `$header-height-mobile` (2.3).
 
 ## 12.1 Layout components and generated rule
 
