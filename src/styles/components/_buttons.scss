@@ -3,11 +3,11 @@
 .button {
   color: color(gray, light);
   display: inline-block;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 16px;
   margin: $space-md 0;
   min-width: 80px;
-  padding: $space-sm;
+  padding: $space-sm $space-md;
   text-align: center;
   text-decoration: none;
   transition: $transition;
@@ -15,6 +15,10 @@
   &:hover {
     background-color: color(primary, mild);
     text-decoration: none;
+  }
+
+  @include breakpoint($small-screen) {
+    font-size: 16px;
   }
 }
 
