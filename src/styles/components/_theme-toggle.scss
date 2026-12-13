@@ -1,13 +1,13 @@
 @use '../utilities' as *;
 @use 'theme-toggle-tokens' as tokens;
 
-// Sits in .header-controls after the hamburger. Floats right, so it is
-// left of the hamburger below $small-screen and rightmost above it
-// (the hamburger is hidden there). 42px tall with $space-sm margins makes a
-// 64px row, like the hamburger row; the bar adds the 1px border.
-// Script-toggled: .header-container--slim (the header component) removes the
-// vertical margins above $small-screen; [data-theme] on <html>
-// (the inline theme script and the toggle component) selects which icon shows.
+// Sits in .header-controls and floats right. 42px tall with $space-sm vertical
+// margins makes a 64px row; the bar adds the 1px border. tokens.$margin is the
+// margin below tokens.$screen; from tokens.$screen up the right margin is
+// tokens.$wide-margin-right. .header-container--slim (set by the header component)
+// uses tokens.$slim-margin-block for the vertical margins from tokens.$screen up.
+// [data-theme] on <html> (the inline theme script and the toggle component)
+// selects which icon shows.
 .theme-toggle {
   align-items: center;
   background: transparent;
@@ -19,22 +19,22 @@
   float: right;
   height: 42px;
   justify-content: center;
-  margin: $space-sm 0;
+  margin: tokens.$margin;
   padding: 0;
   transition: $transition;
   width: 42px;
 
   &:hover { background-color: tokens.$hover-background-color; }
 
-  @include breakpoint($small-screen) {
-    margin: $space-sm $space-md $space-sm 0;
+  @include breakpoint(tokens.$screen) {
+    margin-right: tokens.$wide-margin-right;
   }
 }
 
 .header-container--slim .theme-toggle {
-  @include breakpoint($small-screen) {
-    margin-bottom: 0;
-    margin-top: 0;
+  @include breakpoint(tokens.$screen) {
+    margin-bottom: tokens.$slim-margin-block;
+    margin-top: tokens.$slim-margin-block;
   }
 }
 

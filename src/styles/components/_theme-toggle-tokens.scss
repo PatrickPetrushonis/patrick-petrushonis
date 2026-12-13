@@ -4,3 +4,8 @@
 // compiled CSS.
 $color: color(gray, light);
 $hover-background-color: color(primary, mild);
+$margin: $space-sm 0;
+$wide-margin-right: $space-md;
+// The width from which the wide margin and the slim header margins apply.
+$screen: $small-screen;
+$slim-margin-block: 0;
