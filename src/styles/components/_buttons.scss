@@ -29,7 +29,7 @@
 .button__return-top {
   position: fixed;
   right: $space-sm;
-  bottom: $return-top-offset;
+  bottom: $space-sm;
   background-color: color(primary, dark);
   border: 2px solid color(gray, light);
   border-radius: 50%;
@@ -42,6 +42,7 @@
   text-decoration: none;
   visibility: hidden;
   width: 44px;
+  z-index: $button-return-top;
 
   @include lift-on-hover;
 

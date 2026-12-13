@@ -44,11 +44,11 @@ None. This is the reference site for other profiles.
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 65px, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
+| Fixed-bar geometry | `$header-height` 65px, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 | Long-form reading | `$prose-measure` 68ch, `$prose-font-size` 18px, `$prose-line-height` 1.7 |
-| Layering | `$header-container` (z-index) |
+| Layering | `$header-container`, `$button-return-top` (z-index) |
 
 ## 2.3 Derived values
 
