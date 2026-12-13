@@ -34,9 +34,9 @@
 }
 
 .header-container--slim {
-  @include breakpoint($small-screen) {
+  @include breakpoint(tokens.$slim-button-screen) {
     .button {
-      margin: 0;
+      margin: tokens.$slim-button-margin;
     }
   }
 }
