@@ -1,6 +1,11 @@
 @use '../utilities' as *;
+@use 'buttons-tokens' as tokens;
 
 .button {
+  background-color: tokens.$background-color;
+  border: tokens.$border;
+  border-radius: tokens.$border-radius;
+  box-shadow: tokens.$box-shadow;
   color: color(gray, light);
   display: inline-block;
   font-size: 14px;
@@ -10,11 +15,16 @@
   padding: $space-sm $space-md;
   text-align: center;
   text-decoration: none;
+  text-shadow: tokens.$text-shadow;
   transition: $transition;
 
   &:hover {
-    background-color: color(primary, mild);
+    background-color: tokens.$hover-background-color;
+    border: tokens.$hover-border;
+    box-shadow: tokens.$hover-box-shadow;
+    color: tokens.$hover-color;
     text-decoration: none;
+    text-shadow: tokens.$hover-text-shadow;
   }
 
   @include breakpoint($small-screen) {
@@ -22,39 +32,103 @@
   }
 }
 
-// Fixed circle shown once the page is scrolled past the threshold that
-// ScrollToTop.astro's script sets (.is-visible). The arrow is an <img>
-// whose color comes from the SVG file; `color` below applies only to the
-// alt text if the image fails to load.
+// Variants of .button, each a set of tokens: a token left null leaves its declaration out, so a
+// site that sets none keeps the base look. Each rule follows .button, so it wins over it by load
+// order. The header menu's primary entry and the header logo take .button--primary.
+.button--primary {
+  background-color: tokens.$primary-background-color;
+  border-color: tokens.$primary-border-color;
+  color: tokens.$primary-color;
+
+  &:hover {
+    background-color: tokens.$primary-hover-background-color;
+    border-color: tokens.$primary-hover-border-color;
+    color: tokens.$primary-hover-color;
+  }
+}
+
+.button--secondary {
+  background-color: tokens.$secondary-background-color;
+  border-color: tokens.$secondary-border-color;
+  color: tokens.$secondary-color;
+
+  &:hover {
+    background-color: tokens.$secondary-hover-background-color;
+    border-color: tokens.$secondary-hover-border-color;
+    color: tokens.$secondary-hover-color;
+  }
+}
+
+.button--gray {
+  background-color: tokens.$gray-background-color;
+  border-color: tokens.$gray-border-color;
+  color: tokens.$gray-color;
+
+  &:hover {
+    background-color: tokens.$gray-hover-background-color;
+    border-color: tokens.$gray-hover-border-color;
+    color: tokens.$gray-hover-color;
+  }
+}
+
+// Fixed circle shown once the page is scrolled past the threshold that the scroll-to-top
+// script sets (.is-visible). The arrow is the chevron below, drawn in currentColor, so it is the
+// button's color and follows it on hover. The <img> stays in the markup for its alt text and is
+// clipped out of sight. A value left null in the tokens leaves its declaration out.
 .button__return-top {
   position: fixed;
   right: $space-sm;
   bottom: $space-sm;
-  background-color: color(primary, dark);
-  border: 2px solid color(gray, light);
+  align-items: center;
+  background-color: tokens.$return-top-background-color;
+  border: tokens.$return-top-border;
   border-radius: 50%;
+  box-shadow: tokens.$return-top-box-shadow;
   box-sizing: border-box;
-  color: color(gray, light);
+  color: tokens.$return-top-color;
+  cursor: pointer;
+  display: flex;
   height: 44px;
-  line-height: 44px;
+  justify-content: center;
   opacity: 0;
-  text-align: center;
   text-decoration: none;
+  transform: rotate(-90deg);
+  transition: $transition;
   visibility: hidden;
   width: 44px;
   z-index: $button-return-top;
-
-  @include lift-on-hover;
 
   &.is-visible {
     opacity: 1;
     visibility: visible;
   }
 
+  // Chevron points right; the button's -90deg rotation turns it upward.
+  &::after {
+    border-right: 3px solid currentColor;
+    border-top: 3px solid currentColor;
+    content: '';
+    display: block;
+    height: 12px;
+    // Optical centering: the chevron's visible mass sits right of its box center.
+    margin-left: -4px;
+    transform: rotate(45deg);
+    width: 12px;
+  }
+
   img {
-    height: auto;
-    padding: 0 0 $space-xs;
-    vertical-align: middle;
-    width: calc(100% - #{$space-md});
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    width: 1px;
+  }
+
+  &:hover {
+    background-color: tokens.$return-top-hover-background-color;
+    border-color: tokens.$return-top-hover-border-color;
+    box-shadow: none;
+    color: tokens.$return-top-hover-color;
+    transform: rotate(-90deg) translateX(2px);
   }
 }

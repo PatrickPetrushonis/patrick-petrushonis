@@ -1,0 +1,41 @@
+@use '../utilities' as *;
+
+// Button values. A value left null leaves its declaration out of the
+// compiled CSS.
+$background-color: null;
+$border: null;
+$border-radius: null;
+$box-shadow: null;
+$text-shadow: null;
+$hover-background-color: color(primary, mild);
+$hover-border: null;
+$hover-box-shadow: null;
+$hover-text-shadow: null;
+$return-top-background-color: color(primary, dark);
+$return-top-border: 2px solid color(gray, light);
+$return-top-color: color(gray, light);
+$return-top-box-shadow: null;
+$return-top-hover-background-color: null;
+$return-top-hover-border-color: null;
+$return-top-hover-color: null;
+
+// Color of a hovered button.
+$hover-color: null;
+$primary-background-color: null;
+$primary-border-color: null;
+$primary-color: null;
+$primary-hover-background-color: null;
+$primary-hover-border-color: null;
+$primary-hover-color: null;
+$secondary-background-color: null;
+$secondary-border-color: null;
+$secondary-color: null;
+$secondary-hover-background-color: null;
+$secondary-hover-border-color: null;
+$secondary-hover-color: null;
+$gray-background-color: null;
+$gray-border-color: null;
+$gray-color: null;
+$gray-hover-background-color: null;
+$gray-hover-border-color: null;
+$gray-hover-color: null;
