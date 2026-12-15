@@ -34,7 +34,8 @@
 
 // Variants of .button, each a set of tokens: a token left null leaves its declaration out, so a
 // site that sets none keeps the base look. Each rule follows .button, so it wins over it by load
-// order. The header menu's primary entry and the header logo take .button--primary.
+// order. The header menu's primary entry and the header logo take .button--primary. A page sets
+// .button--secondary and .button--gray in its markup or from a content file's variant value.
 .button--primary {
   background-color: tokens.$primary-background-color;
   border-color: tokens.$primary-border-color;
