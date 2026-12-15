@@ -18,8 +18,8 @@
    xmlns:svg="http://www.w3.org/2000/svg"><defs
      id="defs331" /><sodipodi:namedview
      id="namedview329"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
+     pagecolor="#f0f2f3"
+     bordercolor="#21262b"
      borderopacity="0.25"
      inkscape:showpageshadow="2"
      inkscape:pageopacity="0.0"
@@ -30,6 +30,6 @@
      id="layer2"
      inkscape:label="Image 1"
      transform="translate(-13.681367,-13.030067)"><path
-       style="fill:#000000;stroke-width:1.68421"
+       style="fill:#21262b;stroke-width:1.68421"
        d="M 23.862439,73.945391 21.075091,70.865408 V 45.688561 20.511712 l 2.621817,-3.743168 2.621818,-3.743168 h 15.062393 15.062393 v 7.578947 7.578948 h 7.578947 7.578948 v 21.633704 21.633706 l -3.079985,2.787347 -3.079983,2.787348 H 46.045612 26.649786 Z M 59.811933,19.447117 v -5.367732 l 5.052632,4.840728 c 2.778947,2.6624 5.052631,5.077879 5.052631,5.367732 0,0.289853 -2.273684,0.527005 -5.052631,0.527005 h -5.052632 z"
        id="path388" /></g></svg>

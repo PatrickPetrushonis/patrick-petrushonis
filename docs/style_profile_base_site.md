@@ -64,15 +64,15 @@ Script constants that mirror a CSS value: the offset `77` in `smoothScrollTo` an
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background; rule-icon knockout patch | gray-light `#f5f5f5` | gray-jet `#212121` |
-| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
-| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `surface` | Page background; rule-icon knockout patch | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#006cb2` | primary-light `#009bff` |
 | `focus` | Focus outline | primary-mild `#006cb2` | primary-light `#009bff` |
-| `border` | Structural lines (rule, blockquote, details box) | gray-mid `#616161` | gray-mid `#616161` |
-| `border-subtle` | Dividers (list rows, prose `hr`, nav top rule) | gray-mild `#bdbdbd` | gray-dark `#424242` |
-| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid circular fills | gray-jet `#212121` | gray-mid `#616161` |
+| `border` | Structural lines (rule, blockquote, details box) | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers (list rows, prose `hr`, nav top rule) | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid circular fills | gray-jet `#21262b` | gray-mid `#5a6877` |
 
 ## 3.4 Theme mechanics
 
@@ -84,13 +84,13 @@ An `is:inline` script in `src/layouts/Layout.astro`'s `<head>` sets `data-theme`
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.09 | 14.77, 8.57, 5.47 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 5.09, 5.68, 14.77 | 5.47, 8.57, **2.60** |
-| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 4.94 | 13.58, 7.10, 5.18 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 4.94, 5.08, 13.58 | 5.18, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-Light text on the brand bar (`#f5f5f5` on `#002e4c`) is 12.88:1.
+Light text on the brand bar (`#f0f2f3` on `#002e4c`) is 12.51:1.
 
-Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. The arrow icon's contrast against the fill is set in `icon-arrow-up.svg`, which the checker does not read.
+Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. The arrow icon's contrast against the fill is set in `icon-arrow-up.svg`, which the checker does not read.
 
 ## 4.3 Image mixins
 
