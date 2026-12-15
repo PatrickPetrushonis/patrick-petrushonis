@@ -147,8 +147,11 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 | `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
 | `.is-visible` | `scroll.js` (`initScrollThresholdClass`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.selected` | `tabs.js` | `.project__link`, `.project__details` | `_projects.scss` |
+| `.button--primary` | none; the buttons pack ships it | none | `_buttons.scss` |
+| `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
+| `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.header-container--slim`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.header-container--slim`, `.button--primary`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 
