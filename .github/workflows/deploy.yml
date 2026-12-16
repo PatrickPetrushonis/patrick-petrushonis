@@ -4,6 +4,13 @@ on:
   # Trigger the workflow every time you push to the `main` branch.
   push:
     branches: [main]
+  # Releases a chapter on the Friday its publishDate arrives: the site is
+  # static, so the date filter only runs when the site is rebuilt. Cron
+  # runs in UTC; 16:03 is 9:03 am Pacific in daylight time and 17:03 is
+  # 9:03 am Pacific in standard time, so one run per season is a spare.
+  schedule:
+    - cron: '3 16 * * 5'
+    - cron: '3 17 * * 5'
   # Allows running this workflow manually from the Actions tab.
   workflow_dispatch:
 

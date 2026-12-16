@@ -16,22 +16,19 @@ workflow rebuilds the site on a push. A chapter dated for next Monday
 does not appear on Monday on its own. It appears the next time the
 site is actually rebuilt *after* that date has passed.
 
-In practice, this means one of two things has to be true for the
-weekly-release plan to work as intended:
+The deploy workflow rebuilds the site on every push to `main`, on a
+manual `workflow_dispatch` run, and on a `schedule:` trigger that runs
+every Friday at 16:03 and 17:03 UTC. A chapter written and committed in
+advance goes live on the first run after its `publishDate`. Cron runs
+in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
+run is 9:03 am Pacific in standard time, so the other run of each
+season is a spare rebuild. GitHub can start a scheduled run late under
+load, so a chapter can appear several minutes after its time.
 
-- **A scheduled rebuild** (a `schedule:` trigger added to
-  `.github/workflows/deploy.yml`) rebuilds and redeploys automatically
-  on a recurring basis, so a chapter written and committed in advance
-  goes live on its own once its date passes.
-- **A manual push on release day** - write and commit each chapter
-  exactly when it's meant to go live. No scheduling infrastructure
-  needed, but `publishDate` only really matters then for sort order
-  and the RSS feed, not for hiding pre-written content.
-
-No scheduled rebuild currently exists in this repo. Until one is
-added, chapters go live only when something (a push, a manual
-`workflow_dispatch` run) actually triggers a rebuild after their
-`publishDate`.
+GitHub disables scheduled workflows in a public repository after 60
+days without repository activity. `.github/workflows/keepalive.yml`
+makes an empty commit when the last commit is 45 days old; whether a
+bot commit counts as activity is unconfirmed.
 
 ## Before this works
 
@@ -75,10 +72,10 @@ added, chapters go live only when something (a push, a manual
 │   │   ├── 404.astro
 │   │   ├── index.astro
 │   │   ├── rss.xml.js
-│   │   ├── chapters/
-│   │   │   └── [...slug].astro  # one route, every chapter
 │   │   └── volumes/
-│   │       └── [volume].astro   # one route, every volume's table of contents
+│   │       └── [volume]/
+│   │           ├── index.astro  # one route, every volume's table of contents
+│   │           └── [slug].astro # one route, every section of the volume
 │   ├── styles/
 │   │   ├── components/           # Header, Footer, Layout, Main partials
 │   │   ├── pages/                 # About, Banner, Buttons, Projects, Sections
@@ -96,7 +93,7 @@ added, chapters go live only when something (a push, a manual
 
 No frontend framework is installed; every component is a plain
 `.astro` file. Client-side interactivity (scroll-triggered classes,
-smooth-scroll offsets, hash navigation, footer padding) lives in
+smooth-scroll offsets, hash navigation, header and footer padding) lives in
 `src/utils/*.js`, imported directly into each component's own
 `<script>` tag rather than through a framework integration.
 
@@ -126,7 +123,7 @@ act: 1
 chapterNumber: 2
 pov: LILY
 title: "Chapter Title"
-publishDate: 2026-01-15
+publishDate: 2027-01-01T09:00:00-08:00
 description: "One or two sentences - used as both the page's meta description and the RSS item description."
 ---
 ```
@@ -135,8 +132,10 @@ description: "One or two sentences - used as both the page's meta description an
 left out before the first act. `chapterNumber` and `pov` belong to chapters
 only. `description` is optional.
 
-- `publishDate` must be a bare date (`2026-01-15`), not a quoted
-  string - the schema expects a real date value, not text.
+- `publishDate` is an unquoted timestamp with an offset
+  (`2027-01-01T09:00:00-08:00`), not a quoted string - the schema expects a real date
+  value, not text. A release at 9:00 am Pacific is `-08:00` from early November to mid-March
+  and `-07:00` otherwise.
 - **Sort order comes entirely from `order` in the frontmatter, not the
   filename.** Renaming `chapter-03.md` to something else changes
   nothing about where it appears; only `order` does.
@@ -172,9 +171,8 @@ step and no `gh-pages` package. The original Vite + React version of
 this repo used `npm run deploy` (the `gh-pages` CLI, pushing to a
 `gh-pages` branch); that workflow is fully retired.
 
-No scheduled rebuild exists yet - see "How weekly chapter releases
-actually work" above before relying on pre-written, future-dated
-chapters going live on their own.
+The deploy workflow's `schedule:` trigger rebuilds the site every
+Friday - see "How weekly chapter releases actually work" above.
 
 The site is served through a custom domain (CNAME), configured in this
 repo's GitHub Pages settings; the domain, not the raw
