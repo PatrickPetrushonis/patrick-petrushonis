@@ -19,4 +19,5 @@ export const FOOTER_NOTES: readonly string[] = [];
 export const FOOTER_SOCIAL: readonly FooterSocial[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/patrick-petrushonis/', icon: 'linkedin' },
   { label: 'GitHub', href: 'https://github.com/PatrickPetrushonis', icon: 'github' },
+  { label: 'Instagram', href: 'https://www.instagram.com/pat.w.pet', icon: 'instagram' },
 ];
