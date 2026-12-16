@@ -8,7 +8,7 @@ export async function getPublishedChaptersSorted() {
   const chapters = await getCollection('prose', ({ data }) => data.publishDate <= new Date());
   return chapters.sort((a, b) => {
     if (a.data.volume !== b.data.volume) return a.data.volume - b.data.volume;
-    return a.data.chapterNumber - b.data.chapterNumber;
+    return a.data.order - b.data.order;
   });
 }
 
@@ -18,4 +18,24 @@ export function estimateReadingStats(body) {
   const wordCount = body.trim().split(/\s+/).filter(Boolean).length;
   const readTimeMinutes = Math.max(1, Math.round(wordCount / 200));
   return { wordCount, readTimeMinutes };
+}
+
+// The heading a section carries on its page, in the volume's table of
+// contents and in the feed. Only a chapter has a number and a point of
+// view; a prologue is its own heading.
+export function chapterHeading(data) {
+  if (data.kind === 'prologue') return 'Prologue';
+  if (data.kind === 'chapter') {
+    const pov = data.pov ? ` (${data.pov})` : '';
+    return `Chapter ${data.chapterNumber} - ${data.title}${pov}`;
+  }
+  const label = data.kind === 'interlude' ? 'Interlude' : 'Epilogue';
+  return `${label} - ${data.title}`;
+}
+
+const ACT_NUMERALS = ['I', 'II', 'III'];
+
+// "Act II" for a section inside an act, null before the first act.
+export function actLabel(data) {
+  return data.act ? `Act ${ACT_NUMERALS[data.act - 1]}` : null;
 }

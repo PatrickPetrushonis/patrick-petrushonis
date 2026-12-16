@@ -28,6 +28,8 @@ $large-screen: 1366px;
 
 // Font
 $font-family: 'Oxygen', sans-serif;
+// System monospace stack for the log blocks in prose; no font file is loaded.
+$font-family-mono: Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
 
 // Spacing scale
 $space-xs: 5.5px;

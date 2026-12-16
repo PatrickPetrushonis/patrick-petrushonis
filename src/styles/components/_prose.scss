@@ -50,6 +50,17 @@
   }
 }
 
+// A system log inside a chapter: the interludes and the epilogue wrap their text in it.
+.prose__log {
+  font-family: $font-family-mono;
+  font-size: 0.9em;
+  margin: $space-md 0;
+
+  p {
+    margin: 0 0 $space-sm;
+  }
+}
+
 .chapter__meta {
   color: theme(text-muted);
   font-size: 14px;

@@ -2,13 +2,13 @@
 
 Profile for `scss_style_guide.md` (§16). It holds every fact specific to the base site (`patrick-petrushonis`, Astro). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
 
-*Last reviewed: 2026-11-26. Stack: Dart Sass module system, loaded through `src/styles/main.scss` from `src/layouts/Layout.astro`. Markup is Astro (`class="…"`). Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+*Last reviewed: 2026-12-15. Stack: Dart Sass module system, loaded through `src/styles/main.scss` from `src/layouts/Layout.astro`. Markup is Astro (`class="…"`). Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
 
 ---
 
 ## 0.13 Code outside the styles
 
-Behavior of these is Unknown until read (0.13): `utils/*`, `lib/prose.js`, content files.
+Behavior of these is Unknown until read (0.13): `utils/*`, content files.
 
 ## 1.1 Layout
 
@@ -42,7 +42,7 @@ None. This is the reference site for other profiles.
 | Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Font | `$font-family` |
+| Font | `$font-family`, `$font-family-mono` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 65px, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Motion | `$transition` (`all 0.3s ease-out`) |
@@ -126,6 +126,7 @@ The scoped block is `.prose`, in `components/_prose.scss`. Rendered markdown (`<
 | `hr` | 1px rule in `border-subtle`, `$space-lg` vertical |
 | Lists | `$space-lg` left padding |
 | Images | Block, centered, `max-width: 100%` |
+| Log | `.prose__log`: `$font-family-mono`, 0.9em, `$space-md` vertical margin; its paragraphs have `$space-sm` below |
 
 Chapter metadata is `.chapter__meta` (14px, `text-muted`, centered). Chapter navigation is `.chapter__nav` (flex, `gap: $space-md`, `border-subtle` top rule).
 
@@ -164,7 +165,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_projects` | `.project__item`, `.project__link`, `.project__image`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
-| `_prose` | `.prose`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
+| `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |

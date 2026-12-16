@@ -64,11 +64,8 @@ added, chapters go live only when something (a push, a manual
 │   │   ├── projects/
 │   │   │   └── projects.json    # the Projects section's actual content
 │   │   └── prose/
-│   │       ├── volume-1/
-│   │       │   ├── chapter-01.md
-│   │       │   └── chapter-02.md
-│   │       └── volume-2/
-│   │           └── chapter-01.md
+│   │       └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
+│   │                                 # interlude-01.md, interlude-02.md, epilogue.md
 │   ├── content.config.ts        # schema for both collections above
 │   ├── lib/
 │   │   └── prose.js             # shared sort/filter/reading-stat helpers
@@ -115,34 +112,43 @@ in any `.astro` file hardcodes project data directly.
 
 ### Chapters
 
-A new chapter is a new Markdown file at
-`src/content/prose/volume-N/chapter-NN.md` (the collection itself is
-named `prose` in `content.config.ts`), with this frontmatter:
+A new section is a new Markdown file at
+`src/content/prose/volume-N/` (the collection itself is named `prose` in
+`content.config.ts`): `prologue.md`, `chapter-NN.md`, `interlude-NN.md` or
+`epilogue.md`, with this frontmatter:
 
 ```yaml
 ---
 volume: 1
-chapterNumber: 3
+order: 3
+kind: chapter
+act: 1
+chapterNumber: 2
+pov: LILY
 title: "Chapter Title"
 publishDate: 2026-01-15
 description: "One or two sentences - used as both the page's meta description and the RSS item description."
 ---
 ```
 
+`kind` is `prologue`, `chapter`, `interlude` or `epilogue`. `act` (1 to 3) is
+left out before the first act. `chapterNumber` and `pov` belong to chapters
+only. `description` is optional.
+
 - `publishDate` must be a bare date (`2026-01-15`), not a quoted
   string - the schema expects a real date value, not text.
-- **Sort order comes entirely from `chapterNumber` in the frontmatter,
-  not the filename.** Renaming `chapter-03.md` to something else
-  changes nothing about where it appears; only `chapterNumber` does.
+- **Sort order comes entirely from `order` in the frontmatter, not the
+  filename.** Renaming `chapter-03.md` to something else changes
+  nothing about where it appears; only `order` does.
 - Word count and estimated reading time are never authored by hand -
   both are computed from the actual chapter text in
   `src/lib/prose.js`, so they can't drift from the real content as
   a chapter is edited. The reading-time estimate uses a fixed 200
   words/minute constant, defined in that same file, with no particular
   citation behind it - a rough approximation, not a measured figure.
-- Nothing currently checks for a duplicate or skipped `chapterNumber`
-  within a volume. Getting this right is a manual responsibility for
-  now.
+- Nothing currently checks for a duplicate or skipped `order` or
+  `chapterNumber` within a volume. Getting this right is a manual
+  responsibility for now.
 
 ## Commands
 

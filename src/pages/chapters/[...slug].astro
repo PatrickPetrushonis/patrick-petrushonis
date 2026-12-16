@@ -2,7 +2,12 @@
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PageSection from '../../components/PageSection.astro';
-import { getPublishedChaptersSorted, estimateReadingStats } from '../../lib/prose.js';
+import {
+  getPublishedChaptersSorted,
+  estimateReadingStats,
+  chapterHeading,
+  actLabel,
+} from '../../lib/prose.js';
 
 export async function getStaticPaths() {
   const chapters = await getPublishedChaptersSorted();
@@ -19,12 +24,14 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const { wordCount, readTimeMinutes } = estimateReadingStats(entry.body);
+const heading = chapterHeading(entry.data);
+const act = actLabel(entry.data);
 ---
 
-<Layout pagename={entry.data.title} description={entry.data.description}>
+<Layout pagename={heading} description={entry.data.description}>
   <PageSection>
-    <p class="chapter__meta">Volume {entry.data.volume}, Chapter {entry.data.chapterNumber}</p>
-    <h1>{entry.data.title}</h1>
+    <p class="chapter__meta">Volume {entry.data.volume}{act && `, ${act}`}</p>
+    <h1>{heading}</h1>
     <p class="chapter__meta">{wordCount} words - about {readTimeMinutes} min read</p>
 
     <div class="prose">

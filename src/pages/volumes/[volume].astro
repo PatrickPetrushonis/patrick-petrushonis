@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageSection from '../../components/PageSection.astro';
-import { getPublishedChaptersSorted } from '../../lib/prose.js';
+import { getPublishedChaptersSorted, chapterHeading } from '../../lib/prose.js';
 import { getVolumes } from '../../lib/volumes.js';
 
 export async function getStaticPaths() {
@@ -23,7 +23,7 @@ const { chapters } = Astro.props;
       {chapters.map((entry) => (
         <li>
           <a href={`/chapters/${entry.id}/`}>
-            Chapter {entry.data.chapterNumber}: {entry.data.title}
+            {chapterHeading(entry.data)}
           </a>
         </li>
       ))}
