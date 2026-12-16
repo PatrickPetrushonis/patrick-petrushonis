@@ -1,8 +1,8 @@
 @use '../utilities' as *;
 
-// Select arrow: gray-light, URL-encoded. An SVG data URI cannot call color(), so this value
+// Select arrow: gray-jet, URL-encoded. An SVG data URI cannot call color(), so this value
 // matches that tone by hand.
-$select-arrow-color: '%23f0f2f3';
+$select-arrow-color: '%2321262b';
 $select-arrow: (
   'data:image/svg+xml,%3Csvg xmlns=%27http://www%2Ew3%2Eorg/2000/svg%27 width=%2710%27 ' +
   'height=%276%27 viewBox=%270 0 10 6%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27' +
@@ -27,14 +27,14 @@ $select-arrow: (
 
 // One look for every text control: 16px text (smaller sizes make some mobile browsers zoom the
 // page on focus), full width, and border-box sizing so widths and heights add up the same for
-// input, select and textarea. The fill is a brand tone in both themes.
+// input, select and textarea. The fill is gray-light and the text gray-jet in both themes.
 .form input,
 .form select,
 .form textarea {
-  background-color: color(primary, mild);
+  background-color: color(gray, light);
   border: 1px solid color(gray, mild);
   box-sizing: border-box;
-  color: color(gray, light);
+  color: color(gray, jet);
   display: block;
   font-family: inherit;
   font-size: 16px;
@@ -51,8 +51,7 @@ $select-arrow: (
   padding: 0 $space-xs;
 
   &::placeholder {
-    color: color(gray, light);
-    opacity: 0.9;
+    color: color(gray, mid);
   }
 }
 
@@ -74,12 +73,11 @@ $select-arrow: (
 }
 
 .form option {
-  background-color: color(primary, mild);
-  color: color(gray, light);
+  background-color: color(gray, light);
+  color: color(gray, jet);
 
   &:disabled {
-    background-color: color(gray, dark);
-    color: color(gray, mild);
+    color: color(gray, mid);
   }
 }
 
