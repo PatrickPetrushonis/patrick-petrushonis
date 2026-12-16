@@ -1,0 +1,114 @@
+@use '../utilities' as *;
+
+// Select arrow: gray-light, URL-encoded. An SVG data URI cannot call color(), so this value
+// matches that tone by hand.
+$select-arrow-color: '%23f0f2f3';
+$select-arrow: (
+  'data:image/svg+xml,%3Csvg xmlns=%27http://www%2Ew3%2Eorg/2000/svg%27 width=%2710%27 ' +
+  'height=%276%27 viewBox=%270 0 10 6%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27' +
+  $select-arrow-color +
+  '%27/%3E%3C/svg%3E'
+);
+
+// The Contact form of the home page.
+.form {
+  margin: 0 auto;
+  max-width: 720px;
+}
+
+.form__label {
+  color: theme(link);
+  display: block;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: $space-sm 0 0;
+  text-transform: uppercase;
+}
+
+// One look for every text control: 16px text (smaller sizes make some mobile browsers zoom the
+// page on focus), full width, and border-box sizing so widths and heights add up the same for
+// input, select and textarea. The fill is a brand tone in both themes.
+.form input,
+.form select,
+.form textarea {
+  background-color: color(primary, mild);
+  border: 1px solid color(gray, mild);
+  box-sizing: border-box;
+  color: color(gray, light);
+  display: block;
+  font-family: inherit;
+  font-size: 16px;
+  margin: $space-sm 0 0;
+  width: 100%;
+}
+
+.form input,
+.form select {
+  height: 38px;
+}
+
+.form input {
+  padding: 0 $space-xs;
+
+  &::placeholder {
+    color: color(gray, light);
+    opacity: 0.9;
+  }
+}
+
+.form textarea {
+  max-height: 400px;
+  min-height: 80px;
+  padding: $space-xs;
+}
+
+.form select {
+  appearance: none;
+  background-image: url($select-arrow);
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 10px 6px;
+  cursor: pointer;
+  // The right padding clears the arrow (8px from the edge, 10px wide).
+  padding: 0 26px 0 $space-xs;
+}
+
+.form option {
+  background-color: color(primary, mild);
+  color: color(gray, light);
+
+  &:disabled {
+    background-color: color(gray, dark);
+    color: color(gray, mild);
+  }
+}
+
+// Off-screen honeypot field: positioned out of view rather than type="hidden", since most bots
+// skip hidden inputs but few skip ones merely positioned.
+.form__honeypot {
+  position: absolute;
+  left: -9999px;
+}
+
+// The bare <button> takes the .button look from _buttons.scss; its fill and border come from
+// here because the base .button sets none. It follows _buttons in load order, so its hover wins.
+.form__submit {
+  background-color: color(primary, mild);
+  border: 1px solid color(gray, mild);
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background-color: color(primary, mid);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+}
+
+.form__status {
+  margin: $space-sm 0 0;
+  text-align: center;
+}

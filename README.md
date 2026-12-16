@@ -219,6 +219,16 @@ repo's GitHub Pages settings; the domain, not the raw
 `*.github.io` URL, is what visitors and any existing links should
 resolve to.
 
+## Contact form
+
+The Contact section posts to a Cloudflare Worker that mails the message through Resend. The form's
+endpoint, fields and messages are in `src/utils/contact.config.ts`; `src/utils/contact.js` submits it.
+
+The Worker checks a shared token that the build bakes into the bundle. Set the repository's Actions
+secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a build without it sends
+an empty header and the Worker answers `403`. To submit the form from `npm run dev`, copy `.env.example`
+to `.env` and fill it.
+
 ## Known gaps
 
 - **A volume's card in the Prose Writing section is added by hand.** A new

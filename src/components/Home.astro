@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import aboutData from '../content/about/about.json';
 import PageSection from './PageSection.astro';
 import ProjectGroup from './ProjectGroup.astro';
+import Contact from './Contact.astro';
 import { SHOW_PROSE } from '../lib/features.js';
 import { getPublishedChaptersSorted } from '../lib/prose.js';
 import { getVolumes } from '../lib/volumes.js';
@@ -51,3 +52,5 @@ const proseEntries = allProjects.filter(
     <ProjectGroup group="prose-writing" entries={proseEntries} variant="titles" />
   </PageSection>
 )}
+
+<Contact />

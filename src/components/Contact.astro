@@ -1,0 +1,77 @@
+---
+// src/components/Contact.astro
+// The Contact section: a form that posts to the contact Worker. utils/contact.config.ts names
+// the endpoint, the fields and the messages; utils/contact.js submits the form.
+import PageSection from './PageSection.astro';
+import {
+  CONTACT_ENDPOINT,
+  CONTACT_ERROR,
+  CONTACT_FIELDS,
+  CONTACT_SENDING_LABEL,
+  CONTACT_SUBMIT_LABEL,
+  CONTACT_SUCCESS,
+} from '../utils/contact.config';
+---
+
+<PageSection>
+  <h2 class="section__title" id="section-contact">Contact</h2>
+  <form
+    class="form"
+    id="contact-form"
+    data-endpoint={CONTACT_ENDPOINT}
+    data-error={CONTACT_ERROR}
+    data-sending-label={CONTACT_SENDING_LABEL}
+    data-success={CONTACT_SUCCESS}
+  >
+    <!-- Honeypot: positioned off-screen by CSS rather than type="hidden", since most bots skip
+         hidden inputs but few skip ones merely positioned. A value here is sent as `honeypot`. -->
+    <input
+      type="text"
+      name="company"
+      class="form__honeypot"
+      autocomplete="off"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+    <div class="flex-content">
+      {CONTACT_FIELDS.map((field) => (
+        <div class={field.half ? 'flex__small--12 flex__large--6' : 'flex__small--12'}>
+          <label class="form__label" for={`contact-${field.name}`}>{field.label}</label>
+          {field.type === 'textarea' ? (
+            <textarea
+              id={`contact-${field.name}`}
+              name={field.name}
+              required={field.required}
+              maxlength={field.maxLength}
+              rows="5"
+            />
+          ) : field.type === 'select' ? (
+            <select id={`contact-${field.name}`} name={field.name} required={field.required}>
+              <option value="" disabled selected>{field.placeholder}</option>
+              {field.options?.map((option) => (
+                <option value={option}>{option}</option>
+              ))}
+            </select>
+          ) : (
+            <input
+              type={field.type}
+              id={`contact-${field.name}`}
+              name={field.name}
+              required={field.required}
+              maxlength={field.maxLength}
+              placeholder={field.placeholder}
+              autocomplete={field.autocomplete}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+    <button type="submit" class="button form__submit">{CONTACT_SUBMIT_LABEL}</button>
+    <p class="form__status" role="status"></p>
+  </form>
+</PageSection>
+
+<script>
+  import { initContactForm } from '../utils/contact.js';
+  initContactForm('contact-form');
+</script>

@@ -26,7 +26,7 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss
+    ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss  _forms.scss
     ├── _header-bar-tokens.scss  _theme-toggle-tokens.scss  _footer-tokens.scss  _buttons-tokens.scss
     └── _sections.scss  _about.scss  _projects.scss  _prose.scss
 ```
@@ -160,6 +160,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
+| `_forms` | `.form`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
 | `_sections` | `.section__content`, `.section__title`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_projects` | `.project__item`, `.project__item--title`, `.project__link`, `.project__link--title`, `.project__tabs--single`, `.project__image`, `.project__cover`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |

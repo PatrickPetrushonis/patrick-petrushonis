@@ -23,6 +23,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Baked into the bundle by the build; the contact Worker holds the same value.
+    env:
+      PUBLIC_CONTACT_FORM_TOKEN: ${{ secrets.PUBLIC_CONTACT_FORM_TOKEN }}
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
