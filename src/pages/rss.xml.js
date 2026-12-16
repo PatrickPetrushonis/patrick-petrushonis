@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import { getPublishedChaptersSorted, chapterHeading } from '../lib/prose.js';
+import { getPublishedChaptersSorted, chapterHeading, chapterUrl } from '../lib/prose.js';
 
 export async function GET(context) {
   const chapters = (await getPublishedChaptersSorted()).sort(
@@ -14,7 +14,7 @@ export async function GET(context) {
       title: `Vol. ${entry.data.volume}: ${chapterHeading(entry.data)}`,
       pubDate: entry.data.publishDate,
       description: entry.data.description,
-      link: `/chapters/${entry.id}/`,
+      link: chapterUrl(entry),
     })),
   });
 }

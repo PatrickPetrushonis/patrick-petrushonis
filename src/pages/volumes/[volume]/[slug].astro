@@ -1,18 +1,20 @@
 ---
 import { render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import PageSection from '../../components/PageSection.astro';
+import Layout from '../../../layouts/Layout.astro';
+import PageSection from '../../../components/PageSection.astro';
 import {
   getPublishedChaptersSorted,
   estimateReadingStats,
   chapterHeading,
   actLabel,
-} from '../../lib/prose.js';
+  chapterSlug,
+  chapterUrl,
+} from '../../../lib/prose.js';
 
 export async function getStaticPaths() {
   const chapters = await getPublishedChaptersSorted();
   return chapters.map((entry, index) => ({
-    params: { slug: entry.id },
+    params: { volume: String(entry.data.volume), slug: chapterSlug(entry) },
     props: {
       entry,
       prev: index > 0 ? chapters[index - 1] : null,
@@ -39,8 +41,8 @@ const act = actLabel(entry.data);
     </div>
 
     <nav class="chapter__nav" aria-label="Chapter navigation">
-      {prev && <a href={`/chapters/${prev.id}/`}>Previous chapter</a>}
-      {next && <a class="chapter__nav-link--next" href={`/chapters/${next.id}/`}>Next chapter</a>}
+      {prev && <a href={chapterUrl(prev)}>Previous chapter</a>}
+      {next && <a class="chapter__nav-link--next" href={chapterUrl(next)}>Next chapter</a>}
     </nav>
   </PageSection>
 </Layout>

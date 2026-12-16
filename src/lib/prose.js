@@ -3,9 +3,13 @@ import { getCollection } from 'astro:content';
 // Only chapters whose publishDate has actually passed - a static
 // build has no server to re-check this later, so a chapter dated in
 // the future stays invisible until the site is rebuilt again after
-// that date, not the moment it arrives.
+// that date, not the moment it arrives. The dev server lists every
+// chapter so unreleased ones can be read locally.
 export async function getPublishedChaptersSorted() {
-  const chapters = await getCollection('prose', ({ data }) => data.publishDate <= new Date());
+  const chapters = await getCollection(
+    'prose',
+    ({ data }) => import.meta.env.DEV || data.publishDate <= new Date(),
+  );
   return chapters.sort((a, b) => {
     if (a.data.volume !== b.data.volume) return a.data.volume - b.data.volume;
     return a.data.order - b.data.order;
@@ -38,4 +42,14 @@ const ACT_NUMERALS = ['I', 'II', 'III'];
 // "Act II" for a section inside an act, null before the first act.
 export function actLabel(data) {
   return data.act ? `Act ${ACT_NUMERALS[data.act - 1]}` : null;
+}
+
+// The last part of a section's id: its file name without the volume folder.
+export function chapterSlug(entry) {
+  return entry.id.split('/').pop();
+}
+
+// The page of a section: /volumes/<volume>/<file name>/.
+export function chapterUrl(entry) {
+  return `/volumes/${entry.data.volume}/${chapterSlug(entry)}/`;
 }
