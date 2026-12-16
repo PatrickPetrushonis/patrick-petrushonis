@@ -69,14 +69,9 @@ const isHomePage = Astro.url.pathname === '/';
       </div>
     </div>
 
-    <!-- Target for initFooterPadding below - a real stylesheet rule
-         generated at runtime, not an inline style on #section-top
-         itself. Starts empty; populated on load. -->
-    <style id="footer-padding-style"></style>
-
     <script>
       import { formatPreElements } from '../utils/pre';
-      import { initFooterPadding } from '../utils/layout';
+      import { initShellPadding } from '../utils/layout';
       import { initHashNavigationOnLoad } from '../utils/scroll';
 
       // Dedents any <pre> blocks on the page. Currently a no-op for
@@ -84,13 +79,18 @@ const isHomePage = Astro.url.pathname === '/';
       // page); handles any future content that adds one.
       formatPreElements();
 
-      // The footer's position: absolute; bottom: 0 removes it from
-      // normal flow, so #section-top's own height doesn't naturally
-      // include it. This padding reserves the matching space so
-      // in-flow content isn't hidden underneath it, re-measured on
-      // resize since responsive text wrapping can change the
-      // footer's actual height.
-      initFooterPadding('#section-top', '.footer-container', 'footer-padding-style');
+      // The fixed header and the footer's position: absolute; bottom: 0
+      // remove both from normal flow, so #section-top's own height
+      // doesn't naturally include them. This padding reserves the
+      // measured space so in-flow content isn't hidden underneath
+      // either, re-measured whenever one changes size.
+      initShellPadding(
+        '#section-top',
+        '.header-container',
+        '.footer-container',
+        'header-container--slim',
+        'shell-padding-style',
+      );
 
       // Handles arriving at a URL like /#section-about from another
       // page (e.g. a nav link clicked on the 404 page) with the same

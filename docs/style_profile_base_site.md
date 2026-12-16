@@ -136,7 +136,7 @@ The theme toggle is 42px; return-to-top is 44px; the hamburger (28 × 24px) is e
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="footer-padding-style">`, filled by `initFooterPadding`. Class names in content files (`set:html` fragments, markdown) count as markup uses.
+The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="shell-padding-style">`, created and filled by `initShellPadding`, which measures `.header-container` (while it is not slim) and `.footer-container` and sets the top and bottom padding of `#section-top`. Class names in content files (`set:html` fragments, markdown) count as markup uses.
 
 ## 12.2 Script-affected selectors
 
