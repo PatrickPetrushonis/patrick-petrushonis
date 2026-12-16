@@ -87,7 +87,11 @@ bot commit counts as activity is unconfirmed.
 │       └── scroll.js
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml
+│       ├── deploy.yml
+│       └── keepalive.yml
+├── scripts/
+│   ├── check_styles.py              # style checker; docs/style_profile_base_site.md
+│   └── convert_odt_to_prose.py      # manuscript .odt to prose Markdown files
 └── package.json
 ```
 
@@ -148,6 +152,41 @@ only. `description` is optional.
 - Nothing currently checks for a duplicate or skipped `order` or
   `chapterNumber` within a volume. Getting this right is a manual
   responsibility for now.
+
+### Converting a manuscript
+
+`scripts/convert_odt_to_prose.py` converts a manuscript `.odt` into one Markdown
+file per section under `src/content/prose/volume-N/`, with the frontmatter above
+and a `publishDate` for each. It needs Python 3.9 or later and runs from the
+project root. Check the manuscript first with `--dry-run`, which writes nothing:
+
+```bash
+scripts/convert_odt_to_prose.py MANUSCRIPT.odt --volume 2 --first-release 2027-09-17 --dry-run
+```
+
+Run the same command without `--dry-run` to write the files.
+
+| Argument | Meaning |
+| :--- | :--- |
+| `MANUSCRIPT.odt` | The manuscript. A relative path or an absolute path. |
+| `--volume N` | The volume number. It sets `volume` in the frontmatter and the output directory `src/content/prose/volume-N/`. |
+| `--first-release YYYY-MM-DD` | The release date of the first section. |
+| `--together N` | How many sections, from the first, release together on that date (default 1). Each later section releases on the next Friday. |
+| `--time HH:MM` and `--zone ZONE` | The release time and its IANA zone (default `09:00` and `America/Los_Angeles`). The offset in each `publishDate` follows daylight saving time. |
+| `--dest DIR` | An output directory in place of `src/content/prose/volume-N/`. |
+| `--heading-style`, `--back-matter-style`, `--log-style` | The manuscript's paragraph style names (defaults `Heading_20_2`, `Heading_20_1` and `normal`). |
+| `--dry-run` | Checks the manuscript and lists each file with its word count and release time. Where files already exist it reports whether each one matches. |
+
+- The manuscript's headings are `Prologue`, `Chapter N - Title (POV)` with an
+  upper-case point of view, `Interlude - Title` and `Epilogue - Title`.
+  Chapters count up from 1. A table whose text is `Act I`, `Act II` or `Act III`
+  starts an act. Interlude and epilogue text in the log style is wrapped in
+  `<div class="prose__log">`.
+- The script refuses a destination that already holds files and stops without
+  writing when a heading does not parse or a paragraph's words change in
+  conversion.
+- After a run, check the files with `npm run build`; a section dated in the
+  future appears only after its release date.
 
 ## Commands
 
