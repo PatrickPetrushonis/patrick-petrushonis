@@ -59,7 +59,7 @@ bot commit counts as activity is unconfirmed.
 │   │   └── ScrollToTop.astro
 │   ├── content/
 │   │   ├── projects/
-│   │   │   └── projects.json    # the Projects section's actual content
+│   │   │   └── projects.json    # the Game Development and Prose Writing cards
 │   │   └── prose/
 │   │       └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
 │   │                                 # interlude-01.md, interlude-02.md, epilogue.md
@@ -105,7 +105,8 @@ smooth-scroll offsets, hash navigation, header and footer padding) lives in
 
 ### Projects
 
-The Projects section's data lives in `src/content/projects/projects.json`,
+The Game Development and Prose Writing sections' data lives in
+`src/content/projects/projects.json`,
 typed by the schema in `src/content.config.ts`. Adding, removing, or
 reordering a project means editing that JSON file. `order` is a plain
 number, not a string, so no parsing is needed to sort by it. Nothing
@@ -220,7 +221,7 @@ resolve to.
 
 ## Known gaps
 
-- **A volume's card in the Projects section is added by hand.** A new
+- **A volume's card in the Prose Writing section is added by hand.** A new
   volume needs an entry with `id` `volume-N` and `category`
   `prose-writing` in `src/content/projects/projects.json`, and a cover
   image at `public/app/img/project-volume-N.webp`. The card and the

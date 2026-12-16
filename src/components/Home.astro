@@ -24,8 +24,6 @@ const proseEntries = allProjects.filter(
 ---
 
 <PageSection>
-  <h2 class="section__title" id="section-about">About</h2>
-  <hr class="section__rule--about" />
   <div class="flex-content flex__small--alt">
     <div class="flex__small--12 flex__large--6 center">
       <img
@@ -43,10 +41,13 @@ const proseEntries = allProjects.filter(
 </PageSection>
 
 <PageSection>
-  <h2 class="section__title" id="section-projects">Projects</h2>
-  <hr class="section__rule--projects" />
-  <ProjectGroup title="Game Development" group="game-development" entries={gameDevEntries} />
-  {SHOW_PROSE && proseEntries.length > 0 && (
-    <ProjectGroup title="Prose Writing" group="prose-writing" entries={proseEntries} />
-  )}
+  <h2 class="section__title" id="section-game-development">Game Development</h2>
+  <ProjectGroup group="game-development" entries={gameDevEntries} />
 </PageSection>
+
+{SHOW_PROSE && proseEntries.length > 0 && (
+  <PageSection>
+    <h2 class="section__title" id="section-prose-writing">Prose Writing</h2>
+    <ProjectGroup group="prose-writing" entries={proseEntries} variant="titles" />
+  </PageSection>
+)}

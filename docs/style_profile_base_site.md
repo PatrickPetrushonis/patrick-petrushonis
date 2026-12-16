@@ -2,7 +2,7 @@
 
 Profile for `scss_style_guide.md` (§16). It holds every fact specific to the base site (`patrick-petrushonis`, Astro). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
 
-*Last reviewed: 2026-12-15. Stack: Dart Sass module system, loaded through `src/styles/main.scss` from `src/layouts/Layout.astro`. Markup is Astro (`class="…"`). Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+*Last reviewed: 2026-12-16. Stack: Dart Sass module system, loaded through `src/styles/main.scss` from `src/layouts/Layout.astro`. Markup is Astro (`class="…"`). Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
 
 ---
 
@@ -64,7 +64,7 @@ Script constants that mirror a CSS value: the offset `77` in `smoothScrollTo` an
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background; rule-icon knockout patch | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
 | `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
 | `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#006cb2` | primary-light `#009bff` |
@@ -94,9 +94,7 @@ Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. Th
 
 ## 4.3 Image mixins
 
-| Mixin | Defined in | Path built |
-|---|---|---|
-| `rule-icon` | `components/_sections` | `/app/img/rule-<name>.svg` |
+None.
 
 ## 7.1 Rows outside the grid
 
@@ -108,7 +106,7 @@ Exempt role: dark `fill-strong` (2.67:1 against `surface`), listed in §15.9. Th
 
 ## 8.2 Hover and transitions
 
-Project thumbnails use `scale(1.05, 1.05)` on hover. `.project__details` animates only margin and padding over 0.5s; that is why it does not use `$transition`.
+Project thumbnails and title tabs use `scale(1.05, 1.05)` on hover. `.project__details` animates only margin and padding over 0.5s; that is why it does not use `$transition`.
 
 ## 9.2 Long-form content
 
@@ -162,17 +160,17 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
-| `_sections` | `.section__container`, `.section__content`, `.section__title`, `.section__rule--about`, `.section__rule--projects`, `.flex__small--alt` | Themed |
+| `_sections` | `.section__content`, `.section__title`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
-| `_projects` | `.project__item`, `.project__link`, `.project__image`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
+| `_projects` | `.project__item`, `.project__item--title`, `.project__link`, `.project__link--title`, `.project__tabs--single`, `.project__image`, `.project__cover`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.content`, `.project-tabs`.
+Markup hooks with no rule: `.content`, `.project-tabs`, `.section__container`.
 
-The `.content` hook wraps the page slot in `Layout.astro`. The `.project-tabs` hook is the container that `utils/tabs.js` queries. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`. The `.project-tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 

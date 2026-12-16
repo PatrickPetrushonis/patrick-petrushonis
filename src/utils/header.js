@@ -29,8 +29,8 @@ export function initHeader() {
     navList?.classList.remove('show-nav');
   }
 
-  // Smooth scroll for same-page anchor links (About/Projects nav
-  // items). Direct navigation to /#section-about from another page
+  // Smooth scroll for same-page anchor links (the section nav items).
+  // Direct navigation to /#section-game-development from another page
   // still navigates normally here; Layout.astro's
   // initHashNavigationOnLoad handles the offset-aware scroll once
   // that page loads.

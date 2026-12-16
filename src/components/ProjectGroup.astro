@@ -1,7 +1,10 @@
 ---
 // src/components/ProjectGroup.astro
 // One category of projects: a hidden radio per entry, a row of
-// thumbnails, and a details block per entry. Each group has its own
+// tabs (thumbnails, or each entry's title when variant is 'titles'), and
+// a details block per entry. The row is hidden when there is one tab or
+// none, and stays in the markup so tabs.js still marks the details as
+// selected. The section title is the page's, not this component's. Each group has its own
 // radio name so selections in one group never affect another. The
 // script below (src/utils/tabs.js) discovers this group's own ids
 // from its own radios at runtime, rather than needing them passed in
@@ -10,15 +13,16 @@
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  title: string;
   group: string;
   entries: CollectionEntry<'projects'>[];
+  variant?: 'thumbnails' | 'titles';
 }
 
-const { title, group, entries } = Astro.props;
+const { group, entries, variant = 'thumbnails' } = Astro.props;
+const titled = variant === 'titles';
+const single = entries.length <= 1;
 ---
 
-<h3>{title}</h3>
 <div class="project-tabs">
   {entries.map((entry, index) => (
     <input
@@ -30,16 +34,34 @@ const { title, group, entries } = Astro.props;
     />
   ))}
 
-  <div class="flex-content flex__small--alt">
+  <div
+    class={single ? 'flex-content flex__small--alt project__tabs--single' : 'flex-content flex__small--alt'}
+  >
     {entries.map((entry) => (
-      <div class="flex__small--3 project__item">
-        <button type="button" data-tab={`tab-${entry.id}`} class="project__link">
-          <img
-            src={`/app/img/project-${entry.id}.webp`}
-            class="project__image"
-            alt={entry.data.title}
-          />
-        </button>
+      <div
+        class={
+          titled
+            ? 'flex__small--12 flex__large--3 project__item project__item--title'
+            : 'flex__small--3 project__item'
+        }
+      >
+        {titled ? (
+          <button
+            type="button"
+            data-tab={`tab-${entry.id}`}
+            class="button project__link project__link--title"
+          >
+            {entry.data.title}
+          </button>
+        ) : (
+          <button type="button" data-tab={`tab-${entry.id}`} class="project__link">
+            <img
+              src={`/app/img/project-${entry.id}.webp`}
+              class="project__image"
+              alt={entry.data.title}
+            />
+          </button>
+        )}
       </div>
     ))}
   </div>
@@ -47,7 +69,22 @@ const { title, group, entries } = Astro.props;
   {entries.map((entry) => (
     <div id={`project-${entry.id}`} class="project__details" data-for-tab={`tab-${entry.id}`}>
       <h3>{entry.data.title}</h3>
-      <div set:html={entry.data.details} />
+      {titled ? (
+        <div class="flex-content flex__small--alt">
+          <div class="flex__small--12 flex__large--3">
+            <img
+              src={`/app/img/project-${entry.id}.webp`}
+              class="project__cover"
+              alt={`Cover of ${entry.data.title}`}
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex__small--12 flex__large--9" set:html={entry.data.details} />
+        </div>
+      ) : (
+        <div set:html={entry.data.details} />
+      )}
     </div>
   ))}
 </div>

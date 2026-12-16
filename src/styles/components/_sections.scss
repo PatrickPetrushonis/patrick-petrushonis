@@ -1,37 +1,5 @@
 @use '../utilities' as *;
 
-@mixin rule-icon($name) {
-  position: relative;
-  border: 0;
-  border-top: 1px solid theme(border);
-  display: block;
-  height: 1px;
-  margin: 0 0 $space-lg;
-  overflow: visible;
-  padding: 0;
-
-  &:after {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    background-image: url('/app/img/rule-' + $name + '.svg');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    content: '';
-    display: block;
-    height: 12px;
-    transform: translateY(-50%) translateX(-50%);
-    width: 12px;
-  }
-}
-
-// The rule-icon knockout patch is filled with the page surface so the
-// rule line does not show behind the icon in either theme.
-.section__container {
-  hr:after { background-color: theme(surface); }
-}
-
 .section__content {
   margin: 0 auto;
   max-width: $large-screen;
@@ -45,9 +13,6 @@
 .section__title {
   text-align: center;
 }
-
-.section__rule--about { @include rule-icon('about'); }
-.section__rule--projects { @include rule-icon('projects'); }
 
 // Modifier for a .flex-content row: its columns stretch to the row height.
 .flex__small--alt {
