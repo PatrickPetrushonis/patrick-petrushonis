@@ -30,7 +30,7 @@ export function initHeader() {
   }
 
   // Smooth scroll for same-page anchor links (the section nav items).
-  // Direct navigation to /#section-game-development from another page
+  // Direct navigation to /#section-games from another page
   // still navigates normally here; Layout.astro's
   // initHashNavigationOnLoad handles the offset-aware scroll once
   // that page loads.

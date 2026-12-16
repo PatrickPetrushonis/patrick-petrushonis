@@ -1,24 +1,24 @@
 @use '../utilities' as *;
 
-// Script-toggled: .selected on .project__link and .project__details
-// (set by Home.astro).
-.project__item {
+// Script-toggled: .selected on .tabs__link and .panel (set by utils/tabs.js). A panel that no
+// tab opens carries .selected in its markup.
+.tabs__item {
   display: flex;
   margin: $space-md 0;
 }
 
 // A title tab is a few pixels shorter than a thumbnail, so it sits closer to the next one.
-.project__item--title {
+.tabs__item--title {
   margin: $space-sm 0;
 }
 
 // One tab or none: the row is hidden and the details block opens on its own. It follows
 // .flex-content in load order, so its display wins over the grid container's.
-.project__tabs--single {
+.tabs__row--single {
   display: none;
 }
 
-.project__link {
+.tabs__link {
   background: color(primary, mild);
   border: 1px solid transparent;
   cursor: pointer;
@@ -40,13 +40,13 @@
   }
 }
 
-// Prose-writing tab: the entry's title on the brand fill. .button supplies the type size, the
-// color and the minimum width. .project__link follows .button by load order and sets the fill
+// Title tab: the entry's title on the brand fill. .button supplies the type size, the
+// color and the minimum width. .tabs__link follows .button by load order and sets the fill
 // and the padding, so this rule restates the padding at every width, and a <button> does not
 // inherit the page font, so it sets the family. Light text measures 4.94:1 on the fill and
 // 6.18:1 on the darker hover fill (WCAG relative luminance); the thumbnail hover fill gives
 // 2.62:1, so this tab hovers to `mid`.
-.project__link--title {
+.tabs__link--title {
   font-family: inherit;
   margin: 0;
   padding: $space-sm $space-md;
@@ -56,7 +56,7 @@
   }
 }
 
-.project__image {
+.tabs__image {
   display: block;
   height: auto;
   margin: 0 auto;
@@ -64,9 +64,9 @@
   max-width: 100%;
 }
 
-// A volume's cover beside its description. Narrow screens cap the width so a portrait cover does
+// A cover or a logo beside its text. Narrow screens cap the width so a portrait cover does
 // not fill the screen; from the small breakpoint the 3-column cell sets the width.
-.project__cover {
+.panel__cover {
   display: block;
   height: auto;
   margin: 0 auto;
@@ -79,7 +79,7 @@
 
 // Collapsed by default. .selected expands the block; only margin and
 // padding animate, height, opacity, and visibility change at once.
-.project__details {
+.panel {
   border: 1px solid theme(border);
   height: 0;
   margin: 0;
@@ -105,8 +105,8 @@
   }
 }
 
-// Hidden radio inputs hold each group's selected project; the script in
-// Home.astro mirrors their state onto .selected.
-.project-tab__radio {
+// Hidden radio inputs hold each group's selected tab; utils/tabs.js mirrors their state onto
+// .selected.
+.tabs__radio {
   display: none;
 }

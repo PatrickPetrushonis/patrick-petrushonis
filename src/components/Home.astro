@@ -1,27 +1,10 @@
 ---
 // src/components/Home.astro
-import { getCollection } from 'astro:content';
-import aboutData from '../content/about/about.json';
 import PageSection from './PageSection.astro';
-import ProjectGroup from './ProjectGroup.astro';
+import Games from './Games.astro';
+import Writing from './Writing.astro';
 import Contact from './Contact.astro';
-import { SHOW_PROSE } from '../lib/features.js';
-import { getPublishedChaptersSorted } from '../lib/prose.js';
-import { getVolumes } from '../lib/volumes.js';
-
-const allProjects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const gameDevEntries = allProjects.filter((e) => e.data.category === 'game-development');
-// A volume's card (id `volume-N`) appears once the volume has a published
-// chapter, the same source the header's volume links come from. The group
-// renders only when SHOW_PROSE is on and a card remains.
-const releasedVolumes = getVolumes(await getPublishedChaptersSorted());
-const proseEntries = allProjects.filter(
-  (e) =>
-    e.data.category === 'prose-writing' &&
-    releasedVolumes.some((volume) => e.id === `volume-${volume}`),
-);
+import { ABOUT_PARAGRAPHS, ABOUT_PORTRAIT } from '../config/about';
 ---
 
 <PageSection>
@@ -29,28 +12,20 @@ const proseEntries = allProjects.filter(
     <div class="flex__small--12 flex__large--6 center">
       <img
         class="about__portrait"
-        src={aboutData.portrait.src}
-        alt={aboutData.portrait.alt}
+        src={ABOUT_PORTRAIT.src}
+        alt={ABOUT_PORTRAIT.alt}
       />
     </div>
     <div class="flex__small--12 flex__large--6">
-      {aboutData.paragraphs.map((paragraph) => (
+      {ABOUT_PARAGRAPHS.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
     </div>
   </div>
 </PageSection>
 
-<PageSection>
-  <h2 class="section__title" id="section-game-development">Game Development</h2>
-  <ProjectGroup group="game-development" entries={gameDevEntries} />
-</PageSection>
+<Games />
 
-{SHOW_PROSE && proseEntries.length > 0 && (
-  <PageSection>
-    <h2 class="section__title" id="section-prose-writing">Prose Writing</h2>
-    <ProjectGroup group="prose-writing" entries={proseEntries} variant="titles" />
-  </PageSection>
-)}
+<Writing />
 
 <Contact />

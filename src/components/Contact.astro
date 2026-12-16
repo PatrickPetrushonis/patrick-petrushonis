@@ -1,6 +1,6 @@
 ---
 // src/components/Contact.astro
-// The Contact section: a form that posts to the contact Worker. utils/contact.config.ts names
+// The Contact section: a form that posts to the contact Worker. config/contact.ts names
 // the endpoint, the fields and the messages; utils/contact.js submits the form.
 import PageSection from './PageSection.astro';
 import {
@@ -10,7 +10,7 @@ import {
   CONTACT_SENDING_LABEL,
   CONTACT_SUBMIT_LABEL,
   CONTACT_SUCCESS,
-} from '../utils/contact.config';
+} from '../config/contact';
 ---
 
 <PageSection>

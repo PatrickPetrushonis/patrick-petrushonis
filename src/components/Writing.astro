@@ -1,0 +1,29 @@
+---
+// src/components/Writing.astro
+// The Writing section: one tab per volume, from config/writing.ts. A volume's tab appears once
+// the volume has a published chapter, the same source the Writing link of the header menu comes
+// from. The section renders only when SHOW_PROSE is on and a tab remains.
+import PageSection from './PageSection.astro';
+import TabGroup from './TabGroup.astro';
+import { VOLUMES } from '../config/writing';
+import { SHOW_PROSE } from '../lib/features.js';
+import { getPublishedChaptersSorted } from '../lib/prose.js';
+import { getVolumes } from '../lib/volumes.js';
+
+const releasedVolumes = getVolumes(await getPublishedChaptersSorted());
+const entries = VOLUMES.filter((entry) => releasedVolumes.includes(entry.volume)).map(
+  (entry) => ({
+    id: `volume-${entry.volume}`,
+    title: entry.title,
+    image: entry.image,
+    details: entry.details,
+  }),
+);
+---
+
+{SHOW_PROSE && entries.length > 0 && (
+  <PageSection>
+    <h2 class="section__title" id="section-writing">Writing</h2>
+    <TabGroup group="writing" entries={entries} variant="titles" />
+  </PageSection>
+)}

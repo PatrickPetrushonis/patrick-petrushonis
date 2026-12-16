@@ -1,0 +1,12 @@
+---
+// src/components/Games.astro
+// The Games section: one tab per game, from config/games.ts.
+import PageSection from './PageSection.astro';
+import TabGroup from './TabGroup.astro';
+import { GAMES } from '../config/games';
+---
+
+<PageSection>
+  <h2 class="section__title" id="section-games">Games</h2>
+  <TabGroup group="games" entries={GAMES} />
+</PageSection>

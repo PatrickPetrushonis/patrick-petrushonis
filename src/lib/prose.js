@@ -6,8 +6,13 @@ import { getCollection } from 'astro:content';
 // that date, not the moment it arrives. The dev server lists every
 // chapter so unreleased ones can be read locally.
 export async function getPublishedChaptersSorted() {
-  const chapters = await getCollection(
-    'prose',
+  const entries = await getCollection('prose');
+  // A wrong loader `base` in content.config.ts gives an empty collection and no error, and every
+  // chapter is dated ahead, so an empty result would pass for a correct one.
+  if (entries.length === 0) {
+    throw new Error('The prose collection holds no entries: check `base` in src/content.config.ts.');
+  }
+  const chapters = entries.filter(
     ({ data }) => import.meta.env.DEV || data.publishDate <= new Date(),
   );
   return chapters.sort((a, b) => {

@@ -30,7 +30,7 @@ export function initScrollThresholdClass(element, threshold, className) {
 // header-height offset used for in-page nav clicks. Needed because
 // the browser's own native hash-scroll-on-load is instant and doesn't
 // know about the fixed header's height - without this, arriving at
-// /#section-game-development from another page lands the target section
+// /#section-games from another page lands the target section
 // partially hidden behind the header.
 export function initHashNavigationOnLoad(offset = 77) {
   const hash = window.location.hash;

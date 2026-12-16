@@ -1,0 +1,89 @@
+---
+// src/components/TabGroup.astro
+// One group of tabs: a hidden radio per entry, a row of tabs (thumbnails, or each entry's title
+// when variant is 'titles'), and a panel per entry. The row is hidden when there is one tab or
+// none, and stays in the markup so tabs.js still marks the panel as selected. The section title
+// is the page's, not this component's. Each group has its own radio name so selections in one
+// group never affect another. The script below (src/utils/tabs.js) discovers this group's own
+// ids from its own radios at runtime, rather than needing them passed in from the server -
+// define:vars would force this script to be inlined rather than bundled, which breaks the
+// import it needs.
+import type { TabEntry } from '../config/types';
+
+interface Props {
+  group: string;
+  entries: readonly TabEntry[];
+  variant?: 'thumbnails' | 'titles';
+}
+
+const { group, entries, variant = 'thumbnails' } = Astro.props;
+const titled = variant === 'titles';
+const single = entries.length <= 1;
+---
+
+<div class="tabs">
+  {entries.map((entry, index) => (
+    <input
+      type="radio"
+      name={`tabs-${group}`}
+      id={`tab-${entry.id}`}
+      class="tabs__radio"
+      checked={index === 0}
+    />
+  ))}
+
+  <div
+    class={single ? 'flex-content flex__small--alt tabs__row--single' : 'flex-content flex__small--alt'}
+  >
+    {entries.map((entry) => (
+      <div
+        class={
+          titled
+            ? 'flex__small--12 flex__large--3 tabs__item tabs__item--title'
+            : 'flex__small--3 tabs__item'
+        }
+      >
+        {titled ? (
+          <button
+            type="button"
+            data-tab={`tab-${entry.id}`}
+            class="button tabs__link tabs__link--title"
+          >
+            {entry.title}
+          </button>
+        ) : (
+          <button type="button" data-tab={`tab-${entry.id}`} class="tabs__link">
+            <img src={entry.image} class="tabs__image" alt={entry.title} />
+          </button>
+        )}
+      </div>
+    ))}
+  </div>
+
+  {entries.map((entry) => (
+    <div id={`panel-${entry.id}`} class="panel" data-for-tab={`tab-${entry.id}`}>
+      <h3>{entry.title}</h3>
+      {titled ? (
+        <div class="flex-content flex__small--alt">
+          <div class="flex__small--12 flex__large--3">
+            <img
+              src={entry.image}
+              class="panel__cover"
+              alt={`Cover of ${entry.title}`}
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex__small--12 flex__large--9" set:html={entry.details} />
+        </div>
+      ) : (
+        <div set:html={entry.details} />
+      )}
+    </div>
+  ))}
+</div>
+
+<script>
+  import { initAllRadioTabGroups } from '../utils/tabs.js';
+  initAllRadioTabGroups();
+</script>

@@ -59,7 +59,7 @@ export const CONTACT_FIELDS: readonly ContactField[] = [
     required: true,
     half: false,
     maxLength: 200,
-    options: ['Game Development', 'Prose Writing', 'Other'],
+    options: ['Games', 'Writing', 'Nonprofit', 'Other'],
   },
   {
     name: 'message',

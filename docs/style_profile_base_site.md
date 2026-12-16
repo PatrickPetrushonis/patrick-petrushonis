@@ -8,7 +8,7 @@ Profile for `scss_style_guide.md` (§16). It holds every fact specific to the ba
 
 ## 0.13 Code outside the styles
 
-Behavior of these is Unknown until read (0.13): `utils/*`, content files.
+Behavior of these is Unknown until read (0.13): `utils/*`, `config/*`, the prose files.
 
 ## 1.1 Layout
 
@@ -28,7 +28,7 @@ src/styles/
 └── components/
     ├── _header-bar.scss  _theme-toggle.scss  _footer.scss  _buttons.scss  _forms.scss
     ├── _header-bar-tokens.scss  _theme-toggle-tokens.scss  _footer-tokens.scss  _buttons-tokens.scss
-    └── _sections.scss  _about.scss  _projects.scss  _prose.scss
+    └── _sections.scss  _about.scss  _tabs.scss  _prose.scss
 ```
 
 ## 1.4 Reference site
@@ -58,7 +58,7 @@ Script constants that mirror a CSS value: the offset `77` in `smoothScrollTo` an
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header-container`, `.footer-container`, anything inside them, and the brand fills `.button`, `.button__return-top` and `.project__link`.
+`color()` applies to `.header-container`, `.footer-container`, anything inside them, and the brand fills `.button`, `.button__return-top` and `.tabs__link`.
 
 ## 3.2 Roles
 
@@ -106,7 +106,7 @@ None.
 
 ## 8.2 Hover and transitions
 
-Project thumbnails and title tabs use `scale(1.05, 1.05)` on hover. `.project__details` animates only margin and padding over 0.5s; that is why it does not use `$transition`.
+Project thumbnails and title tabs use `scale(1.05, 1.05)` on hover. `.panel` animates only margin and padding over 0.5s; that is why it does not use `$transition`.
 
 ## 9.2 Long-form content
 
@@ -134,7 +134,7 @@ The theme toggle is 42px; return-to-top is 44px; the hamburger (28 × 24px) is e
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="shell-padding-style">`, created and filled by `initShellPadding`, which measures `.header-container` (while it is not slim) and `.footer-container` and sets the top and bottom padding of `#section-top`. Class names in content files (`set:html` fragments, markdown) count as markup uses.
+The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="shell-padding-style">`, created and filled by `initShellPadding`, which measures `.header-container` (while it is not slim) and `.footer-container` and sets the top and bottom padding of `#section-top`. Class names in config files (`set:html` fragments) and in the prose files count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -145,7 +145,7 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 | `.header-container--slim` | `header.js` (`initScrollThresholdClass`, 100px) | `.header-container` | `_header-bar.scss`, `_theme-toggle.scss` |
 | `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
 | `.is-visible` | `scroll.js` (`initScrollThresholdClass`, 100px) | `.button__return-top` | `_buttons.scss` |
-| `.selected` | `tabs.js` | `.project__link`, `.project__details` | `_projects.scss` |
+| `.selected` | `tabs.js` | `.tabs__link`, `.panel` | `_tabs.scss` |
 | `.button--primary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
@@ -163,15 +163,15 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_forms` | `.form`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
 | `_sections` | `.section__content`, `.section__title`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
-| `_projects` | `.project__item`, `.project__item--title`, `.project__link`, `.project__link--title`, `.project__tabs--single`, `.project__image`, `.project__cover`, `.project__details`, `.project-tab__radio` | Brand fill; themed borders |
+| `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.content`, `.project-tabs`, `.section__container`.
+Markup hooks with no rule: `.content`, `.tabs`, `.section__container`.
 
-The `.content` hook wraps the page slot in `Layout.astro`. The `.project-tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 

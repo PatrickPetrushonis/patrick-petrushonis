@@ -1,7 +1,7 @@
 // src/utils/contact.js
 // Submits the Contact form (components/Contact.astro) to the contact Worker as JSON. The
 // endpoint and the messages come from the form's data attributes, which the component fills from
-// utils/contact.config.ts. PUBLIC_CONTACT_FORM_TOKEN is read when the site is built and is sent
+// config/contact.ts. PUBLIC_CONTACT_FORM_TOKEN is read when the site is built and is sent
 // in the X-Contact-Form-Token header; a build without it sends an empty header, which the Worker
 // answers with 403.
 const TOKEN = import.meta.env.PUBLIC_CONTACT_FORM_TOKEN ?? '';

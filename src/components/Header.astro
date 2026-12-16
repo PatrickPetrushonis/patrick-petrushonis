@@ -8,7 +8,7 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const { isHomePage } = Astro.props;
 
-// The Writing link points at the Prose Writing section, which Home.astro renders under the
+// The Writing link points at the Writing section, which Writing.astro renders under the
 // same conditions: SHOW_PROSE on and a volume with a published chapter.
 const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted()).length > 0;
 ---
@@ -49,7 +49,7 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
       <li>
         <a
           class="button"
-          href={isHomePage ? '#section-game-development' : '/#section-game-development'}
+          href={isHomePage ? '#section-games' : '/#section-games'}
           data-scroll="true"
         >
           Games
@@ -59,7 +59,7 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
         <li>
           <a
             class="button"
-            href={isHomePage ? '#section-prose-writing' : '/#section-prose-writing'}
+            href={isHomePage ? '#section-writing' : '/#section-writing'}
             data-scroll="true"
           >
             Writing

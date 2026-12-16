@@ -4,7 +4,7 @@
 #
 #   scripts/convert_odt_to_prose.py MANUSCRIPT.odt --volume 1 --first-release 2027-01-01 --together 18
 #
-# The files go to src/content/prose/volume-<N>/ of this repository unless --dest names a
+# The files go to src/prose/volume-<N>/ of this repository unless --dest names a
 # directory. The first --together sections (in reading order) release on --first-release at
 # --time in --zone; every later section releases on the next Friday after the one before. A
 # heading is `Prologue`, `Chapter <N> - <title> (<POV>)` with an upper-case point of view,
@@ -242,7 +242,7 @@ def parse_args():
     parser.add_argument('--time', default='09:00', metavar='HH:MM', help='release time (default 09:00)')
     parser.add_argument('--zone', default='America/Los_Angeles', help='IANA zone of the time')
     parser.add_argument('--dest', type=Path, metavar='DIR',
-                        help='output directory (default src/content/prose/volume-N)')
+                        help='output directory (default src/prose/volume-N)')
     parser.add_argument('--heading-style', default='Heading_20_2',
                         help='style of a section heading (default Heading_20_2)')
     parser.add_argument('--back-matter-style', default='Heading_20_1',
@@ -261,7 +261,7 @@ def parse_args():
         die(f'invalid --first-release, --time or --zone: {error}')
     args.source = args.source.expanduser().resolve()
     args.dest = (args.dest.expanduser().resolve() if args.dest
-                 else SITE / 'src' / 'content' / 'prose' / f'volume-{args.volume}')
+                 else SITE / 'src' / 'prose' / f'volume-{args.volume}')
     return args
 
 

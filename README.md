@@ -57,13 +57,11 @@ bot commit counts as activity is unconfirmed.
 │   │   ├── Header.astro
 │   │   ├── Home.astro
 │   │   └── ScrollToTop.astro
-│   ├── content/
-│   │   ├── projects/
-│   │   │   └── projects.json    # the Game Development and Prose Writing cards
-│   │   └── prose/
-│   │       └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
-│   │                                 # interlude-01.md, interlude-02.md, epilogue.md
-│   ├── content.config.ts        # schema for both collections above
+│   ├── config/                  # home page data: about, games, writing, nonprofit, contact
+│   ├── content.config.ts        # schema for the prose collection
+│   ├── prose/
+│   │   └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
+│   │                             # interlude-01.md, interlude-02.md, epilogue.md
 │   ├── lib/
 │   │   └── prose.js             # shared sort/filter/reading-stat helpers
 │   ├── layouts/
@@ -77,8 +75,8 @@ bot commit counts as activity is unconfirmed.
 │   │           ├── index.astro  # one route, every volume's table of contents
 │   │           └── [slug].astro # one route, every section of the volume
 │   ├── styles/
-│   │   ├── components/           # Header, Footer, Layout, Main partials
-│   │   ├── pages/                 # About, Banner, Buttons, Projects, Sections
+│   │   ├── base/                  # element rules, grid
+│   │   ├── components/            # one partial per component, with its tokens
 │   │   ├── utilities/             # variables, functions, mixins, helpers
 │   │   └── main.scss              # entry point; @use's the above
 │   └── utils/
@@ -103,19 +101,20 @@ smooth-scroll offsets, hash navigation, header and footer padding) lives in
 
 ## Content
 
-### Projects
+### Home page sections
 
-The Game Development and Prose Writing sections' data lives in
-`src/content/projects/projects.json`,
-typed by the schema in `src/content.config.ts`. Adding, removing, or
-reordering a project means editing that JSON file. `order` is a plain
-number, not a string, so no parsing is needed to sort by it. Nothing
-in any `.astro` file hardcodes project data directly.
+The home page's data lives in TypeScript files in `src/config/`: `about.ts`
+(portrait and paragraphs), `games.ts` (one entry per game), `writing.ts` (one
+entry per volume), `nonprofit.ts` (logo, text and links) and `contact.ts` (the
+form). The types are in `src/config/types.ts`. Adding, removing, or reordering a
+game or a volume means editing its array; the array order is the tab order. An
+entry's `image` is a path under `public/`, and `details` is an HTML fragment.
+Nothing in any `.astro` file hardcodes this data directly.
 
 ### Chapters
 
 A new section is a new Markdown file at
-`src/content/prose/volume-N/` (the collection itself is named `prose` in
+`src/prose/volume-N/` (the collection itself is named `prose` in
 `content.config.ts`): `prologue.md`, `chapter-NN.md`, `interlude-NN.md` or
 `epilogue.md`, with this frontmatter:
 
@@ -157,7 +156,7 @@ only. `description` is optional.
 ### Converting a manuscript
 
 `scripts/convert_odt_to_prose.py` converts a manuscript `.odt` into one Markdown
-file per section under `src/content/prose/volume-N/`, with the frontmatter above
+file per section under `src/prose/volume-N/`, with the frontmatter above
 and a `publishDate` for each. It needs Python 3.9 or later and runs from the
 project root. Check the manuscript first with `--dry-run`, which writes nothing:
 
@@ -170,11 +169,11 @@ Run the same command without `--dry-run` to write the files.
 | Argument | Meaning |
 | :--- | :--- |
 | `MANUSCRIPT.odt` | The manuscript. A relative path or an absolute path. |
-| `--volume N` | The volume number. It sets `volume` in the frontmatter and the output directory `src/content/prose/volume-N/`. |
+| `--volume N` | The volume number. It sets `volume` in the frontmatter and the output directory `src/prose/volume-N/`. |
 | `--first-release YYYY-MM-DD` | The release date of the first section. |
 | `--together N` | How many sections, from the first, release together on that date (default 1). Each later section releases on the next Friday. |
 | `--time HH:MM` and `--zone ZONE` | The release time and its IANA zone (default `09:00` and `America/Los_Angeles`). The offset in each `publishDate` follows daylight saving time. |
-| `--dest DIR` | An output directory in place of `src/content/prose/volume-N/`. |
+| `--dest DIR` | An output directory in place of `src/prose/volume-N/`. |
 | `--heading-style`, `--back-matter-style`, `--log-style` | The manuscript's paragraph style names (defaults `Heading_20_2`, `Heading_20_1` and `normal`). |
 | `--dry-run` | Checks the manuscript and lists each file with its word count and release time. Where files already exist it reports whether each one matches. |
 
@@ -222,7 +221,7 @@ resolve to.
 ## Contact form
 
 The Contact section posts to a Cloudflare Worker that mails the message through Resend. The form's
-endpoint, fields and messages are in `src/utils/contact.config.ts`; `src/utils/contact.js` submits it.
+endpoint, fields and messages are in `src/config/contact.ts`; `src/utils/contact.js` submits it.
 
 The Worker checks a shared token that the build bakes into the bundle. Set the repository's Actions
 secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a build without it sends
@@ -231,12 +230,11 @@ to `.env` and fill it.
 
 ## Known gaps
 
-- **A volume's card in the Prose Writing section is added by hand.** A new
-  volume needs an entry with `id` `volume-N` and `category`
-  `prose-writing` in `src/content/projects/projects.json`, and a cover
-  image at `public/app/img/project-volume-N.webp`. The card and the
-  header's volume link appear once the volume has a published chapter;
-  both come from the collection, so neither needs a template edit.
+- **A volume's tab in the Writing section is added by hand.** A new
+  volume needs an entry with `volume: N` in `src/config/writing.ts`, and a
+  cover image at the entry's `image` path (`public/app/img/project-volume-N.webp`).
+  The tab appears once the volume has a published chapter; that comes from
+  the collection, so no template needs an edit.
 - **No series landing page exists** connecting the volumes to each
   other - currently `/volumes/1/`, `/volumes/2/`, etc. are only
   reachable directly or from each other's chapter pages, not from one
