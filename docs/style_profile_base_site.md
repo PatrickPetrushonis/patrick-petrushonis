@@ -145,7 +145,7 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 | `.header-container--slim` | `header.js` (`initScrollThresholdClass`, 100px) | `.header-container` | `_header-bar.scss`, `_theme-toggle.scss` |
 | `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
 | `.is-visible` | `scroll.js` (`initScrollThresholdClass`, 100px) | `.button__return-top` | `_buttons.scss` |
-| `.selected` | `tabs.js` | `.tabs__link`, `.panel` | `_tabs.scss` |
+| `.selected` | `tabs.js`; markup (hard-coded in `Nonprofit.astro`) | `.tabs__link`, `.panel` | `_tabs.scss` |
 | `.button--primary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |

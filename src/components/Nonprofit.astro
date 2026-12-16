@@ -1,0 +1,41 @@
+---
+// src/components/Nonprofit.astro
+// The Nonprofit section: two paragraphs and a link to the organization's adoption page. The
+// text and the link are in config/nonprofit.ts.
+import PageSection from './PageSection.astro';
+import {
+  NONPROFIT_LINK,
+  NONPROFIT_LOGO,
+  NONPROFIT_NAME,
+  NONPROFIT_ROLE,
+  NONPROFIT_MISSION,
+} from '../config/nonprofit';
+---
+
+<PageSection>
+  <h2 class="section__title" id="section-nonprofit">Nonprofit</h2>
+  <!-- No tab opens this panel, so `selected` is in the markup. -->
+  <div class="panel selected">
+    <h3>{NONPROFIT_NAME}</h3>
+    <div class="flex-content flex__small--alt">
+      <div class="flex__small--12 flex__large--3">
+        <img
+          src={NONPROFIT_LOGO.src}
+          class="panel__cover"
+          alt={NONPROFIT_LOGO.alt}
+          decoding="async"
+          loading="lazy"
+        />
+      </div>
+      <div class="flex__small--12 flex__large--9">
+        <p>{NONPROFIT_ROLE}</p>
+        <p>{NONPROFIT_MISSION}</p>
+        <p>
+          <a href={NONPROFIT_LINK.href} target="_blank" rel="noopener noreferrer">
+            {NONPROFIT_LINK.label}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</PageSection>

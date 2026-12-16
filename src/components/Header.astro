@@ -69,6 +69,15 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
       <li>
         <a
           class="button"
+          href={isHomePage ? '#section-nonprofit' : '/#section-nonprofit'}
+          data-scroll="true"
+        >
+          Nonprofit
+        </a>
+      </li>
+      <li>
+        <a
+          class="button"
           href={isHomePage ? '#section-contact' : '/#section-contact'}
           data-scroll="true"
         >
