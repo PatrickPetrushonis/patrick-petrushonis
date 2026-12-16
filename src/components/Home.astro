@@ -5,14 +5,22 @@ import aboutData from '../content/about/about.json';
 import PageSection from './PageSection.astro';
 import ProjectGroup from './ProjectGroup.astro';
 import { SHOW_PROSE } from '../lib/features.js';
+import { getPublishedChaptersSorted } from '../lib/prose.js';
+import { getVolumes } from '../lib/volumes.js';
 
 const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const gameDevEntries = allProjects.filter((e) => e.data.category === 'game-development');
-// Rendering is gated by SHOW_PROSE below, not this filter - cheap
-// enough either way against an already-in-memory array.
-const proseEntries = allProjects.filter((e) => e.data.category === 'prose-writing');
+// A volume's card (id `volume-N`) appears once the volume has a published
+// chapter, the same source the header's volume links come from. The group
+// renders only when SHOW_PROSE is on and a card remains.
+const releasedVolumes = getVolumes(await getPublishedChaptersSorted());
+const proseEntries = allProjects.filter(
+  (e) =>
+    e.data.category === 'prose-writing' &&
+    releasedVolumes.some((volume) => e.id === `volume-${volume}`),
+);
 ---
 
 <PageSection>
@@ -38,7 +46,7 @@ const proseEntries = allProjects.filter((e) => e.data.category === 'prose-writin
   <h2 class="section__title" id="section-projects">Projects</h2>
   <hr class="section__rule--projects" />
   <ProjectGroup title="Game Development" group="game-development" entries={gameDevEntries} />
-  {SHOW_PROSE && (
+  {SHOW_PROSE && proseEntries.length > 0 && (
     <ProjectGroup title="Prose Writing" group="prose-writing" entries={proseEntries} />
   )}
 </PageSection>

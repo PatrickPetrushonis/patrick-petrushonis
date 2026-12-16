@@ -220,10 +220,12 @@ resolve to.
 
 ## Known gaps
 
-- **The nav has one link per volume with published content
-  (currently Volume 1 and Volume 2), added by hand.** A new volume
-  needs a manual `<li>` added to `Header.astro` when it starts;
-  nothing generates this list from the actual collection.
+- **A volume's card in the Projects section is added by hand.** A new
+  volume needs an entry with `id` `volume-N` and `category`
+  `prose-writing` in `src/content/projects/projects.json`, and a cover
+  image at `public/app/img/project-volume-N.webp`. The card and the
+  header's volume link appear once the volume has a published chapter;
+  both come from the collection, so neither needs a template edit.
 - **No series landing page exists** connecting the volumes to each
   other - currently `/volumes/1/`, `/volumes/2/`, etc. are only
   reachable directly or from each other's chapter pages, not from one
