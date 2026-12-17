@@ -1,34 +1,7 @@
 # patrickpetrushonis.github.io
 
 Personal portfolio and serial fiction site, built with Astro 7
-(`^7.3.5`). Originally a Vite + React project; converted to Astro's
-`astro-static` profile with the same portfolio content, SCSS, and
-visual design, served via a custom domain over GitHub Pages.
-
-## How weekly chapter releases actually work
-
-Read this before writing a chapter ahead of its release date.
-
-This is a static site: there is no server checking the current date on
-each visitor's request. A chapter's `publishDate` is only evaluated
-**at build time** - when `npm run build` runs, or when the deploy
-workflow rebuilds the site on a push. A chapter dated for next Monday
-does not appear on Monday on its own. It appears the next time the
-site is actually rebuilt *after* that date has passed.
-
-The deploy workflow rebuilds the site on every push to `main`, on a
-manual `workflow_dispatch` run, and on a `schedule:` trigger that runs
-every Friday at 16:03 and 17:03 UTC. A chapter written and committed in
-advance goes live on the first run after its `publishDate`. Cron runs
-in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
-run is 9:03 am Pacific in standard time, so the other run of each
-season is a spare rebuild. GitHub can start a scheduled run late under
-load, so a chapter can appear several minutes after its time.
-
-GitHub disables scheduled workflows in a public repository after 60
-days without repository activity. `.github/workflows/keepalive.yml`
-makes an empty commit when the last commit is 45 days old; whether a
-bot commit counts as activity is unconfirmed.
+(`^7.4.13`) and served from GitHub Pages on a custom domain.
 
 ## Project Structure
 
@@ -59,7 +32,7 @@ bot commit counts as activity is unconfirmed.
 │   ├── lib/
 │   │   ├── features.js          # feature flags
 │   │   ├── prose.js             # shared sort/filter/reading-stat helpers
-│   │   └── volumes.js
+│   │   └── volumes.js           # distinct volume numbers in a chapter list
 │   ├── layouts/
 │   │   └── Layout.astro
 │   ├── pages/
@@ -76,15 +49,17 @@ bot commit counts as activity is unconfirmed.
 │   │   ├── utilities/             # variables, functions, mixins, helpers
 │   │   └── main.scss              # entry point; @use's the above
 │   └── utils/
-│       ├── contact.js
-│       ├── footer.config.ts
-│       ├── header.js
-│       ├── layout.js
-│       ├── pre.js
-│       ├── scroll.js
-│       ├── share.js
-│       ├── tabs.js
-│       └── theme.js
+│       ├── contact.js           # contact form submission
+│       ├── footer.config.ts     # footer text and social links
+│       ├── header.js            # header slim state and menu toggle
+│       ├── layout.js            # header and footer padding
+│       ├── pre.js               # dedents <pre> blocks
+│       ├── scroll.js            # scroll helpers
+│       ├── share.js             # chapter share button
+│       ├── tabs.js              # tab group wiring
+│       └── theme.js             # stored theme choice
+├── docs/
+│   └── style_profile_base_site.md   # style profile read by the checker
 ├── .github/
 │   └── workflows/
 │       ├── deploy.yml
@@ -95,11 +70,48 @@ bot commit counts as activity is unconfirmed.
 └── package.json
 ```
 
-No frontend framework is installed; every component is a plain
-`.astro` file. Client-side interactivity (scroll-triggered classes,
-smooth-scroll offsets, hash navigation, header and footer padding) lives in
-`src/utils/*.js`, imported directly into each component's own
-`<script>` tag rather than through a framework integration.
+No frontend framework is installed; every component is a plain `.astro`
+file. Client-side behavior lives in `src/utils/*.js`, imported by the
+`<script>` tag of the component or page that uses it.
+
+## Commands
+
+All commands run from the project root:
+
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Installs dependencies |
+| `npm run dev` | Starts the local dev server at `localhost:4321` |
+| `npm run type-check` | Runs `astro check` on its own |
+| `npm run build` | Runs `type-check`, then builds to `./dist/`; a type error fails the build, not just the check |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs ESLint over the project |
+
+Style check: `python3 scripts/check_styles.py --profile docs/style_profile_base_site.md`
+
+## Deployment
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds
+the site (`withastro/action`) and deploys it (`actions/deploy-pages`).
+There is no manual deploy step and no `gh-pages` package.
+
+The deploy workflow's `schedule:` trigger rebuilds the site every
+Friday - see "How chapter releases work" below.
+
+The site is served through a custom domain (CNAME), configured in this
+repo's GitHub Pages settings; the domain, not the raw
+`*.github.io` URL, is what visitors and any existing links should
+resolve to.
+
+## Contact form
+
+The Contact section posts to a Cloudflare Worker that mails the message through Resend. The form's
+endpoint, fields and messages are in `src/config/contact.ts`; `src/utils/contact.js` submits it.
+
+The Worker checks a shared token that the build bakes into the bundle. Set the repository's Actions
+secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a build without it sends
+an empty header and the Worker answers `403`. To submit the form from `npm run dev`, copy `.env.example`
+to `.env` and fill it.
 
 ## Content
 
@@ -111,7 +123,10 @@ entry per volume), `nonprofit.ts` (logo, text and links) and `contact.ts` (the
 form). The types are in `src/config/types.ts`. Adding, removing, or reordering a
 game or a volume means editing its array; the array order is the tab order. An
 entry's `image` is a path under `public/`, and `details` is an HTML fragment.
-Nothing in any `.astro` file hardcodes this data directly.
+No `.astro` file holds this data. A new volume needs an entry with
+`volume: N` in `writing.ts` and a cover at the entry's `image` path
+(`public/app/img/project-volume-N.webp`); its tab appears once the volume
+has a published chapter.
 
 ### Chapters
 
@@ -127,7 +142,7 @@ order: 3
 kind: chapter
 act: 1
 chapterNumber: 2
-pov: LILY
+pov: NAME
 title: "Chapter Title"
 publishDate: 2027-01-01T09:00:00-08:00
 description: "One or two sentences - used as both the page's meta description and the RSS item description."
@@ -145,15 +160,11 @@ only. `description` is optional.
 - **Sort order comes entirely from `order` in the frontmatter, not the
   filename.** Renaming `chapter-03.md` to something else changes
   nothing about where it appears; only `order` does.
-- Word count and estimated reading time are never authored by hand -
-  both are computed from the actual chapter text in
-  `src/lib/prose.js`, so they can't drift from the real content as
-  a chapter is edited. The reading-time estimate uses a fixed 200
-  words/minute constant, defined in that same file, with no particular
-  citation behind it - a rough approximation, not a measured figure.
-- Nothing currently checks for a duplicate or skipped `order` or
-  `chapterNumber` within a volume. Getting this right is a manual
-  responsibility for now.
+- Word count and reading time are computed from the chapter text in
+  `src/lib/prose.js`, never authored. Reading time is the word count
+  divided by 200, rounded, with a minimum of 1 minute.
+- Nothing checks for a duplicate or skipped `order` or `chapterNumber`
+  within a volume.
 
 ### Converting a manuscript
 
@@ -190,61 +201,33 @@ Run the same command without `--dry-run` to write the files.
 - After a run, check the files with `npm run build`; a section dated in the
   future appears only after its release date.
 
-## Commands
+## How chapter releases work
 
-All commands run from the project root:
+Read this before writing a chapter ahead of its release date.
 
-| Command | Action |
-| :--- | :--- |
-| `npm install` | Installs dependencies |
-| `npm run dev` | Starts the local dev server at `localhost:4321` |
-| `npm run type-check` | Runs `astro check` on its own |
-| `npm run build` | Runs `type-check`, then builds to `./dist/`; a type error fails the build, not just the check |
-| `npm run preview` | Previews the production build locally |
-| `npm run lint` | Runs ESLint over the project |
+This is a static site with no server checking the date on each request.
+A chapter's `publishDate` is evaluated at build time, when `npm run build`
+runs or the deploy workflow rebuilds the site. A chapter dated next
+Friday appears on the first rebuild after that time has passed.
 
-## Deployment
+The deploy workflow rebuilds the site on every push to `main`, on a
+manual `workflow_dispatch` run, and on a `schedule:` trigger that runs
+every Friday at 16:03 and 17:03 UTC. A chapter written and committed in
+advance goes live on the first run after its `publishDate`. Cron runs
+in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
+run is 9:03 am Pacific in standard time, so the other run of each
+season is a spare rebuild. GitHub can start a scheduled run late under
+load, so a chapter can appear several minutes after its time.
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which
-builds the site (`withastro/action`) and deploys it
-(`actions/deploy-pages`) automatically. There is no manual deploy
-step and no `gh-pages` package. The original Vite + React version of
-this repo used `npm run deploy` (the `gh-pages` CLI, pushing to a
-`gh-pages` branch); that workflow is fully retired.
+`SHOW_PROSE` in `src/lib/features.js` controls the Writing section and its
+header link. Both render only when it is true and a volume has a published
+chapter.
 
-The deploy workflow's `schedule:` trigger rebuilds the site every
-Friday - see "How weekly chapter releases actually work" above.
+GitHub disables scheduled workflows in a public repository after 60
+days without repository activity. `.github/workflows/keepalive.yml`
+makes an empty commit when the last commit is 45 days old; whether a
+bot commit counts as activity is unconfirmed.
 
-The site is served through a custom domain (CNAME), configured in this
-repo's GitHub Pages settings; the domain, not the raw
-`*.github.io` URL, is what visitors and any existing links should
-resolve to.
-
-## Contact form
-
-The Contact section posts to a Cloudflare Worker that mails the message through Resend. The form's
-endpoint, fields and messages are in `src/config/contact.ts`; `src/utils/contact.js` submits it.
-
-The Worker checks a shared token that the build bakes into the bundle. Set the repository's Actions
-secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a build without it sends
-an empty header and the Worker answers `403`. To submit the form from `npm run dev`, copy `.env.example`
-to `.env` and fill it.
-
-## Known gaps
-
-- **A volume's tab in the Writing section is added by hand.** A new
-  volume needs an entry with `volume: N` in `src/config/writing.ts`, and a
-  cover image at the entry's `image` path (`public/app/img/project-volume-N.webp`).
-  The tab appears once the volume has a published chapter; that comes from
-  the collection, so no template needs an edit.
-- **No series landing page exists** connecting the volumes to each
-  other - currently `/volumes/1/`, `/volumes/2/`, etc. are only
-  reachable directly or from each other's chapter pages, not from one
-  shared entry point.
-- **`package.json`'s `"name"` field is still `"master-config-template"`**
-  - the generic scaffold's default, never renamed to reflect this
-  project.
-
-## Learn more
+## Resources
 
 [Astro documentation](https://docs.astro.build)
