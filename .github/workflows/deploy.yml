@@ -26,6 +26,8 @@ jobs:
     # Baked into the bundle by the build; the contact Worker holds the same value.
     env:
       PUBLIC_CONTACT_FORM_TOKEN: ${{ secrets.PUBLIC_CONTACT_FORM_TOKEN }}
+      # The Web Analytics beacon token; the build adds no beacon when it is empty.
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ secrets.PUBLIC_CF_ANALYTICS_TOKEN }}
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7

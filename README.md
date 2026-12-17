@@ -113,6 +113,12 @@ secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a
 an empty header and the Worker answers `403`. To submit the form from `npm run dev`, copy `.env.example`
 to `.env` and fill it.
 
+## Analytics
+
+The build adds the Cloudflare Web Analytics beacon to every page when `PUBLIC_CF_ANALYTICS_TOKEN`
+is set: the repository's Actions secret in CI, `.env` locally. Without it no beacon is added.
+Counts by path are in the Cloudflare dashboard under Web Analytics.
+
 ## Content
 
 ### Home page sections

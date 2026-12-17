@@ -10,6 +10,7 @@ import '../styles/main.scss';
 // Props: { pagename?: string, description?: string }
 const { pagename = 'Home', description } = Astro.props;
 const isHomePage = Astro.url.pathname === '/';
+const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
 ---
 
 <!DOCTYPE html>
@@ -99,5 +100,16 @@ const isHomePage = Astro.url.pathname === '/';
       // hash-scroll-on-load.
       initHashNavigationOnLoad(77);
     </script>
+
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
   </body>
 </html>
