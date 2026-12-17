@@ -7,8 +7,9 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Series title goes here',
-    description: 'Series description goes here.',
+    title: 'Eidetus: Fracture',
+    description:
+      'Lily and Luce, psypher twins raised in the ruins of Rutsubo, enroll in the Atelier, an academy in the floating city of Arkadia.',
     site: context.site,
     items: chapters.map((entry) => ({
       title: `Vol. ${entry.data.volume}: ${chapterHeading(entry.data)}`,

@@ -30,19 +30,6 @@ days without repository activity. `.github/workflows/keepalive.yml`
 makes an empty commit when the last commit is 45 days old; whether a
 bot commit counts as activity is unconfirmed.
 
-## Before this works
-
-- `npm install @astrojs/rss` - not currently a dependency;
-  `src/pages/rss.xml.js` imports it and the build will fail without
-  it.
-- Confirm `site` is set in `astro.config.mjs`. RSS feed item links are
-  generated from it; without it, feed links won't resolve to full
-  URLs.
-- `rss.xml.js` currently has placeholder feed title/description text
-  (`'Series title goes here'` / `'Series description goes here.'`) -
-  replace both before this goes live. Unlike the chapter `.md`
-  placeholders, these don't visually stand out as fake.
-
 ## Project Structure
 
 ```text
@@ -53,17 +40,26 @@ bot commit counts as activity is unconfirmed.
 │                                 # doesn't resolve public/ assets that way
 ├── src/
 │   ├── components/
+│   │   ├── Contact.astro
 │   │   ├── Footer.astro
+│   │   ├── Games.astro
 │   │   ├── Header.astro
 │   │   ├── Home.astro
-│   │   └── ScrollToTop.astro
+│   │   ├── Nonprofit.astro
+│   │   ├── PageSection.astro
+│   │   ├── ScrollToTop.astro
+│   │   ├── TabGroup.astro
+│   │   ├── ThemeToggle.astro
+│   │   └── Writing.astro
 │   ├── config/                  # home page data: about, games, writing, nonprofit, contact
 │   ├── content.config.ts        # schema for the prose collection
 │   ├── prose/
 │   │   └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
 │   │                             # interlude-01.md, interlude-02.md, epilogue.md
 │   ├── lib/
-│   │   └── prose.js             # shared sort/filter/reading-stat helpers
+│   │   ├── features.js          # feature flags
+│   │   ├── prose.js             # shared sort/filter/reading-stat helpers
+│   │   └── volumes.js
 │   ├── layouts/
 │   │   └── Layout.astro
 │   ├── pages/
@@ -80,9 +76,15 @@ bot commit counts as activity is unconfirmed.
 │   │   ├── utilities/             # variables, functions, mixins, helpers
 │   │   └── main.scss              # entry point; @use's the above
 │   └── utils/
+│       ├── contact.js
+│       ├── footer.config.ts
+│       ├── header.js
 │       ├── layout.js
 │       ├── pre.js
-│       └── scroll.js
+│       ├── scroll.js
+│       ├── share.js
+│       ├── tabs.js
+│       └── theme.js
 ├── .github/
 │   └── workflows/
 │       ├── deploy.yml
