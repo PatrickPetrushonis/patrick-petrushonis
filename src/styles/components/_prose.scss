@@ -68,19 +68,53 @@
   text-align: center;
 }
 
+// The share control under a chapter's title: a round icon button and its status line, which
+// reuses .chapter__meta. The icon takes the button's color.
+.chapter__share {
+  grid-column: 2;
+  text-align: center;
+}
+
+.chapter__share-button {
+  background: none;
+  border: 1px solid theme(border);
+  border-radius: 50%;
+  color: theme(text-muted);
+  cursor: pointer;
+  height: 44px;
+  padding: 0;
+  transition: $transition;
+  width: 44px;
+
+  &:hover {
+    border-color: theme(border-strong);
+  }
+
+  svg {
+    fill: currentColor;
+    height: 20px;
+    stroke: currentColor;
+    width: 20px;
+  }
+}
+
 .chapter__nav {
+  align-items: center;
   border-top: 1px solid theme(border-subtle);
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: $space-md;
-  justify-content: space-between;
+  grid-template-columns: 1fr auto 1fr;
   margin: $space-lg auto 0;
   max-width: $prose-measure;
   padding-top: $space-md;
 }
 
+.chapter__nav-link--prev {
+  grid-column: 1;
+}
+
 .chapter__nav-link--next {
-  margin-left: auto;
+  grid-column: 3;
   text-align: right;
 }
 

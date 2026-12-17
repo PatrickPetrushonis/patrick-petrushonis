@@ -126,7 +126,7 @@ The scoped block is `.prose`, in `components/_prose.scss`. Rendered markdown (`<
 | Images | Block, centered, `max-width: 100%` |
 | Log | `.prose__log`: `$font-family-mono`, 0.9em, `$space-md` vertical margin; its paragraphs have `$space-sm` below |
 
-Chapter metadata is `.chapter__meta` (14px, `text-muted`, centered). Chapter navigation is `.chapter__nav` (flex, `gap: $space-md`, `border-subtle` top rule).
+Chapter metadata is `.chapter__meta` (14px, `text-muted`, centered). Chapter navigation is `.chapter__nav` (three-column grid, `gap: $space-md`, `border-subtle` top rule: previous link, share control, next link). The share control is `.chapter__share` holding `.chapter__share-button` (44px circle, `border` role, `text-muted` icon) as the middle cell of the nav; a `.chapter__meta` status line below the nav takes the text `utils/share.js` writes.
 
 ## 11.5 Control sizes
 
@@ -164,7 +164,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_sections` | `.section__content`, `.section__title`, `.flex__small--alt` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover` | Brand fill; themed borders |
-| `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__nav`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
+| `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
