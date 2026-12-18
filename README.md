@@ -27,8 +27,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   ├── config/                  # home page data: about, games, writing, nonprofit, contact
 │   ├── content.config.ts        # schema for the prose collection
 │   ├── prose/
-│   │   └── volume-1/            # prologue.md, chapter-01.md to chapter-50.md,
-│   │                             # interlude-01.md, interlude-02.md, epilogue.md
+│   │   └── volume-1/
 │   ├── lib/
 │   │   ├── features.js          # feature flags
 │   │   ├── prose.js             # shared sort/filter/reading-stat helpers
@@ -59,6 +58,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │       ├── tabs.js              # tab group wiring
 │       └── theme.js             # stored theme choice
 ├── docs/
+│   ├── prose.md                     # writing, converting and releasing sections
 │   └── style_profile_base_site.md   # style profile read by the checker
 ├── .github/
 │   └── workflows/
@@ -66,7 +66,8 @@ Personal portfolio and serial fiction site, built with Astro 7
 │       └── keepalive.yml
 ├── scripts/
 │   ├── check_styles.py              # style checker; docs/style_profile_base_site.md
-│   └── convert_odt_to_prose.py      # manuscript .odt to prose Markdown files
+│   ├── convert_odt_to_prose.py      # manuscript .odt to prose Markdown files
+│   └── rr_export.py                 # volume to Royal Road HTML pages and schedule
 └── package.json
 ```
 
@@ -87,7 +88,26 @@ All commands run from the project root:
 | `npm run preview` | Previews the production build locally |
 | `npm run lint` | Runs ESLint over the project |
 
-Style check: `python3 scripts/check_styles.py --profile docs/style_profile_base_site.md`
+## Scripts
+
+Each script in `scripts/` is Python, and the commands below run from the project root.
+
+| Script | Action |
+| :--- | :--- |
+| `scripts/check_styles.py` | Checks the SCSS in `src/styles` and the markup that uses it against `docs/style_profile_base_site.md`. It prints one line per rule with the items checked and the violations, then each error and warning, and exits 1 on an error. It does not compile Sass. |
+| `scripts/convert_odt_to_prose.py` | Converts a manuscript `.odt` into one dated Markdown file per section under `src/prose/volume-N/`. See [docs/prose.md](docs/prose.md). |
+| `scripts/rr_export.py` | Writes one paste-ready HTML page per section of a volume and a `schedule.md` (the Title field, release time, word count and file of each section) to `royalroad/volume-N/`, which git ignores. It reads `src/prose/volume-N/` and changes nothing there. |
+
+```bash
+python3 scripts/check_styles.py --profile docs/style_profile_base_site.md
+python3 scripts/check_styles.py --self-test
+scripts/rr_export.py --volume 1 --dry-run
+```
+
+`rr_export.py` takes `--volume N` (required), `--zone ZONE` (default `America/Los_Angeles`),
+`--dest DIR`, `--force` to overwrite files already there and `--dry-run` to write nothing. It
+stops without writing when a section's front matter or Markdown does not parse or a paragraph's
+words change in conversion.
 
 ## Deployment
 
@@ -96,7 +116,7 @@ the site (`withastro/action`) and deploys it (`actions/deploy-pages`).
 There is no manual deploy step and no `gh-pages` package.
 
 The deploy workflow's `schedule:` trigger rebuilds the site every
-Friday - see "How chapter releases work" below.
+Friday - see [docs/prose.md](docs/prose.md).
 
 The site is served through a custom domain (CNAME), configured in this
 repo's GitHub Pages settings; the domain, not the raw
@@ -141,103 +161,8 @@ shows none, so removing the field removes all three.
 
 ### Chapters
 
-A new section is a new Markdown file at
-`src/prose/volume-N/` (the collection itself is named `prose` in
-`content.config.ts`): `prologue.md`, `chapter-NN.md`, `interlude-NN.md` or
-`epilogue.md`, with this frontmatter:
-
-```yaml
----
-volume: 1
-order: 3
-kind: chapter
-act: 1
-chapterNumber: 2
-pov: NAME
-title: "Chapter Title"
-publishDate: 2027-01-01T09:00:00-08:00
-description: "One or two sentences - used as both the page's meta description and the RSS item description."
----
-```
-
-`kind` is `prologue`, `chapter`, `interlude` or `epilogue`. `act` (1 to 3) is
-left out before the first act. `chapterNumber` and `pov` belong to chapters
-only. `description` is optional.
-
-- `publishDate` is an unquoted timestamp with an offset
-  (`2027-01-01T09:00:00-08:00`), not a quoted string - the schema expects a real date
-  value, not text. A release at 9:00 am Pacific is `-08:00` from early November to mid-March
-  and `-07:00` otherwise.
-- **Sort order comes entirely from `order` in the frontmatter, not the
-  filename.** Renaming `chapter-03.md` to something else changes
-  nothing about where it appears; only `order` does.
-- Word count and reading time are computed from the chapter text in
-  `src/lib/prose.js`, never authored. Reading time is the word count
-  divided by 200, rounded, with a minimum of 1 minute.
-- Nothing checks for a duplicate or skipped `order` or `chapterNumber`
-  within a volume.
-
-### Converting a manuscript
-
-`scripts/convert_odt_to_prose.py` converts a manuscript `.odt` into one Markdown
-file per section under `src/prose/volume-N/`, with the frontmatter above
-and a `publishDate` for each. It needs Python 3.9 or later and runs from the
-project root. Check the manuscript first with `--dry-run`, which writes nothing:
-
-```bash
-scripts/convert_odt_to_prose.py MANUSCRIPT.odt --volume 2 --first-release 2027-09-17 --dry-run
-```
-
-Run the same command without `--dry-run` to write the files.
-
-| Argument | Meaning |
-| :--- | :--- |
-| `MANUSCRIPT.odt` | The manuscript. A relative path or an absolute path. |
-| `--volume N` | The volume number. It sets `volume` in the frontmatter and the output directory `src/prose/volume-N/`. |
-| `--first-release YYYY-MM-DD` | The release date of the first section. |
-| `--together N` | How many sections, from the first, release together on that date (default 1). Each later section releases on the next Friday. |
-| `--time HH:MM` and `--zone ZONE` | The release time and its IANA zone (default `09:00` and `America/Los_Angeles`). The offset in each `publishDate` follows daylight saving time. |
-| `--dest DIR` | An output directory in place of `src/prose/volume-N/`. |
-| `--heading-style`, `--back-matter-style`, `--log-style` | The manuscript's paragraph style names (defaults `Heading_20_2`, `Heading_20_1` and `normal`). |
-| `--dry-run` | Checks the manuscript and lists each file with its word count and release time. Where files already exist it reports whether each one matches. |
-
-- The manuscript's headings are `Prologue`, `Chapter N - Title (POV)` with an
-  upper-case point of view, `Interlude - Title` and `Epilogue - Title`.
-  Chapters count up from 1. A table whose text is `Act I`, `Act II` or `Act III`
-  starts an act. Interlude and epilogue text in the log style is wrapped in
-  `<div class="prose__log">`.
-- The script refuses a destination that already holds files and stops without
-  writing when a heading does not parse or a paragraph's words change in
-  conversion.
-- After a run, check the files with `npm run build`; a section dated in the
-  future appears only after its release date.
-
-## How chapter releases work
-
-Read this before writing a chapter ahead of its release date.
-
-This is a static site with no server checking the date on each request.
-A chapter's `publishDate` is evaluated at build time, when `npm run build`
-runs or the deploy workflow rebuilds the site. A chapter dated next
-Friday appears on the first rebuild after that time has passed.
-
-The deploy workflow rebuilds the site on every push to `main`, on a
-manual `workflow_dispatch` run, and on a `schedule:` trigger that runs
-every Friday at 16:03 and 17:03 UTC. A chapter written and committed in
-advance goes live on the first run after its `publishDate`. Cron runs
-in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
-run is 9:03 am Pacific in standard time, so the other run of each
-season is a spare rebuild. GitHub can start a scheduled run late under
-load, so a chapter can appear several minutes after its time.
-
-`SHOW_PROSE` in `src/lib/features.js` controls the Writing section and its
-header link. Both render only when it is true and a volume has a published
-chapter.
-
-GitHub disables scheduled workflows in a public repository after 60
-days without repository activity. `.github/workflows/keepalive.yml`
-makes an empty commit when the last commit is 45 days old; whether a
-bot commit counts as activity is unconfirmed.
+Writing a section, converting a manuscript and the release schedule are in
+[docs/prose.md](docs/prose.md).
 
 ## Resources
 
