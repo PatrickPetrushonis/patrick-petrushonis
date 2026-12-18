@@ -27,3 +27,6 @@ pnpm-debug.log*
 .env.*
 !.env.example
 *.log
+
+# Royal Road export
+royalroad/
