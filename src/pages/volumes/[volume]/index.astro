@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import PageSection from '../../../components/PageSection.astro';
 import { getPublishedChaptersSorted, chapterHeading, chapterUrl } from '../../../lib/prose.js';
 import { getVolumes } from '../../../lib/volumes.js';
+import { VOLUMES } from '../../../config/writing';
 
 export async function getStaticPaths() {
   const chapters = await getPublishedChaptersSorted();
@@ -14,11 +15,33 @@ export async function getStaticPaths() {
 
 const { volume } = Astro.params;
 const { chapters } = Astro.props;
+const entry = VOLUMES.find((item) => item.volume === Number(volume));
+const front = entry?.front;
 ---
 
 <Layout pagename={`Volume ${volume}`}>
   <PageSection>
     <h1>Volume {volume}</h1>
+    {front && entry && (
+      <>
+        <aside class="front__notice" aria-label="Advance review copy">
+          <p class="front__heading">{front.noticeHeading}</p>
+          <p class="front__subheading">{front.noticeSubheading}</p>
+          {front.notice.map((paragraph) => <p>{paragraph}</p>)}
+        </aside>
+        <div class="front__title-page">
+          <p class="front__title">{entry.title.toUpperCase()}</p>
+          <p>{front.format}</p>
+          <p>{front.byline}</p>
+        </div>
+        <div class="front__copyright">
+          {front.copyright.map((paragraph) => <p>{paragraph}</p>)}
+          <p>
+            {front.inquiry} <a href={front.inquiryLink.href}>{front.inquiryLink.label}</a>.
+          </p>
+        </div>
+      </>
+    )}
     <ul class="chapter-list">
       {chapters.map((entry) => (
         <li>

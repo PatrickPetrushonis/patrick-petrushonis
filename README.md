@@ -134,6 +134,11 @@ No `.astro` file holds this data. A new volume needs an entry with
 (`public/app/img/project-volume-N.webp`); its tab appears once the volume
 has a published chapter.
 
+A volume's optional `front` field holds the advance-review notice, the title
+page lines and the copyright page. The volume's table of contents page
+(`/volumes/N/`) shows them above the chapter list; a volume without `front`
+shows none, so removing the field removes all three.
+
 ### Chapters
 
 A new section is a new Markdown file at

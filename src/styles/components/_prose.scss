@@ -131,3 +131,43 @@
     padding: $space-sm 0;
   }
 }
+
+// The front matter of a volume's table of contents page: the advance-review notice, the title
+// page and the copyright page.
+.front__notice {
+  border: 2px solid theme(border);
+  margin: 0 auto $space-lg;
+  max-width: $prose-measure;
+  padding: $space-md;
+  text-align: center;
+}
+
+.front__heading {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 $space-xs;
+}
+
+.front__subheading {
+  font-weight: 700;
+  margin: 0 0 $space-md;
+}
+
+.front__title-page {
+  margin: 0 auto $space-lg;
+  max-width: $prose-measure;
+  text-align: center;
+}
+
+.front__title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.front__copyright {
+  color: theme(text-muted);
+  font-size: 14px;
+  margin: 0 auto $space-lg;
+  max-width: $prose-measure;
+}
