@@ -3,15 +3,16 @@
 // Served automatically for any unmatched path on a static build - no
 // route definition needed for this page to work.
 import Layout from '../layouts/Layout.astro';
-import PageSection from '../components/PageSection.astro';
 ---
 
-<Layout pagename="Page Not Found">
-  <PageSection>
-    <div class="center">
-      <h1>404 - Page Not Found</h1>
-      <p>The page you're looking for doesn't exist.</p>
-      <p><a href="/">Return to the home page</a></p>
+<Layout pagename="Page Not Found" centered>
+  <div class="section__container">
+    <div class="section__content section__content--notice">
+      <div>
+        <h1>404</h1>
+        <p>You appear to have lost your way.</p>
+        <p><a href="/">Return to the homepage</a></p>
+      </div>
     </div>
-  </PageSection>
+  </div>
 </Layout>

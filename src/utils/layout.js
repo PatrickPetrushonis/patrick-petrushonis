@@ -1,7 +1,9 @@
 // src/utils/layout.js
 // Measures the fixed header and the absolutely-positioned footer and
 // writes both into styleTagId's textContent as a padding rule for
-// contentSelector, so content isn't hidden underneath either bar.
+// contentSelector, so content isn't hidden underneath either bar, and as the
+// custom properties --header-height and --footer-height on the same selector,
+// which .content--center reads for its minimum height.
 // Re-measures whenever either bar changes size: responsive text
 // wrapping, a web font loading and the social icon row all move the
 // footer's height.
@@ -42,8 +44,9 @@ export function initShellPadding(
 
   function updatePadding() {
     if (header && !header.classList.contains(slimClass)) top = header.offsetHeight;
-    const rules = top === null ? [] : [`padding-top: ${top}px;`];
-    rules.push(`padding-bottom: ${footer.offsetHeight}px;`);
+    const bottom = footer.offsetHeight;
+    const rules = top === null ? [] : [`padding-top: ${top}px;`, `--header-height: ${top}px;`];
+    rules.push(`padding-bottom: ${bottom}px;`, `--footer-height: ${bottom}px;`);
     styleTag.textContent = `${contentSelector} { ${rules.join(' ')} }`;
   }
 

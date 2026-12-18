@@ -18,3 +18,37 @@
 .flex__small--alt {
   align-items: stretch;
 }
+
+// Centers a page's single block both ways inside .content, whose height is the viewport less the
+// header and footer that #section-top pads for. initShellPadding publishes their measured
+// heights as --header-height and --footer-height; the fixed variables apply until it does.
+// Layout.astro adds the class when a page passes `centered`.
+.content--center {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(
+    100vh - var(--header-height, #{$header-height}) - var(--footer-height, #{$footer-height})
+  );
+}
+
+// The grid item inside the notice keeps the narrow item padding.
+.section__content--notice > div {
+  padding: 0 $space-xs;
+}
+
+// A centered status block for a short heading and text (the 404 page). It follows .section__content
+// on the same element, so its padding and size win by source order. The height grows with the text.
+.section__content--notice {
+  align-items: center;
+  background-color: theme(surface);
+  border: 2px solid theme(border);
+  border-radius: 50%;
+  color: theme(text);
+  display: flex;
+  justify-content: center;
+  min-height: 300px;
+  padding: $space-md;
+  text-align: center;
+  width: 300px;
+}

@@ -7,8 +7,8 @@ import '@fontsource/oxygen/400.css';
 import '@fontsource/oxygen/700.css';
 import '../styles/main.scss';
 
-// Props: { pagename?: string, description?: string }
-const { pagename = 'Home', description } = Astro.props;
+// Props: { pagename?: string, description?: string, centered?: boolean }
+const { pagename = 'Home', description, centered = false } = Astro.props;
 const isHomePage = Astro.url.pathname === '/';
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
 ---
@@ -60,7 +60,7 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
       <div id="section-top" class="main-content">
         <Header isHomePage={isHomePage} />
 
-        <div class="content">
+        <div class:list={['content', { 'content--center': centered }]}>
           <slot />
         </div>
 

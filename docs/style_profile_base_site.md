@@ -134,7 +134,7 @@ The theme toggle is 42px; return-to-top is 44px; the hamburger (28 × 24px) is e
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="shell-padding-style">`, created and filled by `initShellPadding`, which measures `.header-container` (while it is not slim) and `.footer-container` and sets the top and bottom padding of `#section-top`. Class names in config files (`set:html` fragments) and in the prose files count as markup uses.
+The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section component is `PageSection`, rendering `.section__container > .section__content`. The one generated rule is `<style id="shell-padding-style">`, created and filled by `initShellPadding`, which measures `.header-container` (while it is not slim) and `.footer-container` and sets the top and bottom padding of `#section-top` and the `--header-height` and `--footer-height` custom properties that `.content--center` reads. Class names in config files (`set:html` fragments) and in the prose files count as markup uses.
 
 ## 12.2 Script-affected selectors
 
@@ -161,7 +161,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_forms` | `.form`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
-| `_sections` | `.section__content`, `.section__title`, `.flex__small--alt` | Themed |
+| `_sections` | `.section__content`, `.section__title`, `.flex__small--alt`, `.content--center`, `.section__content--notice` | Themed |
 | `_about` | `.about__portrait` | Themed |
 | `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list` | Themed |
@@ -171,7 +171,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 
 Markup hooks with no rule: `.content`, `.tabs`, `.section__container`.
 
-The `.content` hook wraps the page slot in `Layout.astro`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`, which adds `.content--center` when a page passes `centered`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 
