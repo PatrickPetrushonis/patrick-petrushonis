@@ -3,6 +3,9 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
+import { getPublishedChaptersSorted } from '../lib/prose.js';
+import { getVolumes } from '../lib/volumes.js';
+import { SHOW_PROSE } from '../lib/features.js';
 import '@fontsource/oxygen/400.css';
 import '@fontsource/oxygen/700.css';
 import '../styles/main.scss';
@@ -11,6 +14,8 @@ import '../styles/main.scss';
 const { pagename = 'Home', description, centered = false } = Astro.props;
 const isHomePage = Astro.url.pathname === '/';
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
+// The feed link shows under the conditions the Writing section renders under (Header.astro).
+const hasFeed = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted()).length > 0;
 ---
 
 <!DOCTYPE html>
@@ -22,6 +27,16 @@ const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '';
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=patrick-petrushonis" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=patrick-petrushonis" />
     <link rel="manifest" href="/site.webmanifest" />
+    {
+      hasFeed && (
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Eidetus: Fracture"
+          href={new URL('rss.xml', Astro.site)}
+        />
+      )
+    }
     <!-- A <title> in the served HTML is visible to link-preview
          scrapers and crawlers that don't execute JS. -->
     <title>Patrick Petrushonis - {pagename}</title>
