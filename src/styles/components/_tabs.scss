@@ -77,6 +77,23 @@
   }
 }
 
+// The feed link after a volume's reading link: the RSS mark in the link color.
+.panel__feed {
+  display: inline-flex;
+  margin-left: $space-sm;
+  vertical-align: middle;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 0.75;
+  }
+
+  svg {
+    height: 20px;
+    width: 20px;
+  }
+}
+
 // Collapsed by default. .selected expands the block; only margin and
 // padding animate, height, opacity, and visibility change at once.
 .panel {
