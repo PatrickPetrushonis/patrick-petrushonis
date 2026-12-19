@@ -25,6 +25,9 @@ import shutil
 import sys
 import tempfile
 
+if sys.version_info < (3, 10):
+    sys.exit(f'ERROR: Python 3.10+ required (current: {sys.version.split()[0]})')
+
 # Site facts. load_profile() fills these from the profile (guide §16); nothing here names a site.
 SCRIPT_TOGGLED = set()      # classes set by scripts or state (profile §12.2)
 SCRIPT_ATTRS = set()        # attribute selectors set by scripts (profile §12.2)
@@ -119,21 +122,26 @@ class Report:
     """Findings plus, per rule ID, how many items were checked and how many failed."""
 
     def __init__(self):
+        """Starts with no findings and no counts."""
         self.errors, self.warnings = [], []
         self.checked, self.violations = {}, {}
 
     def count(self, rule, n=1):
+        """Adds N to the number of items checked for RULE."""
         self.checked[rule] = self.checked.get(rule, 0) + n
 
     def error(self, rule, msg):
+        """Records an ERROR for RULE and counts the violation."""
         self.errors.append(f'[{rule}] {msg}')
         self.violations[rule] = self.violations.get(rule, 0) + 1
 
     def warn(self, rule, msg):
+        """Records a WARN for RULE and counts the violation."""
         self.warnings.append(f'[{rule}] {msg}')
         self.violations[rule] = self.violations.get(rule, 0) + 1
 
     def hit(self):
+        """Returns the rule IDs that have at least one finding."""
         return {m[1:m.index(']')] for m in self.errors + self.warnings}
 
 
@@ -283,6 +291,7 @@ class Project:
     """Parsed view of <root>/styles and the markup under <root>."""
 
     def __init__(self, root):
+        """Reads the stylesheets under ROOT/styles and the markup files named by MARKUP_ROOTS."""
         self.root = root
         self.styles = os.path.join(root, 'styles')
         self.scss = sorted(glob.glob(os.path.join(self.styles, '**', '*.scss'), recursive=True))
@@ -310,6 +319,7 @@ class Project:
         return os.path.relpath(path, self.styles).replace(os.sep, '/')
 
     def _palette(self):
+        """Returns the `$color-map` of _variables.scss as {group: {tone: hex}}; {} when absent."""
         text = self.code.get(self.variables_file)
         if not text or '$color-map:' not in text:
             return {}
@@ -318,6 +328,7 @@ class Project:
                 for g, inner in re.findall(r'(\w+)\s*:\s*\(([^()]*)\)', body)}
 
     def _roles(self):
+        """Returns {theme: {role: (group, tone)}} from the theme mixins and the site-roles lists."""
         roles = {'light': {}, 'dark': {}}
         text = self.code.get(self.themes_file, '')
         for theme in roles:
@@ -407,6 +418,7 @@ def check_syntax_and_modules(p, rep):
                 rep.error('syntax', f'{p.rel(f)}: unbalanced {a}{b} ({t.count(a)}/{t.count(b)})')
 
     def resolves(frm, path):
+        """Returns True when the import PATH in the file FRM names a Sass module or a partial."""
         if path.startswith('sass:'):
             return True
         base = os.path.normpath(os.path.join(os.path.dirname(frm), path))
@@ -670,6 +682,7 @@ def walk(items, path, f, p, rep):
     nesting = p.nesting_mixins()
 
     def classify(i):
+        """Returns the kind of the statement I, with an include of a nesting mixin as `Q`."""
         included = re.match(r'@include\s+([\w-]+)', i[1])
         if kind(i) == 'M' and included and included.group(1) in nesting:
             return 'Q'
@@ -867,9 +880,11 @@ def check_profile(p, rep, profile_path):
     g = open(profile_path).read()
 
     def section(start):
+        """Returns the text of the profile section that starts at START."""
         return profile_section(g, start)
 
     def mismatch(msg):
+        """Counts a 15.7 check and records MSG as its error."""
         rep.count('15.7')
         rep.error('15.7', msg)
 
@@ -1278,12 +1293,14 @@ def self_test():
     work = tempfile.mkdtemp()
 
     def report(ok, label):
+        """Prints a PASS or FAIL line for LABEL and counts it."""
         nonlocal failures, total
         total += 1
         failures += not ok
         print(f'{"PASS" if ok else "FAIL"}  {label}')
 
     def check(root):
+        """Returns the report of running the checks on the fixture tree at ROOT."""
         return run(root, profile_of(root))[0]
 
     try:
@@ -1423,6 +1440,7 @@ def self_test():
 
 
 def main():
+    """Runs the checks, or the fixtures with --self-test; exits 1 on an ERROR."""
     ap = argparse.ArgumentParser(description='Static checks for src/styles.')
     ap.add_argument('src', nargs='?', default=os.path.normpath(
         os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')))
