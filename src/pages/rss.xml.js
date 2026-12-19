@@ -2,8 +2,12 @@ import rss from '@astrojs/rss';
 import { getPublishedChaptersSorted, chapterHeading, chapterUrl } from '../lib/prose.js';
 
 export async function GET(context) {
+  // Newest first; sections that share a publish date run in reverse reading order.
   const chapters = (await getPublishedChaptersSorted()).sort(
-    (a, b) => b.data.publishDate - a.data.publishDate,
+    (a, b) =>
+      b.data.publishDate - a.data.publishDate ||
+      b.data.volume - a.data.volume ||
+      b.data.order - a.data.order,
   );
 
   return rss({
