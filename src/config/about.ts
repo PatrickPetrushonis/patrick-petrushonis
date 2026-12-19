@@ -1,5 +1,5 @@
 // The About section: the portrait and the paragraphs beside it.
-export const ABOUT_PORTRAIT = { src: '/app/img/profile-image.jpg', alt: 'Patrick Petrushonis' };
+export const ABOUT_PORTRAIT = { src: '/app/img/profile-image.webp', alt: 'Patrick Petrushonis' };
 
 export const ABOUT_PARAGRAPHS: readonly string[] = [
   'Patrick Petrushonis was born in Connecticut as the youngest son to a large family of pet and nature loving artists, readers, and good Samaritans. Following in his family\'s footsteps, he pursued a degree in nursing at the Western Connecticut State University before finding his stride in computer science. Then not long after he graduated, he caught a bit of wanderlust when vacationing in Germany and Czechia which led to the start of a brilliant journey in California.',
