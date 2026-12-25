@@ -18,8 +18,10 @@
 # Material before the first heading and the one back-matter heading after the last section are
 # left out. The words of each written paragraph must equal the words of its source paragraph.
 # Refuses root, a missing `kind` field in content.config.ts, an existing destination with
-# entries (a dry run compares against them instead), and any section that does not parse; writes
-# nothing unless every check passes.
+# entries unless --force is given (a dry run compares against them instead), and any section that
+# does not parse; writes nothing unless every check passes. With --force a file that matches its
+# section is left as it is and a file that differs is replaced; an entry with no section is left
+# alone and listed. A failed write removes the new files and restores the replaced ones.
 import argparse
 import json
 import os
@@ -300,6 +302,9 @@ def parse_args():
                         help='style of the back-matter heading (default Heading_20_1)')
     parser.add_argument('--log-style', default='normal',
                         help='style of a log paragraph (default normal)')
+    parser.add_argument('--force', action='store_true',
+                        help='write into a destination that has entries: replace the files that '
+                             'differ, keep the ones that match, leave the rest alone')
     parser.add_argument('--dry-run', action='store_true', help='check everything, write nothing')
     args = parser.parse_args()
     if args.volume < 1 or args.together < 1:
@@ -392,6 +397,30 @@ def front_matter(section, args):
     return '\n'.join(head) + '\n'
 
 
+def restore(created, replaced):
+    """Removes the created files and puts back the replaced text; returns the names it could not."""
+    stuck = []
+    for target in created:
+        try:
+            target.unlink(missing_ok=True)
+        except OSError:
+            stuck.append(target.name)
+    for target, old in replaced.items():
+        try:
+            target.write_text(old, encoding='utf-8')
+        except OSError:
+            stuck.append(target.name)
+    return stuck
+
+
+def report_unmatched(existing, results):
+    """Lists the entries of the destination that no section writes; they are never touched."""
+    names = {section['name'] for section, _, _ in results}
+    extra = [entry.name for entry in existing if entry.name not in names]
+    if extra:
+        print(f'left alone, no section in the manuscript: {", ".join(extra)}')
+
+
 def main():
     if os.geteuid() == 0:
         die('run as a normal user, not root')
@@ -404,8 +433,9 @@ def main():
     if not config.is_file() or 'kind: z.enum' not in config.read_text(encoding='utf-8'):
         die(f'{config} does not define the kind field')
     existing = sorted(args.dest.glob('*')) if args.dest.exists() else []
-    if existing and not args.dry_run:
-        die(f'{args.dest} already holds {len(existing)} entries')
+    if existing and not args.dry_run and not args.force:
+        die(f'{args.dest} already holds {len(existing)} entries; --force replaces the files that '
+            'differ')
     content, defs = load(args.source)
     blocks, acts = split_document(content)
     sections = build_sections(blocks, acts, defs, args)
@@ -433,20 +463,37 @@ def main():
         print(f'[DRY RUN] {len(results)} files would be written to {args.dest} ({total} words); {span}')
         if existing:
             print(f'[DRY RUN] {same} of {len(results)} match the {len(existing)} entries already there')
+            if not args.force:
+                print('[DRY RUN] a real run needs --force while the destination holds entries')
+        report_unmatched(existing, results)
         return 0
+    for section, _, _ in results:
+        target = args.dest / section['name']
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            die(f'{target} is not a regular file')
     args.dest.mkdir(parents=True, exist_ok=True)
-    written = []
+    created, replaced, kept = [], {}, 0
     try:
         for section, text, _ in results:
             target = args.dest / section['name']
-            with open(target, 'x', encoding='utf-8') as handle:
-                handle.write(text)
-            written.append(target)
+            if target.exists():
+                old = target.read_text(encoding='utf-8')
+                if old == text:
+                    kept += 1
+                    continue
+                target.write_text(text, encoding='utf-8')
+                replaced[target] = old
+            else:
+                with open(target, 'x', encoding='utf-8') as handle:
+                    handle.write(text)
+                created.append(target)
     except OSError as error:
-        for target in written:
-            target.unlink(missing_ok=True)
-        die(f'write failed, files removed: {error}')
-    print(f'{len(written)} files written to {args.dest} ({total} words); {span}')
+        stuck = restore(created, replaced)
+        note = f'; could not restore {", ".join(stuck)}' if stuck else ''
+        die(f'write failed, new files removed and replaced files restored: {error}{note}')
+    print(f'{len(created)} files written, {len(replaced)} replaced, {kept} unchanged in {args.dest} '
+          f'({total} words); {span}')
+    report_unmatched(existing, results)
     return 0
 
 
