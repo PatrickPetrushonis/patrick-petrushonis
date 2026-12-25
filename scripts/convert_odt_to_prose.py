@@ -4,6 +4,10 @@
 #
 #   scripts/convert_odt_to_prose.py MANUSCRIPT.odt --volume 1 --first-release 2027-01-01 --together 18
 #
+# MANUSCRIPT is a path, a file:// URL, or an smb:// URL of a share that is mounted in Files (read
+# through /run/user/<uid>/gvfs/). A URL is percent-decoded; a path is taken as typed.
+#
+#
 # The files go to src/prose/volume-<N>/ of this repository unless --dest names a
 # directory. The first --together sections (in reading order) release on --first-release at
 # --time in --zone; every later section releases on the next Friday after the one before. A
@@ -24,6 +28,7 @@ import sys
 import zipfile
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -41,6 +46,7 @@ NS = {
 }
 LOG_KINDS = ('interlude', 'epilogue')
 CHAPTER_RE = re.compile(r"^Chapter (\d+) - (.+?) \(([A-Z][A-Z .'-]*)\)$")
+URL_RE = re.compile(r'^([A-Za-z][A-Za-z0-9+.-]*)://')
 LEAD_RE = re.compile(r'^(#{1,6}(?:\s|$)|>|[-+](?:\s|$)|\d+[.)](?:\s|$)|-{2,}$|={2,}$|~{3}|`{3})')
 
 
@@ -230,10 +236,55 @@ def release_stamp(order, args):
     return datetime.combine(day, args.time, tzinfo=args.zone).isoformat()
 
 
+def gvfs_share_dir(host, share):
+    """The GVFS directory of the mounted smb share with this server and share name."""
+    root = Path(f'/run/user/{os.getuid()}/gvfs')
+    try:
+        mounts = sorted(root.iterdir())
+    except OSError as error:
+        die(f'smb:// locations need {root}, which cannot be read: {error}')
+    found = []
+    for mount in mounts:
+        if not mount.name.startswith('smb-share:'):
+            continue
+        fields = dict(part.split('=', 1) for part in mount.name[len('smb-share:'):].split(',')
+                      if '=' in part)
+        if (fields.get('server', '').lower() == host.lower()
+                and fields.get('share', '').lower() == share.lower()):
+            found.append(mount)
+    if not found:
+        die(f'smb://{host}/{share} is not mounted: open it in Files (Other Locations), '
+            'then run again')
+    if len(found) > 1:
+        die(f'smb://{host}/{share} is mounted {len(found)} times under {root}; '
+            'pass the path instead')
+    return found[0]
+
+
+def resolve_source(argument):
+    """The local path of the MANUSCRIPT argument: a path, a file:// URL or an smb:// URL."""
+    match = URL_RE.match(argument)
+    if not match:
+        return Path(argument).expanduser().resolve()
+    scheme = match.group(1).lower()
+    parts = urlsplit(argument)
+    path = unquote(parts.path)
+    if scheme == 'file' and parts.netloc in ('', 'localhost'):
+        return Path(path).resolve()
+    if scheme == 'smb' and parts.hostname:
+        share, _, rest = path.lstrip('/').partition('/')
+        if not share:
+            die(f'{argument!r} names no share')
+        return (gvfs_share_dir(parts.hostname, share) / rest).resolve()
+    die(f'unsupported location {argument!r}: use a path, a file:// URL or an smb:// URL')
+
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description='Convert a manuscript .odt into dated Markdown files for the prose collection.')
-    parser.add_argument('source', type=Path, help='the manuscript, an .odt file')
+    parser.add_argument('source', metavar='MANUSCRIPT',
+                        help='the .odt manuscript: a path, a file:// URL, or an smb:// URL '
+                             'of a share mounted in Files')
     parser.add_argument('--volume', type=int, required=True, help='volume number, 1 or more')
     parser.add_argument('--first-release', required=True, metavar='YYYY-MM-DD',
                         help='release date of the first section')
@@ -259,7 +310,8 @@ def parse_args():
         args.zone = ZoneInfo(args.zone)
     except (ValueError, ZoneInfoNotFoundError) as error:
         die(f'invalid --first-release, --time or --zone: {error}')
-    args.source = args.source.expanduser().resolve()
+    args.given = args.source
+    args.source = resolve_source(args.source)
     args.dest = (args.dest.expanduser().resolve() if args.dest
                  else SITE / 'src' / 'prose' / f'volume-{args.volume}')
     return args
@@ -344,8 +396,10 @@ def main():
     if os.geteuid() == 0:
         die('run as a normal user, not root')
     args = parse_args()
-    if not args.source.is_file() or args.source.suffix.lower() != '.odt':
-        die(f'{args.source} is not an .odt file')
+    if not args.source.is_file():
+        die(f'{args.given} is not a file (resolved to {args.source})')
+    if args.source.suffix.lower() != '.odt':
+        die(f'{args.given} is not an .odt file')
     config = SITE / 'src' / 'content.config.ts'
     if not config.is_file() or 'kind: z.enum' not in config.read_text(encoding='utf-8'):
         die(f'{config} does not define the kind field')
