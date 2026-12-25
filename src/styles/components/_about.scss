@@ -1,5 +1,9 @@
 @use '../utilities' as *;
 
+.about__portrait-cell {
+  align-self: center;
+}
+
 .about__portrait {
   background-color: theme(fill-strong);
   border: 3px solid theme(fill-strong);
