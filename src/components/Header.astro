@@ -55,6 +55,15 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
           Games
         </a>
       </li>
+      <li>
+        <a
+          class="button"
+          href={isHomePage ? '#section-nonprofit' : '/#section-nonprofit'}
+          data-scroll="true"
+        >
+          Nonprofit
+        </a>
+      </li>
       {showWriting && (
         <li>
           <a
@@ -66,15 +75,6 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
           </a>
         </li>
       )}
-      <li>
-        <a
-          class="button"
-          href={isHomePage ? '#section-nonprofit' : '/#section-nonprofit'}
-          data-scroll="true"
-        >
-          Nonprofit
-        </a>
-      </li>
       <li>
         <a
           class="button"
