@@ -5,158 +5,278 @@ kind: chapter
 act: 1
 chapterNumber: 4
 pov: LILY
-title: "Splinters"
+title: "Atelier"
 publishDate: 2027-01-01T09:00:00-08:00
 ---
 
-Lily woke to reveille, a series of orchestral chimes that came from everywhere and nowhere. Nervous murmurs filled the dormitory's recycled air. Whatever sleep she had gotten had been too shallow for restoration, ceremonial in its emptiness.
+The tram's doors hissed open at the Atelier platform. The platform air hit first: recycled and pressurized, carrying the particular flatness of a space scrubbed of anything organic. Metal. Ozone. The faint mineral sting of the transit rails. Nothing like the Burrows. She cataloged the absence. Two legionnaires flanked the exit: seven feet tall, pearlescent armor trimmed with gold, crimson capes draping like banners. Their armor hummed.
 
-She had dreamed of the chair. Luce's wrists bound, his gaze searching. She pressed her palm against the mattress, present and solid, then rose before anyone could see her hands shake.
+"Move forward. Single file." The voice carried no room for hesitation. One gestured with an armored hand toward the platform's center.
 
-Breakfast was worse. The dining hall should have been awe-inspiring. The ground floor of the central tower, the hall stretched in marble and brass with amber lanterns breathing warmth across pristine tables. Three proctor stations positioned along the perimeter: center and at each wing entrance. She collected her tray without breaking stride.
+Luce stopped. Lily's pulse spiked. They were being watched. Processed. Her hand found his elbow: instinct, protection, the reason she was here at all. "We're here for both of us," he said. "Remember?"
 
-Rationed bread cooled on white plates. Mineral infusion steamed in delicate cups. The food smelled correct. That was the problem. Every element was calibrated to suggest nourishment without triggering appetite. In the Burrows, food smelled like where it came from: oil, char, whatever had been near it. This smelled like an argument that nothing had gone wrong. She forced down half a glass and left the rest.
+He made a habit of knowing what she was thinking. She nodded, but did not mean it. For him. Always for him. The Atelier could offer whatever promises it wanted. She was here because her brother wanted out. She forced her breathing even.
 
-Voices stayed low, barely above whispers, while the clattering of trays dominated instead, each sound sharp against stone. The amber glow softened institutional edges, giving subtle warmth. Every lantern was positioned to eliminate shadow. Every table surface reflective enough to catch movement. Lily had learned to distrust curated beauty long ago: hunting lights in the Burrows had swept alleys under the same pretense of illumination. The spreading rumor insisted these lights made whispers safe.
+They stepped between the guards. The platform unfolded in three heartbeats: vaulted ceilings, metal walkways, stone panels parting like the Atelier itself was breathing them in. Their first true rite was minutes away.
 
-When the cutlery quieted, Proctor Temira led them out. Across the courtyard to the north most tower, to their first test.
+Their boots struck metal in rhythm. The air changed at the threshold. Floral scents threaded through it, too precise to be natural, engineered warmth, a scent designed to ease the body into stillness. Compliance, distributed through the ventilation. The building exhaled to welcome them, or watched them enter: courtesy and surveillance woven too tightly to separate.
 
-The chamber opened like a throat. White tiles blazed beneath crystalline strips that hummed in resonance across the ceiling. The radiance bounced from every surface, sharp-edged and unforgiving. Lily's vision fractured into white-gold afterimages. The sterile gleam reminded her of processing centers.
+"It's not what I pictured," Luce murmured.
 
-She blinked until the fractures cleared.
+She followed his gaze through corridors where radiance filtered through the stone in regular intervals. "What did you picture?"
 
-Suited in Atelier-issue black, she stood among the others on the vaulted threshold. The bodysuit fit without margin. It smelled like everything else: neutral, pressurized, the particular flatness of fabric that had never been worn by anyone. New and unearned. She pulled her jacket over it and breathed in old wood and chamomile instead.
+"Something colder. More like the processing centers." He paused at a junction where the walkway split. Other initiates streamed past, already knowing which path to take. "This feels…"
 
-Her boots struck the tile. Golden light bloomed beneath each step, tracking her movements. Around her, other initiates left similar trails. Bright paths marking passage. Recording choices.
+"Alive."
 
-Proctor Temira crossed the same floor. The tiles remained white. Unchanged. Unwatching. The distinction was clear. They belonged to the observed class. The floor itself knew the difference.
+He nodded, but relief flickered behind his expression.
 
-Instructors lined the upper balconies in their dark robes, stark against luminous stone. Among them stood Zaccai, Magistrate of Innovation and head to the entirety of the Atelier. They waited for the first fracture or flame. The hall held quiet, thick with anticipation. A dense silence and the weight of what came next.
+Metal faded to living stone at the threshold. The floor glowed beneath their feet, shifting hue in quiet recognition. Legionnaires stood sentinel. One tracked Lily's passage with minute head adjustment before returning to stillness. The Atrium opened before them.
 
-Temira stood on a raised dais, gray hair pulled back in a neat twist, deep blue high-collar coat with understated embroidery. Her gaze was sharp and dissecting.
+Dark marble tiles veined with silver transformed from pearl to gold under each step. Columns flanked their path while carved angels watched from shadowed perches, wings poised as if waiting to descend.
 
-"Before we begin, you will understand what this assessment measures."
+Floating lanterns hung like suspended stars, some fixed in soft amber, others swaying from trees that rose through glyph circled openings. The air carried warm stone and distant spice.
 
-She tapped her tablet. An acronym appeared in golden script overhead: POR.
+She moved toward the northern colonnade, taking the clearest route where bodies were sparse enough to leave her a path to air if the room suddenly closed in. Burrow habits.
 
-"Today's evaluation measures your psyphernetic output rating. This score reflects the speed and efficiency with which you convert core memory into emanation. How cleanly the translation occurs. How little energy bleeds in the process."
+Upperclassmen walked with earned certainty, deep blue uniforms crisp, embroidered cuffs marked by silver bars for each year they survived. Lily, Luce, and other first-years bore only cufflinks, affinity sigils marking children who had turned fourteen by Blood Month's end.
 
-She gestured to the dais. Glyphs pulsed in response, ancient script glowing with patient hunger. Nothing like the Burrows with salvaged wiring and stubborn generators. Here, the stone woke when touched.
+Too young for lineage, but old enough for judgment.
 
-"Performance can't alter what the measurement reveals. It records what you are." She pressed the point, emphasizing the last three words.
+"Look at their faces," Luce said softly, nodding toward a cluster of second-years. "Do you think they've forgotten? What it feels like to be new?"
 
-The clinical framing made it sound inevitable. Immutable. As if some initiates possessed innate talent others simply lacked.
+"Or they have learned to hide it." Older students' gazes slid over first-years. Assessed and dismissed. The same look enforcers wore before they chose who to chase.
 
-"You are here because you possess sufficient affinity resonance to register on the scale. Most first-years score between one point eight and two point two." Her gaze swept the cohort. The scrutiny lingered on Lily, heavy, before moving on. "Competency begins in the mid-twos. If we are fortunate, a three may reveal themselves among you."
+Her own cufflink caught the ambient glow, a dark eye sinking to nothing at its center. Luce's bright sun, fitting for his light affinity. Strength, or warning. The symbolism was not merely metaphor.
 
-Silence fell like ash.
+Proctors stood at the courtyard's edge in dark robes, trimmed in azure and silver. Initiates formed lines behind them with precision. Only a few stood out of sequence, the best some first years could manage.
 
-Temira stepped aside. The roster display illuminated overhead. Each initiate would step forward alone. Called, watched, and judged with a single value.
+Lily moved toward Proctor Hiroto. He was a stern looking man with parted black hair, yet his eyes reminded her of the few kind neighbors from the Burrows. She pulled Luce through the crowd before they could be sorted somewhere else.
 
-"Luce."
+A girl brushed past her shoulder. "You are from the Burrows, right?" Too friendly to be sincere. Loud enough to carry. Senna: poison affinity, Arkadia born. Lily quickly recalls the details from the intake roster she scanned during transit.
 
-He stepped into the ring, adjusted his stance, extended his hand. Golden radiance flared at his fingertips then expanded into a mace, solid and brilliant and brutal, the air around it had gone warm and clean like sunlight breaking through cloud cover. Energy hummed as the weapon shifted in response to his control, pulsing with each breath. His form was structured. Familiar and clean.
+Senna was already moving past, sliding into line without waiting for an answer. Lily's ready response died. This world was off-balance. She had not seen it coming. In the Burrows, she would have.
 
-From above, an instructor nodded. "Well-formed. Maintainability?"
+Their mother's death had left them with nothing but shadows to hide in. Surveillance drones swept abandoned sectors every twelve hours, hunting for unregistered children. The dark had always answered when she called. Be seen and be taken, or learn to walk between the spaces where light could not reach.
 
-Luce closed his eyes briefly, exhaled with control, and swung a wide arc. Illumination flared at the apex. The mace remained steady when he stopped.
+Senna's gaze had already moved on, assessing someone else. "Charming," Luce muttered.
 
-"Two point three," murmured one proctor.
+Pressure spiked behind Lily's left eye. Brief. Sharp.
 
-"Acceptable."
+—*can't breathe can't think can't—*
 
-Polite claps. Nothing celebratory.
+The words not hers. She steadied herself against Luce's arm.
 
-Lily watched, arms crossed.
+He flinched, hand to his temple. "You felt that?"
 
-Around the chamber's edge, clusters formed. Whispers passed.
+His voice was tight. She nodded.
 
-"Senna."
+"The Atelier will help," he said. "They have to be able to."
 
-She moved with contained precision, a small smirk playing at her lips. Twin daggers emanated in her hands, translucent and glistening green at the blades, darkening to black at the hilts, an acrid sweetness souring the air the moment they took shape.
+He said it, like belief could make it true.
 
-She lunged forward. The daggers trailed virulent mist with each slice, slashes measured to wound rather than kill outright. The mist etched ephemeral scars into the air where she danced evasively close to her imaginary target, the residue lingering like a sickness.
+Stone whispered underfoot. Corridors narrowed around them. Air pressed inward, dense with burnt myrrh and extinguished embers, each step staggered between clouds of incense. Her head swam. Suffocating.
 
-At the demonstration's end, she crossed the daggers at her chest and let them dissolve into threads of green vapor, absorbed into her skin without trace.
+Hiroto's presence anchored those under his watch, calm against mounting pressure. Unspoken expectations thickened.
 
-"Two point seven."
+The corridor opened before she was prepared for it. This was all grander than she had allowed herself to picture, and more intimate. Beyond the courtyard, a clock face spanned the Grand Hall's exterior façade: the twelve affinity symbols arranged in a ring, the hour hand resting near dark. Above them soared the central tower of Innovation, rising to a point at the dome's apex. Lily and Luce stepped closer, footsteps suddenly louder against marble, legionnaires bracketing the threshold behind them.
 
-A quiet ripple moved through the cohort.
+Their future loomed vast and real. She let the weight settle. She did not know what waited beyond this moment, but she knew where they stood.
 
-Senna stepped back into the crowd, her smirk sharpened. "Set the bar high early." Just loud enough for those nearest to catch.
+Together.
 
-Masaki followed, spinning a bo staff of pale, soft-silver air with elegant precision. The pressure at each tip shimmered as he twirled, carrying the crisp bite of open wind, the gust whipping his hair into disarray.
+They moved through arched corridors lined with gilded sconces. Lily archived as she walked: an exit to the south, then two more further in on the east and west, proctors stood sternly at each, floating lanterns beyond stained glass casting gold and sapphire across polished floors.
 
-"Two point one."
+The beauty was calculated, designed to distract.
 
-Adequate. Forgettable.
+She hesitated at the threshold. She knew this place was not meant for her, but the hall waited anyway.
 
-More demonstrations followed. Weapons formed and faltered. Elements lashed out and recoiled. A bell curve of upper ones to mid-twos marked the field. None shifted the tension.
+"Second thoughts?" Luce asked, quiet.
 
-"Brie."
+"Third and fourth."
 
-She moved forward without hesitation.
+"Same." He bumped her shoulder. "After you."
 
-A crystalline spear formed in her hands, its core deep blue glacial ice that gradiented to frosty white, the air around it sharpening into the particular cold of untouched snow. As she rotated it in a slow, elegant arc, snowflakes spun off the tip, scattering like sparks. Her grip was light, but the weapon held perfect symmetry.
+The Grand Hall was already open before them, revealing space that stretched beyond practical architecture. Chandeliers suspended like frozen constellations, light flickering in acknowledgment as each initiate passed beneath. Surveillance dressed as ceremony, beautiful enough you might forget you were being measured.
 
-She stepped into a simple sequence: stab, sweep, flourish. The air around her cooled. She ended the demonstration by lowering the spear into a reverse grip and letting it dissolve. It did not vanish. It melted into a flurry of snow.
+"Witness be damned," someone muttered behind them, voice thick with rural accent. "Although after all the Dominion's posturing, I expected something grander."
 
-"Two point nine."
+"Shut it, Garael. They're listening."
 
-A cohort whispered amongst themselves, excitement palatable. A hair shy of third-tier. Senna's lips parted. The retort forming died when Brie's rating struck through the air with its colder superiority.
+They were. Always.
 
-Brie's expression did not change. She turned and stepped back into the crowd, eyes brushing Lily's. A fleeting recognition buried beneath stillness.
+Tiered balconies curved like open arms: elegant, calculated, every angle designed for maximum impact. The kind of beauty that knew it was being watched, and watched back.
 
-"Lily."
+She counted six ways out while the architecture tried to make her forget why she would even want to leave. Eight Legionnaires in plain sight, more hidden in alcoves where they blended with the marble and gold. Balconies watched everything and the beauty was as effective as bars.
 
-The air sensed her before the proctors spoke. That pressure, old and familiar, tightened like a second uniform. The need to become smaller or sharper. She chose sharper.
+The Atelier captured motion in stone and brilliance. Columns rose towards celestial murals that spread in brushstrokes. Every surface bore history etched in stone and paint, weight turned decoration. On the curved ceiling, seven winged figures soared with faces blurred by radiance, forms stitched between human and divine. Seven seraphim, wings unfurled in gold and lapis. Sanctity twisted into warning rather than grace.
 
-She stepped forward. Boots clicked softly against marble. For a moment, she merely stood there, still, breathing. Then she called upon her affinity.
+Twenty years past, psyphers forged in desperation had ended the riots. Seven children remade into weapons. Only three survived.
 
-The ground beneath her rippled. Umbral force unfurled with a weight that was not merely absence of light. It drank the ambient glow and gave nothing back.
+Aurelian. Solana. Nashira.
 
-From her outstretched left palm, the shaft of a weapon formed, damp stone and cold night air rolling off it before the metal finished resolving. Darkness twisted into a crescent of inky metal. A great sickle. The edge curved more than a quarter circle, the metal drinking in radiance. From the base of the shaft, a chain extended. A kusarigama forged from smoke, fluid and serpentine.
+Names spoken in reverence while the four fallen were whispered in warning, if mentioned at all. Beneath that legacy, the Ascension Arena waited for the next generation.
 
-Silence rippled through the cohort.
+Dominion clergy stood nearby, binding faith to obedience. They reminded every generation that survival demands sacrifice.
 
-She swept her arm wide. Snapped it forward. The chain whipped straight, the weighted end striking marble ten paces out. Tiles bowed. Glyphs flared. No fractures. Built for fourth-tier strikes. Strained anyway.
+Lily glanced at Luce. His blue eyes were wide and caught in lantern-glow.
 
-She drew the chain back and swung the sickle overhead, the blade carving a vertical circle above her. At the apex, she let go. The sickle continued its rotation alone, suspended by dark threads that webbed from her fingertips.
+Warmth arrived without warning. Not hers. Luce's. It pressed through the bond's open channel: wonder, clean and unguarded, the kind that had no use for exits or sight lines. For one breath, the dome was only stone reaching towards the sky.
 
-With her hand raised high, she curled her fingers. The sickle dissolved into swirling shadows, then reformed, the shaft appearing again in her left palm.
+She identified the source before the feeling finished and held it one breath longer than necessary. She did not mind these intrusions. Then she straightened her spine and walked.
 
-A quiet chime marked the result.
+"Do you think they were our age?" he asked, voice barely above a whisper.
 
-The silence held for a long moment. Then whispers started around the edges of the room, tentative, testing whether it was safe to speak again.
+"The Seraphim?" She followed his gaze to the dome. "Younger."
 
-"Three point six?" Celeste whispered, soft with uncertainty. "The display has to be broken."
+Beneath the vaulted ceiling, Arkadia's banners hung in stately rows: gold, crimson, sage, azure, indigo. Unity's mark stitched in silver and black thread. Ancient symbols woven into fabric, belief made material.
 
-"That can't be right," Elya muttered, eyes fixed on the floor. "First-years don't score that high. Ever."
+The Atelier had been both sanctuary and forge. Here, psyphers had gathered beneath these banners to end the riots that burned the world. The greatest ever seen had stood on this stone.
 
-"The glyph bed could have cracked," Masaki said, voice low but clear. "Did you see the ripple? The whole floor bent."
+Now Lily stood where they had, Luce beside her.
 
-"Dark affinity always reads hot," another initiate murmured.
+At the center, a massive dais rose smooth and flawless, carved with angels in flight. Wings swept upward, guiding, beckoning. This was where psyphers knelt, where vows became binding, where loyalty found proof.
 
-"Hot doesn't mean stable," Kassian added. "Has to be a fluke."
+Lily's steps slowed.
 
-Senna's voice carried calculation beneath the words. "My sister told me about the upper-year records. Even the second-years barely crack low threes on initial testing."
+She had not trained for this grandeur. The scale did not shake her, but the press of it recorded anyway. Her power had been honed in alleys, away from eyes and instruction. Yet instinct told her to hold her breath, straighten her spine, move like she belonged.
 
-"But she's first-year," Celeste said, glancing toward Lily. "Like us. How is that even possible?"
+The hall demanded awe. She allowed one blink, stolen and treasured, then tucked it behind posture and silence.
 
-"It's not," Elya said, voice dropping in denial. "Bet the Academy's trying to prove something. Make an example."
+Footsteps echoed as first-years were led forward. Close enough now to see every detail of the figures upon the dais.
 
-"Of what?" Masaki asked.
+Five magistrates sat behind the great table, draped in robes bearing district colors. Enok in measured, parchment-gold, dark hands resting atop bound volumes. Magistrate of Continuity. Caius to his left, broad-shouldered and weathered, scarlet robes bearing balanced scales entwined with twin serpents. Magistrate of Peace, Arkadia's Imperator. Chikao at center in sage-green robes stitched silver and black, a laurel-wreath brooch pinned high at his collar, silver gone dull with age. Authority clung like skin. Consul Primus, Magistrate of Civility. Zaccai. Magistrate of Innovation. Gleaming azure. His fingers tapped the table in relentless rhythm, the only sound in the hall that did not belong to the ceremony. Talia in deep violet at the far right, still as prophecy. Brown hair framing a face too young for what it knew. Magistrate of Prosperity, though 'prosperity' felt like the wrong word for whatever she was carrying.
 
-"That anyone can achieve excellence," Kassian said. "Even Burrow rats."
+Lily had memorized these faces. Here, beneath their gaze, they were no longer study subjects. They were makers, not myths.
 
-"Shut up," someone closer to the steps hissed. "She can hear you."
+"Fifty credits says half these faces are already forgotten by year's end," someone whispered behind them.
 
-Lily did, but let them talk. She had nothing to prove.
+"We don't have credits here." A second voice, flat. Unimpressed.
 
-A nod from the evaluators. A flicker of glances passed between them. Measured. Controlled.
+"Summer break then. Better pay up then."
 
-Around her, the crowd shifted. Some initiates stared with open awe, eyes wide, breaths held. Others leaned back, arms folded, tension drawn tight. A few lowered their gazes, glancing away as if unsure how to hold the moment.
+Then a chime. Soft, distant, resonant.
 
-The silence condensed. From awe was wishful thinking. More likely from the need to reassess where she now stood among them.
+Stillness settled again. Hush like the first years decided what the room already knew.
 
-From the upper balcony, Zaccai watched her with quiet intrigue. One finger tapped the rail. Once. The metal hummed like a suppressed verdict.
+The ceremony was about to begin.
+
+***
+
+Summer had been consecrated by the fourth lunar mark. Heat pressed through the Hall's vaulted archways, clinging to their standard uniforms, to skin beneath pressed collars.
+
+New initiates stood in rigid rows. Lily found herself fourth row center, surrounded. The floor's ambient glow cast shadows toward the dais, where dozens to hundred of witnesses were lit from below. She had nowhere to disappear even if she wanted to.
+
+Silence pressed down. Peaceful, except she knew this moment was expectant.
+
+Each initiate received a lantern. Identical amber orbs marked with the sun's sigil for the Light Month. On the opposite side, Dominion's emblem: an ouroboros with seven sets of wings, encircling a great eye.
+
+Chikao stood at the dais, presence filling space while warmth gave it meaning. His wrist flicked. A bell rang sharp across polished stone.
+
+"Before you are your lanterns," his voice carried clear. "They are not yet yours, not until you leave your mark upon them. A hopeful phrase, a dream you wish fulfilled, a regret you wish recovered. Whatever it is, know that it is for you alone."
+
+Pressure built behind Lily's temples as Chikao's voice carried. She blinked hard, vision momentarily doubling before settling.
+
+Attendants moved through rows, distributing parchment slips and silk cord. Paper thin enough to tear. Ink that would bleed if hands shook.
+
+A message. Wish. Regret. The parchment waited, blank as any surface that demanded confession.
+
+Around her, others began writing. Some quickly with sure strokes, others hesitating like the paper held their fate.
+
+"I put be the best at dueling!" a girl whispered somewhere behind, ignoring Chikao's instructions.
+
+Luce wrote without hesitation, fingers gliding. His expression focused in a way she had learned to recognize.
+
+The stylus pressed parchment. Her hand trembled. The pressure behind her eyes sharpened, and for a moment the blank page swam out of focus. She gripped the stylus harder.
+
+*Keep him safe.*
+
+The words formed through blurring vision.
+
+The parchment rolled beneath her fingers. She tied it to the lantern's frame with a silk cord, pulled the knot tight. Whatever came next, this part would remain. Even if only in memory. She glanced at Luce's lantern. His message was hidden, but she caught the careful way he had folded the paper.
+
+"What did you wish for?" she whispered.
+
+He met her eyes. "That we make it through this. Both of us."
+
+When the last first-year finished, Enok stepped forward. Deep gold robes, measured authority embodied. A man who spoke in rhythms of history and inevitability.
+
+"Though you all are young, the past is a weight we carry," his voice rich with Arkadia cadence. "Some let it anchor them. Others use it as a foundation. Tonight, you don't carry your past. You acknowledge it. Forgive it. Let it drift beyond you."
+
+Forgiveness was for people who had stopped remembering. What counted as the past? The Burrows? Being hunted? Distance that never held. All of it remained present. Even here, amongst the grandeur, the past was hardly gone.
+
+"You embrace the future," Enok continued. "And always, always, be thankful for the present."
+
+Tradition steeped in well wishes. She would be thankful one day. But not yet.
+
+His hands lifted, gesturing toward the Atrium doors as Chikao's bell rang once more.
+
+They moved outside where night stretched wide above them. The lanterns remained dark, cool in hands. Messages tied at the base. Wind stirred through the crowd. One by one, lanterns lit within first-year hands. Illumination glowed through fabric into faces, warmth radiating outward.
+
+Lily's shoulder-length white hair, pale as bone in half-dark, caught the lantern's glow. Eyes lingered. No one spoke. She kept her gaze forward, as if silence could make her smaller.
+
+"Burrow girl," someone whispered. Marking a target.
+
+"The dark one?"
+
+"Has to be. Look at her."
+
+Luce shifted closer, his shoulder brushing hers. Solidarity without announcement.
+
+At the final chime, they released them.
+
+One by one, lanterns drifted upward. Pain spiked through her skull as they rose. The floating lights fragmented in her vision, multiplying, becoming too bright. She squeezed her eyes shut. When she opened them, the lanterns were still rising, singular again, past balconies, beyond the Grand Hall's spire. But the ache remained.
+
+As they rose, soft humming resonated from their cores. Hers climbed in the cluster. If it reached high enough, maybe it would carry her message where she could not follow. Maybe that was hope.
+
+For a moment, they hung weightless, suspended between past and future. Then a gasp somewhere in the crowd.
+
+Combustion.
+
+One by one, lanterns ignited. Burning parchment reached her before the heat did. Silk cord next, sharp and synthetic. Then paper ash, drifting. The smell was not celebratory. It was specific: a message being destroyed. She had smelled it before, on the last day they knew peace. Light flickered from within each orb, illuminating parchment for a heartbeat longer before flames consumed them. Bright as dying stars, then gone.
+
+"Wait, did they just—"
+
+"Burn up. Yeah." The voice behind them carried practiced indifference. "First years always get that look."
+
+"Every year?"
+
+"Every year." The upperclassman's tone held resignation. "You get used to it."
+
+"I don't want to get used to it."
+
+A pause. Then quieter, "You will."
+
+The ceremony was over. The hush that settled over the Atrium carried finality without mourning or triumph. They had died on their own terms, blazing fiercely before surrendering to fate. Lily's gaze stayed on the space they had vanished into, where warmth still ghosted the air. The headache subsided into a steady throb, a lingering reminder.
+
+Even after the wish, could not give it shape to what she wanted for herself, but if wanting kept him alive then wanting would have to be enough.
+
+Lily's eyes tracked the proctors standing guard. Beyond them, near the archway to the Consecrated Wing, a figure in white silk stood at the threshold: still, an obsidian staff planted, watching the lanterns rise with the patience of someone already satisfied by the outcome. The lanterns pulled her back before she could hold the image.
+
+Night air carried burning paper through open archways, ash drifting past onyx effigies of past initiates carved in flawless detail. Perfection cast in stone, unchanging as the judgments that placed them here.
+
+Above them, the Seven Seraphim towered in iron, wings spread in benediction. The first psyphers, cast from metal that had fallen from the sky. Their story was embedded in every mural, every golden vein threading through the marble floors.
+
+Three had survived the riots. The others: Elara, Darius, Ishmael, and Veylan, had died ensuring Rutsubo's psyphers could exist. Lily had been born in what they had won. Raised in the ruins of their victory. Yet hunted all the same. Now she stood where they had walked.
+
+The final bell broke through the stillness.
+
+Chikao's voice followed. "You are here because you are meant to be. You carry the future of the Atelier, of Arkadia itself, within you. We expect great things. Rest well, for tomorrow marks the beginning of your journey."
+
+The air would not pull deep enough. She forced it even. The words should have created some calm. Meant to be. She turned that over. Chikao had said it like he knew something she did not. Like being here was not just permitted, but inevitable.
+
+—*can't breathe can't think can't—*
+
+She exhaled.
+
+The lanterns still burned. Ash still drifted. The Seraphim still towered overhead, wings frozen mid-benediction. Children cast in iron, their choice made permanent.
+
+Could she have made the same choice?
+
+She had counted exits when they had entered. Marked the proctors' positions. Noted which initiates moved like they had never had to run.
+
+Old habits. Useless here. Probably.
+
+The magistrates spoke of legacy. The murals showed sacrifice. Chikao's voice had carried weight, neither threat nor command. Something steadier.
+
+Her chest eased slightly. She noted it the way she noted exits. Tomorrow she will know.

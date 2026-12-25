@@ -4,257 +4,333 @@ order: 7
 kind: chapter
 act: 1
 chapterNumber: 6
-pov: LILY
-title: "Aperture"
+pov: LUCE
+title: "Baubles"
 publishDate: 2027-01-01T09:00:00-08:00
 ---
 
-Whispers followed Lily through the corridors. Glances flicked away when she turned. The earlier evaluations still clung to her skin. Most initiates carried themselves with renewed purpose, their ratings fresh in their minds. Those heads were held high while others now questioned their place.
+Metal cold, the kind that seeps through scratchy blankets and settles in his chest. The blanket smells like the shelter at its most concentrated. Every body that's slept under it, every morning that's started exactly like this. He should be used to it. He is used to it. That's the part that gets him, lying here breathing in something that already knows him better than he knows himself. Luce's eyes open to rusted piping overhead, crooked lines like the city carved into the ceiling.
 
-The corridor opened without announcement. The walls gave way to open space as stairs descended to an open chamber below. No railings to halt a misstep. The Innovation towers gave no warning to their heights, nor their depths. She noted that the way she noted everything: filed it, kept moving.
+His limbs are heavy. Wrong. Like they belong to someone else.
 
-Proctor Temira walked ahead without looking back. Forty-eight initiates followed her single file.
+The shelter breathes around him: mechanical hum of filters, distant shuffling beyond the perimeter, Edan's rough exhale from the cot beside him. They stayed up late. Luce's nerves hadn't cared. They practically demanded it.
 
-The air changed as they descended, trading engineered warmth and myrrh for something mineral and sealed. Stone pressed the sound flat. Nothing organic survived this deep. The stairs ended at an octagonal room, four metal panels adorning the alternating walls. Light strips receded into the walls until only a faint illuminated seam marked the junction between floor and wall. Bodies adjusted to architecture that allowed no other arrangement.
+The probing questions that stirred fragments loose. Lily: a name without a face or past. He shoves the memory down before it hooks deeper.
 
-"You don't speak," Temira said, not raising her voice. "You don't deviate. You proceed."
+Edan mutters unintelligibly, rubbing at his eyes with grease-coated knuckles. Still half-asleep but shifting toward waking.
 
-She approached the nearest metal panel. Seamless, no visible handle, but a door nonetheless. It read her approach and divided.
+Luce moves first. Slow. The floorboards creak under his weight, sharp in the quiet, and he freezes. Lisha's somewhere past the rows of bunks and stacked crates. She has a sixth sense for sneaking. Always did. Probably already awake, waiting to catch him before he bolts.
 
-The chamber beyond was a sphere. The floor curved up at the edges where it met the walls, and the walls curved in until they met the ceiling overhead, the seam between surfaces invisible. Polished obsidian throughout, every panel surfaced to catch and fracture the light strips embedded within it, so the room appeared simultaneously lit and lightless depending on where Lily's eyes settled. Her own reflection followed her from multiple angles: twenty four panels, each one fractionally wrong. The chamber's geometry bent the reflections off-axis until her image looked assembled from approximations of herself rather than copied exactly.
+He doesn't want the confrontation.
 
-She looked for exits. Found none.
+Luce nudges Edan's shoulder. "Come on. We're moving."
 
-Observation tiers sat recessed into the upper curvature: three levels of dark glass, unoccupied to visible inspection, which confirmed nothing about who stood behind the glass. They were being watched from every angle. The room was built for that purpose. Assessment dressed as architecture.
+Edan blinks. Nods. No questions.
 
-The initiates arranged themselves in the chamber's center. The floor there was flat, a circular platform inlaid with two concentric rings and a central node. The outer ring glowed faint amber. The inner ring ran unlit.
+They navigate the cramped space like they've done it a hundred times before. Luce's boots find the quietest spots on instinct. Edan pulls his on, fingers working the laces quickly, slipping up before redoing a knot.
 
-"This morning's evaluations reveal concerning gaps in conversion efficiency." Temira crossed the platform's edge and stood at its center, tablet held at her side. "Many of you are operating well beneath acceptable thresholds."
+"You nervous?" Edan asks, more to himself than Luce.
 
-A few initiates shifted their weight. Lily kept her expression neutral as eyes found her again.
+"Should I be?"
 
-"Today's exercise is a simulation. However, make no mistake, there is no safety threshold to catch what you cannot afford to lose."
+"I don't… maybe." Edan's hands still. "What if we're not what they're looking for?"
 
-She let the distinction settle.
+"Then we figure something else out."
 
-"Your affinity is your tool. This chamber is your environment. What you choose to do and where you choose to stand will be real within these walls, sourced from you rather than approximated for you."
+"Like what? Go back to scraping mems? Dodging patrols?" His voice drops. "This is it, Luce. This is the only way up."
 
-Lily understood what that cost. Emanation drew from the self. The interface took nothing that was not already spent. Defeat in the chamber's terms would not simply end when someone freed their mind.
+"Maybe up isn't where we need to go."
 
-"A battle is not a duel. It is not glory. It is not fair. It is survival by design." Temira's gaze moved across the room without pause. "Today, you will learn what it means to lose people you barely knew and to win without feeling like you deserve it. Think as warriors or perish like dreamers."
+Edan stops. Stares. "What's that supposed to mean?"
 
-Initiates straightened.
+Luce watches the gray light filter through the slats. Chemical haze from the industrial district, smearing everything the same color. "You ever think about what they want from us? Really want?"
 
-"You will be assigned to a team. Your objective is the central node." Temira gestured toward the dark circle at the platform's heart. "Control it. Eliminate those who would take that control. Defeat is determined when control cannot be contested. Questions will not be answered."
+"A chance. Purpose. Something… something better than this." Edan gestures at the shelter.
 
-She tapped her wrist. The outer ring flared. Names and positions resolved in the air above each initiate, projected directly by the chamber's architecture: gold for one team, white for the other. No consultation. No appeal.
+"Bodies," Luce says. "They want bodies."
 
-Team One, gold: Remus. Brie. Luce. Senna. Others arranged around them.
+"That's not…" Edan starts. Stops. "You're scared."
 
-Team Two, white: Lily. Masaki. Elya. Kassian. Celeste, Garael. The remainder.
+The words land heavier than they should.
 
-The distribution was not accidental. Lily read it in a moment: Remus and Brie constituted a command structure more practiced than anything her side possessed, and Luce opposite her was not a tactical resource. He was the imbalance itself.
+"Yeah," Luce says. "I am."
 
-Across the platform, Remus spoke to his team already. "Brie, take point. Luce, anchor left flank. Senna, sweep wide right." Brie leaned toward him, nodded once, and moved to the outer ring's left flank without further instruction. Luce took the right approach without being told. Even Senna, with her irreverent grin, slid into position without protest.
+Edan's arms drop. His breath fogs between them. "Me too. But scared of staying here more than going there."
 
-"Copy that," Brie said.
+The air smells like oil and rust and stale bread. Lisha's network holds together with scavenged parts and sheer force of will, a patchwork haven for kids who don't fit anywhere else.
 
-"In position," Luce confirmed.
+Luce pauses at the back exit. Just long enough to catch Lisha's silhouette flickering past the curtain down the hall. She doesn't call out. Maybe she knows pushing won't work. Maybe she's tired of trying.
 
-Across the platform, Lily's side faltered.
+Outside, the sky smears gray and low. Industrial fog swallows the tops of buildings.
 
-No one rose. No orders came.
+The fog has a smell. It always does in the lower districts, chemical and damp, the overnight output of the processing plants settling at ground level while the upper city sleeps. Burnt-sweet, faintly corrosive. Luce breathes it in before he can stop himself. His lungs register the wrongness. His brain writes it off as morning.
 
-"Someone should call formations," Masaki said, uncertain.
+"We report to the Vanguard tonight," he says. "Doesn't matter if we passed or not. They'll still want our names."
 
-"Not my job," Elya snapped.
+Edan blinks the sleep away. "You think they'll post us? Even if we flunked the profile?"
 
-Kassian leaned forward. "We need to move. They're already coordinating."
+"They'll post us. They're not in the business of wasting bodies."
 
-Eyes darted, waiting for someone else to speak.
+Edan huffs a laugh. "I still don't know where the base is. I've heard three blocks, four different doors."
 
-"Lily?" Masaki asked. "You have the highest rating."
+"Then today's your recon. Get the layout. Watch how people move." Luce meets his eyes. "Doesn't have to be perfect. Just real."
 
-Their positions were scattered. No cohesion. No plan. "Follow my lead."
+"You're not coming?"
 
-Temira stepped off the platform. The inner ring lit.
+Edan hesitates. "Still worried they'll place us on paper duty?"
 
-The chamber shifted.
+"Could be worse. Safer, even." He looks at the ground. "But that's not what they promised, is it?"
 
-A sea of clouds rose from below. The air grew colder and damp. Concentric rings of fog continued upwards to the ceiling, creating walls of obscurity. Dim white light cast shadows from moving figures beyond. The floor itself shifted with the chamber, platforms widening and narrowing at regular intervals, creating choke points along the segmented rings.
+Edan's grin fades. Resolve takes its place.
 
-Remus's halberd emanated first. Heat-shimmer trailed the blade, bending light along its edge. Low guard. Loose grip. A weapon he never had to think about drawing. Brie's spear followed a half-second behind. Ice sheeted from her palm down the shaft to the tip. Already angled. Control ground, not claim it. They did not advance together. Remus took the center approach. Brie peeled left, spear low. Anyone crossing her line had one choice: the reach of the blade, or the width of the platform.
+"Keep your head down," Luce says. "No side routes. No dramatics."
 
-Lily read it and moved before Masaki could ask which way. Her kusarigama emanated into her grip: sickle in one hand, weighted chain paid out from the other, the full length of it coiled and ready to extend. She angled her approach to keep the platform's shadowed edge at her back. One less direction anyone needed to watch.
+"Right. Just answers."
 
-"Move," she order.
+"You'd come with me if you could," Edan adds.
 
-Masaki followed, bo staff already up and crossed in front of him.
+Luce runs a hand through his hair. His breath fogs.
 
-Twenty paces out. Senna emerged at an angle none of them had covered, twin blades low at her sides, a stance that had not committed to anything yet. Lily swept her chain wide, cutting the angle Senna would need to reach Elya.
+"Yeah. I would. But this one's yours."
 
-Too late. Elya broke formation early, greatsword already up and swinging before she had closed the distance to justify it, electric-blue discharge crackling the length of the blade and connecting with nothing but air. The arc lit the whole quadrant for half a second. A beacon.
+Edan nods. His jaw sets, focus settling beyond fear. That quiet, wide-eyed kind of focus kids like him learn without meaning to.
 
-"Fall back!"
+Luce watches him go. Doesn't call after him. Just tracks the shift of his gait as the crowd swallows him whole. Edan's small enough to slip through netlines, light-footed from years of ducking patrols.
 
-Before the words finished, Senna closed the distance and put a blade in past Elya's guard, the greatsword's own follow-through leaving her open too long to recover it.
+When Luce arrived in Illum, Lisha said he had trouble trusting. Maybe. But this isn't about trust.
 
-Senna's voice lilted across the chamber, mock-gentle. "Fitting for a low-rater to be the first casualty."
+He watches the crowd close. Most don't pray. Even less hope. Edan will do fine. Probably. The city hardens its own. Leaves cracks to breathe. Cracks to climb.
 
-Elya's affinity collapsed. "Seven hells," she muttered as her designation overhead snapped dark.
+Luce doesn't say what's really pushing him. The emptiness stretches wider when Edan isn't around, like it's been waiting to swallow him whole. Shaped like someone he used to know. Someone he might've loved even.
 
-"Kassian, regroup!"
+He turns on his heel. Rolls his shoulders beneath the neon glare. The city pulses around him, relentless. He weaves through the morning crush, past stalls hawking rust-bitten augments and ration packs older than their vendors. Illum never stops. Holo-ads stutter on overloaded transmitters. Scavengers barter beneath tram shadows, voices sharp and quick, haggling like breath was currency. Luce matches the rhythm without trying. The city only devours what forgets how to move.
 
-Too late. Kassian had already planted, greatsword braced crosswise to hold the line rather than swing it, and Brie's spear found the gap a held guard always leaves: low, under the blade's reach, a single thrust that drove the ice-sheathed tip into his shoulder rather than through it. A wound calibrated to demand attention rather than kill, which meant he stopped watching angles. Remus advanced from the west, halberd sweeping wide to cut off the escape route.
+He's not heading for the Vanguard. But he's not quite deciding where he's going either. The decision doesn't arrive the way decisions usually do, with something to push against. It's already finished when he becomes aware of it.
 
-"Should have had a real plan," Kassian said under his breath as his designation dimmed.
+Bibelot. The name surfaces without effort, sitting in him the way a choice feels when it's already been made below the place decisions live. Not a gap where intention should be. Already resolved, already occupying the space, and not by him.
 
-"Maybe next time, Kassian," Brie said, voice level, spear already reset to guard.
+He calls it instinct. He's wrong about that.
 
-Masaki reached the inner ring.
+Traders've been talking. A place out in the industrial quarter. A junk pit, or reliquary, depending on the liar. Some say it's just a shop. Some say it's older than the riots. A remnant that remembers.
 
-He stopped there. Lily understood why immediately: Luce's mace had arrived from the right flank while she managed Senna, quiet and methodical, and he had planted himself alongside Remus's advancing line in a shape that did not seal the platform's center. It sealed the way out. Entry was still possible. Exit would not be.
+They call it Baubles. Or Bibelot's.
 
-Luce's team advanced in a three-point formation: Remus forward, Brie left, Luce right, mace held low, weight forward on his back foot the way someone braces to swing rather than to run.
+The owner's what people talk about. They say the name with half a grin, half a warning. No one describes them the same. No one says what they want. Just that if you find it, and if you're allowed in, you won't walk out unchanged.
 
-"I cannot hold this position!"
+Luce doesn't believe half of it.
 
-"Fall back."
+Half's more than most things get in Illum.
 
-"I can—"
+He crosses into the lower wards where the polished edges crack. The glow barely reaches here, swallowed by tangled wiring and flickering streetlamps. Steel plating gives way to fractured concrete. A collapsed prayer tower leans against a service wall, its Dominion emblem blackened with heat scars.
 
-"Fall back."
+The air thickens: grease, engine oil, and acrid solvents that burn the back of his throat. Past the night market, the streets narrow. Rusted machinery. Stripped vehicles. The city's already moved on. Tucked between a gutted auto shop and a bled-dry warehouse, the storefront barely holds together. Its neon sign buzzes weakly.
 
-The command registered. He moved. Not fast enough. Remus closed through the center while Luce's mace cut the retreat path from the right. Masaki's guard folded under the sustained pressure and he disengaged from the platform.
+Bibelot's Baubles.
 
-"We never had a chance," Masaki said quietly as his designation dimmed.
+Luce stops. Scans the street.
 
-On the opposite side, Remus called a flanking pattern. His team split into three vectors without visible hesitation. Before Remus called the next position, Luce was already moving to it, mace held ready rather than swung, more threat than motion: the kind of positioning built to close a gap before it opened rather than fight through one after it had. Brie's spear held the ground Lily would need for retreat, not the ground she stood on now. Remus issued no further commands. His team adapted on instinct and improvised teamwork, covering angles, predicting movement, filling gaps before they opened. Every action reinforced another.
+The silence stretches, eerily quiet, forcing his ears to strain for sound that should be ambient. The constant background hum of sirens, machinery, and chatter fades. Like this street exists outside Illum's rhythm.
 
-Lily stood alone in the inner ring, chain coiled tight in her free hand, her team's designations scattered and dark. She advanced anyway with no rhythm to return to.
+The street should smell like the rest of this district. Instead there's a blankness to the air, like the smell's been pushed back, or held. A chemical sharpness with no source he can find. Underneath it, something worse.
 
-Three paces of platform remained. Then two. Brie held the outer ring behind her. Luce held every angle ahead. She stopped.
+The neon flickers erratically. Hairs rise on his neck.
 
-"A blade without a hilt," Remus said, "cuts only itself."
+He's walked through a lot of places in this city. None like this. A dead pocket. A space the world forgot, or wanted to be forgotten. He glances down the street, back at the door, then presses forward.
 
-She did not answer. There was nothing tactical to say. There was no need to speak for any other purpose.
+The bell above the shop door lets out a muffled chime.
 
-Her designation dimmed.
+Then—
 
-The obsidian panels held their light steady as the weapons released, one by one: Remus's halberd fading first, then Brie's spear, then the rest, blades and staves and chain returning to nothing until the platform stood bare. The reflections returned across every surface, versions of Lily standing at the platform's edge, each fractionally wrong, each alone.
+Another bell. Smaller, sharper. The kind that signals arrival, judgment, the start and end of things.
 
-Across the chamber, brittle acknowledgment cracked the silence. Thin and blunt.
+Old parchment. A room lined with books stacked to the ceiling, air thick with ink and dust.
 
-"Victory to Team One."
+*"I know."*
 
-Senna's lazy tilt of the head found mocking with ease. "Appears that rating isn't everything."
+Lily's voice.
 
-Temira offered no praise. No critique. Only a curt nod toward Remus, followed by a single tap on her wrist console.
+He knows it from a life that clings to his bones.
 
-Luce hesitated at the platform's edge. He glanced at Lily, but did not approach. The bond bled anyway. Pride. Clean and certain, the way he had always believed in her before she had learned to believe in herself. It arrived wrong. The Atelier had split them by design, and here was the proof: his certainty crossing the distance, landing in her chest next to the loss that still stung.
+A hallway of black stone stretches beyond sight, gold light veins through tiles. His gut clenches, primal and warning. A place of endings.
 
-She did not look his way. She had built good architecture. She had read the field correctly and acted faster than her team could execute. None of it had been enough, because Remus's team had not needed to read the field. They had built the field before the exercise began, and she had been maneuvering inside their structure rather than outside it.
+The moment shifts.
 
-The room had measured that calibration and used it as the instrument against her. Luce's on the opposite flank, his instincts predicting her approaches. The bond itself was a structural disadvantage against Remus's command. This was what a prepared team felt like from the opposing side.
+Weightless sensation. A tug behind his ribs like part of his soul being pulled loose.
 
-In the Burrows, they had moved as one, her darkness folding around them both, his light breaking through when hers could not reach. Complementary. Whole.
+*"Because I always do," Lily says, softer.*
 
-Without Luce, the chamber stretched cold and wide. But she had learned to survive cold before. Survival was a solitary covenant.
+Pressure, then release. Like stepping off an edge he hadn't realized he was standing on. The relief hits the worst. The quiet certainty that it has to happen. That sacrifice isn't just loss.
 
-***
+Warmth wraps around him, echoes of a life before the fractures. Before the fight. The pleasantness washes over, familiar and distant, a longing that doesn't ache as much as it should. His pulse slows. The fragment settles over him like a second skin.
 
-Lily had not expected the Atelier to be like this. She had spent so much time trying to picture what it would be: strict, imposing, a place that demanded discipline and precision. It was all those things, but it was also undeniably beautiful.
+For a moment, he lets it.
 
-Strange, surreal. The air hummed with energy, the walls holding a quiet pulse, stone and glass conducting it in alternating registers. The light here did not just shine. It shimmered off the marble floors, refracted through every polished surface, with no obvious source.
+The bell chime dies fast, swallowed by the shop's hush.
 
-She had not meant to get lost in it. Her feet moved without thinking, her mind still somewhere in the echoes of the exercise, replaying each move, each miscalculation. Searching for an opening that had not existed.
+Luce pushes through towers of stacked boxes that shouldn't hold but do. Gears nest between baubles he doesn't recognize, and somewhere past the clutter a screen flickers with data that hurts to look at. The air tastes of copper and mildew, oxidizing circuits and rotting parchment, thick enough his throat closes around it. Everything presses inward, suffocatingly. He weaves his way through the narrow path, trying not to knock anything over, trying not to think about how many things would fall and bury him here.
 
-She had performed at her best. Sharp and precise, but it did not matter. Remus and Brie had shut down every opening, one setting up, the other striking. Luce ensured any damage never stuck. No matter how well she moved, the result had been inevitable.
+A workbench at the back drowns in broken devices. No shopkeeper. No voice calling out. Just pressure at the base of his skull like he's being watched from angles he can't find.
 
-And then—
+The floor opens.
 
-A sharp clap sounded right next to her ear.
+A hatch flips back and an old man rises from the dark below, all open collar and waistcoat and a mechanical arm plated in tarnished brass. The prosthetic clicks wrong when he surfaces, fingers misaligning until he twists a gear to fix them.
 
-Lily jolted.
+Then his whole face fractures.
 
-"Wow. You're really in there, huh?" The voice was amused. Familiar.
+"Who are you?!" Eyes wild, voice cracking. "Who sent you? Are you alone? What do you want?" The questions slam into Luce one after another, no room to answer, no room to breathe. "You shouldn't be here! Who told you? Are you with them?"
 
-She turned sharply to find Brie grinning at her, eyes glinting with mischief. The same Brie who had torn through her team like a door closing on every exit, frustrating in her effortlessness. Now, she stood too close, arms folded, head tilted as she took in Lily's startled expression.
+Luce backs up. His pulse hammers against his ribs. Every time he tries to speak the man cuts him off, metal fingers twitching, breathing fast and shallow.
 
-"You always daydream while walking, or am I just special?" Brie smirked.
+Then it stops.
 
-Lily scowled, steadying herself. "Normal greetings exist."
+The old man smooths his waistcoat, pats the cloth slowly, and composes himself like waking from a fever. When he looks up again his face has rearranged into warmth. The manic energy drains. What's left is gentle. Safe. The kind of old man you'd let watch you sleep.
 
-Brie gasped, mock-offended. "Oh, so you do remember me. I was starting to think I was just a recurring nightmare."
+"Ah… Apologies, my boy." Voice soft now, inviting. "I get startled sometimes. Not quite myself now and then." He chuckles like his paranoia is funny. "Where are my manners? My name is Bibelot." He extends his good hand. "Now, tell me, what brings you to my humble shop?"
 
-Lily crossed her arms. "Consistent enough."
+Luce hesitates. Warmth radiates from the palm. Real. Sincerity fills Bibelot's eyes. Yet the shift leaves a cold unease behind his sternum. Every instinct says run. His feet don't move. He stands there long enough that the stillness stops feeling like a choice.
 
-"Aww, you flatter."
+They talk. Polite conversation layered over questions about trinkets and oddities.
 
-Brie stepped back. She rocked on her heels, but she still watched Lily, measuring beneath the humor.
+"You've got a lot of… stuff," Luce says, eyeing a crystalline device pulsing with inner light.
 
-Lily recognized that kind of look. Assessment, reflexive, practiced. Pattern recognition. Brie had the look of someone always hunting for advantage.
+"Ah, you have an eye for quality." Bibelot smiles. "That piece? Before the riots. Hard to find anymore. Most ended up scrapped."
 
-"You held your own." Brie finally broke the silence, her tone lighter. "Considering you had to deal with Remus and me? That is just bad luck."
+"What's it do?"
 
-The simulation played back: each move, each miscalculation. Brie had been impossible to predict. "You were enough of a problem on your own."
+"This and that. Old tech had purposes we've forgotten." Bibelot moves among his wares like he's dancing. "I collect things people gave up on. Sometimes they're worth more than the owners realized."
 
-Brie's grin widened. "I honestly would have been enough." An open-ended invitation.
+Luce nods. A music box catches his attention, then a compass gone dark with tarnish.
 
-Lily narrowed her eyes, the corner of her mouth twitching despite herself. "Next time, I am not going to make it as easy."
+"You're not from the upper districts," Bibelot observes.
 
-"Good. I'd be disappointed if you did." Brie paused, studying her. "Honestly, that simulation was rigged against you. Remus has been drilling tactical formations since he was twelve. Our father's military."
+"Just looking for… I guess answers. If that makes sense."
 
-"And you?"
+"Ah. Those are the most expensive things I sell." Bibelot chuckles. "But also the most valuable."
 
-"I just follow his lead. When I'm not causing trouble at least." Recognition flickered across Brie's expression. "What about you? Where did you learn to fight like that?"
+It's pleasant. Enough for Luce to forget the storm that came before. Until he says it.
 
-Lily hesitated. "The streets teach you quick."
+"I need a memory restored."
 
-"The Burrows?"
+His hand drifts to the base of his skull. Thumb tracing a scar he doesn't remember earning. Instinct. Muscle memory. When he presses, pain spikes behind his eyes and fades before he can hold it.
 
-"Among other places."
+Bibelot's pupils shrink to pinpricks. The warmth bleeds away. His whole body goes still, the prosthetic locking mid-motion.
 
-Brie tilted her head. "That explains the weapon choice. Heard Dark affinity normally emanate a plain sickle. But a kusarigama?"
+The air cinches. Constricts.
 
-"It works."
+When he speaks again his voice is different. Lower. Measured. "Ah, so that's what you're after."
 
-"It does. That's what made them nervous." Brie stepped closer, voice dropping. "Plus the three on your first demonstration. Most will be lucky to ever pull those numbers."
+Luce doesn't move.
 
-"Maybe I got lucky."
+Bibelot straightens. The benevolent merchant is gone. What's left is older. Malevolent. A creature that doesn't need to threaten because it's already cornered its prey.
 
-"Maybe. Or maybe you're exactly what they have been looking for." Brie's expression grew serious. "Just… be careful. When you stand out here, it's not always good attention."
+Silence stretches. Presses against Luce's throat. Say something. Anything. But his tongue won't work.
 
-Her energy shifted. She twirled in place, arms stretching lazily over her head like she had all the time in the world. "Anyway, you should get used to it. The lights, the weirdness, the watching. You're interesting."
+Bibelot finally moves, fingers tapping against half-disassembled relics. His gaze flicks to Luce, sharp, evaluating, before settling on a small dark crystal, no bigger than a coin. He traces its edges, then sets it between them. "What I offer isn't a device. It's a service." He taps it twice. "Restoring a memory isn't about finding what's lost. It's about paying the cost to bring it back."
 
-"That is not a compliment."
+Luce swallows. His throat is sandpaper. "And the… what does that cost?"
 
-Brie paused. The grin faltered. "No. It's not."
+Bibelot's lips curl, not quite a smile. "More than you'd want to give." The prosthetic clicks sharp and erratic, but Bibelot doesn't fix it this time. Instead he extends it toward Luce.
 
-That stuck with her. She did not examine why.
+"I don't deal in mems," he says. "Anyone can carry a crystal. Anyone can sell a fragment of someone else's afternoon. That market is flooded. Worthless." He dismisses the thought with a wave of the prosthetic. "What I trade in is rarer."
 
-Brie walked away, hands tucked behind her back. But just before she turned the corner, she glanced back. "If you ever feel like taking a break from brooding, you know where to find me." And then she was gone.
+He extends the prosthetic toward Luce.
 
-Lily did not move, but her heel lifted to follow. A reflex, more instinct than intention. There was no reason to chase her. But Lily braced for the possibility that she might return.
+"What I trade in is living memory. Unworn. Still warm at the source."
 
-Brie was Remus's sister, positioned, protected, and part of the system that had just dismantled her team. But the warning had been genuine. Brie knew something about visibility she was not saying directly.
+Every rational part of him says walk away, says trap, says obviously trap, and he knows it. He does. But the void where his memories should be keeps pulling, and caution has never once filled anything that was missing.
 
-Lily had learned to read offers. Which were traps. Which were alliances that lasted until they did not. Brie's offer felt like the third kind, someone else's survival calculation that happened to include her.
+He reaches.
 
-Lily could work with that. She had worked with less.
+His fingertips meet cold brass.
 
-The light shifted again along the walls. The magic of the Atelier pressed in on her senses, but the encounter had changed its pressure. Conditional. Guarded. Space opening on terms she had not yet read. The heightened awareness from their exchange sharpened her peripheral vision.
+The instant they connect a pulse latches onto him, crawls through his skin, and winds into the fibers of him. Bibelot's grip tightens. Firm. Final.
 
-Movement. Shadow. Retreat. Gone.
+A slow breath escapes him. "Now we begin."
 
-Her pulse quickened. Pressure spiked behind her left eye, the same warning that had preceded yesterday's vision. She pressed her palm against the wall. The marble was cold. Solid. Present.
+The handshake lingers. The metal clenches around flesh.
 
-The same instinct that had kept her alive in the Burrows. Unseen eyes cataloging weakness. Except there, she knew who watched and why. Enforcers hunting unregistered children, looking to meet an arbitrary quota. Here, observation wore too many faces. What had they documented during her exchange with Brie?
+Luce tries to pull away but the moment is already moving without him. A shudder ripples through the shop. Deeper than the floors, beyond even the walls. The dim lighting hums lower, fluorescence thinning into ghostly pallor. Rust and parchment sharpen in his nose.
 
-The Atelier's humming energy shifted. Each shimmering surface was a potential monitoring point. Assessment protocols disguised as architectural beauty, exactly as she had understood it in the dining hall. The pattern was consistent. Elegant. Comprehensive. Surveillance as ceremony.
+Bibelot releases him, stepping back with a slow exhale. "There. That wasn't so bad, was it?" He brushes dust from his waistcoat. Dust that isn't there. "Now we discuss the price."
 
-Brie's warning echoed with new clarity.
+Luce flexes his fingers, rolls his wrist. His skin still tingles where the brass curled around it, static beneath the flesh.
 
-*When you stand out here, it is not always good attention.*
+He turns. Moves deeper into the labyrinth.
 
-The lights still danced. But their magic had never been welcoming. It had been inventory. And she was learning to read what they recorded.
+Luce follows. Steps over half-dismantled devices, past shelves lined with artifacts that have no names. The air thickens. Dense with dust and history and age that tastes like metal on his tongue.
+
+Bibelot stops at a desk that looks like an altar. Its surface is swallowed in parchments and mechanical remnants. At its center, beneath glass, rests a device unlike anything Luce has seen.
+
+A Reverie, the etched inscription on the side says. It neither glows nor hums. Instead it broods. Metal and wires coiled in patterns that look organic, surface etched with worn fingerprints of centuries. A machine from a world that doesn't exist anymore.
+
+When he steps closer the machine doesn't light up but pressure builds behind his eyes. Like it's watching. Or remembering him first.
+
+"This," Bibelot says, voice reverent, "is pre-Kessler. A relic of the dreaming age, when men thought memory could be rewritten, sculpted like clay."
+
+Pre-Kessler, a time from more than a century ago, when the surface could be escaped rather than nowadays when everyone is scurrying about trying to survive. Luce's mouth is dry. "Does it… does it work?
+
+Bibelot chuckles, rusted and thin. "Oh, it works. But the cost…"
+
+He turns back to Luce, hands clasped, smiling too many teeth wide. "For one use of my Reverie, I ask for ten years."
+
+Luce blinks. "Ten… what?"
+
+"Ten years of joy." Bibelot taps his temple. "Not extracted. Not crystallized. Not dead on arrival like the mems your neighbors trade for ration packs." A pause. "Living. Present. With the warmth still in it. The moments that make life more than breath and function. Those."
+
+Luce's stomach knots.
+
+A voice whispers trap.
+
+Every instinct says run. His feet don't move. He stands there long enough that the stillness stops feeling like a choice.
+
+"And if I… what if I say no?"
+
+Bibelot shrugs. "Then you leave as you came. No memory restored. No cost incurred. But…" He leans in, voice dipping to a whisper, hush before a storm. "Wouldn't that be worse? Knowing you could have had answers, but chose emptiness instead?"
+
+The lights dim further. The Reverie sits between them. Patient. Waiting.
+
+Then Bibelot chuckles, low and knowing. "Of course… it doesn't have to be your years. That would be silly."
+
+His feet find the floor before he decides to move.
+
+"Anyone will do. An old man, a drifter, a child if you're particularly cruel." Bibelot tilts his head, mechanical fingers steepling. "The older they are, the less it matters. What's ten years to someone with decades behind them? A fair price, barely noticeable."
+
+He grins. The weight settles between them. "But someone like you? Someone barely past the cusp? It could strip them bare. Leave them hollow. Take more than joy. It could take the very shape of who they are."
+
+Luce's pulse beats harder against his chest. Ten years of someone else's joy.
+
+He thinks of Edan, laughing at the stupid thing Luce said yesterday. The way his eyes crinkle when he grins. Would that disappear? Would Edan even remember why he used to smile? He thinks of Lisha, the quiet satisfaction on her face when she watches them eat. The stories she tells about the old days, before the riots, when she had a real family. Would those turn gray? Would her kindness become mechanical, emptied of its source? But then he thinks of an old woman who begs near the market, mind already fractured by chem addiction. What were ten years to someone who barely remembered yesterday?
+
+The logic is sound. Practical. Efficient.
+
+Disgust rises up before he can argue with it. Not at what he's considering. At how cleanly the thought completed. How little resistance there was once he found the right target.
+
+"You're thinking about it," Bibelot observes. "Good. Most people pretend they're above such calculations. But you're honest. That's rare."
+
+"I'm not—"
+
+"You are. And that's why this will work." Bibelot leans forward. "Do you know what they carved away? What precious thing was deemed too dangerous to leave intact?"
+
+His breath stops.
+
+"Connection." Bibelot's voice drops. "You weren't always like this." He tilts his head, studying the back of Luce's skull. "Whatever they took, it wasn't memories. Memories are just furniture." A pause. "They took the room."
+
+The shop spins. Luce grips the desk edge.
+
+"I can show you their face—"
+
+"Stop."
+
+The word cracks from his throat. But he doesn't walk away. He should. Every instinct screams it.
+
+Instead he looks at the Reverie. At the price of truth. And he wonders if forgetting was mercy after all.
+
+In his mind, a voice echoes.
+
+*Tired already?*
+
+Warmth he can't quite grasp. An absence, hollow as missing ribs.
+
+"I… I have to know." The words come out broken. Quiet.
+
+Bibelot extends his mechanical hand once more. Patient. Brass gleaming like an invitation to damnation. "Make the trade, boy. Or don't. Someone always does. Someone always pays."

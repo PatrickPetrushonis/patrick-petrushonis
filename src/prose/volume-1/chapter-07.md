@@ -4,331 +4,159 @@ order: 8
 kind: chapter
 act: 1
 chapterNumber: 7
-pov: LUCE
-title: "Lacuna"
+pov: LILY
+title: "Splinters"
 publishDate: 2027-01-01T09:00:00-08:00
 ---
 
-They wait outside the profile chamber. The corridor air scrapes his throat: recycled, chemical-dry, wrong in his lungs. A different kind of wrong from the heat and abrasion outside, but no less grating. Edan rubs his arms, sweater sleeves pulled past his knuckles. He doesn't complain. Just shifts foot to foot, holding his body tight against the cold.
+Lily woke to reveille, a series of orchestral chimes that came from everywhere and nowhere. Nervous murmurs filled the dormitory's recycled air. Whatever sleep she had gotten had been too shallow for restoration, ceremonial in its emptiness.
 
-Luce watches. Then unzips the jacket. Doesn't speak. Doesn't glance. Just hands it over: the motion is older than thought.
+She had dreamed of the chair. Luce's wrists bound, his gaze searching. She pressed her palm against the mattress, present and solid, then rose before anyone could see her hands shake.
 
-Edan blinks, but takes it. Shrugs it on. The sleeves fall too long. Luce smiles, a flicker of one. Recognition passing through muscle.
+Breakfast was worse. The dining hall should have been awe-inspiring. The ground floor of the central tower, the hall stretched in marble and brass with amber lanterns breathing warmth across pristine tables. Three proctor stations positioned along the perimeter: center and at each wing entrance. She collected her tray without breaking stride.
 
-For a second, the image stutters. Not Edan. Someone else, wrapped in bone-white, face turned askew, hair too pale to belong in this moment.
+Rationed bread cooled on white plates. Mineral infusion steamed in delicate cups. The food smelled correct. That was the problem. Every element was calibrated to suggest nourishment without triggering appetite. In the Burrows, food smelled like where it came from: oil, char, whatever had been near it. This smelled like an argument that nothing had gone wrong. She forced down half a glass and left the rest.
 
-Gone.
+Voices stayed low, barely above whispers, while the clattering of trays dominated instead, each sound sharp against stone. The amber glow softened institutional edges, giving subtle warmth. Every lantern was positioned to eliminate shadow. Every table surface reflective enough to catch movement. Lily had learned to distrust curated beauty long ago: hunting lights in the Burrows had swept alleys under the same pretense of illumination. The spreading rumor insisted these lights made whispers safe.
 
-"Thanks," Edan says, barely above the fabric.
+When the cutlery quieted, Proctor Temira led them out. Across the courtyard to the north most tower, to their first test.
 
-Luce turns away.
+The chamber opened like a throat. White tiles blazed beneath crystalline strips that hummed in resonance across the ceiling. The radiance bounced from every surface, sharp-edged and unforgiving. Lily's vision fractured into white-gold afterimages. The sterile gleam reminded her of processing centers.
 
-The cold presses in where warmth had been. He immediately notices how much it muffled, more than temperature. The corridor sharpens against his ribs.
+She blinked until the fractures cleared.
 
-A panel hisses open. Condensation creeps toward them through the doorframe.
+Suited in Atelier-issue black, she stood among the others on the vaulted threshold. The bodysuit fit without margin. It smelled like everything else: neutral, pressurized, the particular flatness of fabric that had never been worn by anyone. New and unearned. She pulled her jacket over it and breathed in old wood and chamomile instead.
 
-"Recruit Applicant Luce."
+Her boots struck the tile. Golden light bloomed beneath each step, tracking her movements. Around her, other initiates left similar trails. Bright paths marking passage. Recording choices.
 
-Luce steps through, leaving Edan in the corridor behind.
+Proctor Temira crossed the same floor. The tiles remained white. Unchanged. Unwatching. The distinction was clear. They belonged to the observed class. The floor itself knew the difference.
 
-The panel hisses closed.
+Instructors lined the upper balconies in their dark robes, stark against luminous stone. Among them stood Zaccai, Magistrate of Innovation and head to the entirety of the Atelier. They waited for the first fracture or flame. The hall held quiet, thick with anticipation. A dense silence and the weight of what came next.
 
-***
+Temira stood on a raised dais, gray hair pulled back in a neat twist, deep blue high-collar coat with understated embroidery. Her gaze was sharp and dissecting.
 
-The scanner bed presses cold against his back. Synthetic material trying for comfort, missing completely. The room smells clean the way something was scrubbed out of it. Antiseptic layered over antiseptic, the particular chemical nothing that doesn't mean sterile so much as erased. He breathes shallow. Whatever was in here before him, they didn't want it to linger. His wrists rest in low-profile restraints, soft but unyielding, their purpose clear even in their attempt at gentleness.
+"Before we begin, you will understand what this assessment measures."
 
-Luce stares at the ceiling. Pale light maps his vitals. Breath, pulse, ocular drift. The intake node hums low-frequency, quiet enough to permit thought but insistent enough to make silence impossible.
+She tapped her tablet. An acronym appeared in golden script overhead: POR.
 
-"You're not in trouble," Edan had said. "They just want a psych profile. Don't say anything clever."
+"Today's evaluation measures your psyphernetic output rating. This score reflects the speed and efficiency with which you convert core memory into emanation. How cleanly the translation occurs. How little energy bleeds in the process."
 
-A panel flickers above him. A voice filters through, neutral and flat.
+She gestured to the dais. Glyphs pulsed in response, ancient script glowing with patient hunger. Nothing like the Burrows with salvaged wiring and stubborn generators. Here, the stone woke when touched.
 
-"Recruit Applicant Luce. You will be asked a series of psychological and moral aptitude queries. Do not fabricate. Deviation will be noted."
+"Performance can't alter what the measurement reveals. It records what you are." She pressed the point, emphasizing the last three words.
 
-"Understood."
+The clinical framing made it sound inevitable. Immutable. As if some initiates possessed innate talent others simply lacked.
 
-"Beginning evaluation."
+"You are here because you possess sufficient affinity resonance to register on the scale. Most first-years score between one point eight and two point two." Her gaze swept the cohort. The scrutiny lingered on Lily, heavy, before moving on. "Competency begins in the mid-twos. If we are fortunate, a three may reveal themselves among you."
 
-The panel pulses.
+Silence fell like ash.
 
-"Have you experienced irreparable loss?"
+Temira stepped aside. The roster display illuminated overhead. Each initiate would step forward alone. Called, watched, and judged with a single value.
 
-"Yes."
+"Luce."
 
-"Do you believe this loss has altered your perception of morality?"
+He stepped into the ring, adjusted his stance, extended his hand. Golden radiance flared at his fingertips then expanded into a mace, solid and brilliant and brutal, the air around it had gone warm and clean like sunlight breaking through cloud cover. Energy hummed as the weapon shifted in response to his control, pulsing with each breath. His form was structured. Familiar and clean.
 
-"No."
+From above, an instructor nodded. "Well-formed. Maintainability?"
 
-"Has it changed how you define loyalty?"
+Luce closed his eyes briefly, exhaled with control, and swung a wide arc. Illumination flared at the apex. The mace remained steady when he stopped.
 
-A beat. "Possibly."
+"Two point three," murmured one proctor.
 
-"Clarify."
+"Acceptable."
 
-"Loyalty to whom?"
+Polite claps. Nothing celebratory.
 
-No answer. Instead the voice fires off the next inquiry.
+Lily watched, arms crossed.
 
-"Specify the individual you lost."
+Around the chamber's edge, clusters formed. Whispers passed.
 
-"I can't."
+"Senna."
 
-"Cannot or will not?"
+She moved with contained precision, a small smirk playing at her lips. Twin daggers emanated in her hands, translucent and glistening green at the blades, darkening to black at the hilts, an acrid sweetness souring the air the moment they took shape.
 
-He doesn't respond.
+She lunged forward. The daggers trailed virulent mist with each slice, slashes measured to wound rather than kill outright. The mist etched ephemeral scars into the air where she danced evasively close to her imaginary target, the residue lingering like a sickness.
 
-"Do you remember the last words they said to you?"
+At the demonstration's end, she crossed the daggers at her chest and let them dissolve into threads of green vapor, absorbed into her skin without trace.
 
-Silence.
+"Two point seven."
 
-"No."
+A quiet ripple moved through the cohort.
 
-"Do you remember your own?"
+Senna stepped back into the crowd, her smirk sharpened. "Set the bar high early." Just loud enough for those nearest to catch.
 
-Luce blinks. The question bites colder.
+Masaki followed, spinning a bo staff of pale, soft-silver air with elegant precision. The pressure at each tip shimmered as he twirled, carrying the crisp bite of open wind, the gust whipping his hair into disarray.
 
-He reaches for yes. The word won't come.
+"Two point one."
 
-"No."
+Adequate. Forgettable.
 
-"Define the face of the one you lost."
+More demonstrations followed. Weapons formed and faltered. Elements lashed out and recoiled. A bell curve of upper ones to mid-twos marked the field. None shifted the tension.
 
-He pictures eyes. Gray, blue. A mouth half-smiling.
+"Brie."
 
-"I can't."
+She moved forward without hesitation.
 
-"Describe their voice."
+A crystalline spear formed in her hands, its core deep blue glacial ice that gradiented to frosty white, the air around it sharpening into the particular cold of untouched snow. As she rotated it in a slow, elegant arc, snowflakes spun off the tip, scattering like sparks. Her grip was light, but the weapon held perfect symmetry.
 
-His pulse jumps, rabbit-quick against his wrists.
+She stepped into a simple sequence: stab, sweep, flourish. The air around her cooled. She ended the demonstration by lowering the spear into a reverse grip and letting it dissolve. It did not vanish. It melted into a flurry of snow.
 
-"Maybe warm."
+"Two point nine."
 
-"Approximate auditory signature invalid. Emotional recall detected. Clarify."
+A cohort whispered amongst themselves, excitement palatable. A hair shy of third-tier. Senna's lips parted. The retort forming died when Brie's rating struck through the air with its colder superiority.
 
-"It's just… hollow."
+Brie's expression did not change. She turned and stepped back into the crowd, eyes brushing Lily's. A fleeting recognition buried beneath stillness.
 
-"Do you recall their name?"
+"Lily."
 
-The silence stretches. He searches the hollow behind thought where a name should live.
+The air sensed her before the proctors spoke. That pressure, old and familiar, tightened like a second uniform. The need to become smaller or sharper. She chose sharper.
 
-"I don't know."
+She stepped forward. Boots clicked softly against marble. For a moment, she merely stood there, still, breathing. Then she called upon her affinity.
 
-"Have you fabricated any part of this record?"
+The ground beneath her rippled. Umbral force unfurled with a weight that was not merely absence of light. It drank the ambient glow and gave nothing back.
 
-"No."
+From her outstretched left palm, the shaft of a weapon formed, damp stone and cold night air rolling off it before the metal finished resolving. Darkness twisted into a crescent of inky metal. A great sickle. The edge curved more than a quarter circle, the metal drinking in radiance. From the base of the shaft, a chain extended. A kusarigama forged from smoke, fluid and serpentine.
 
-"Have you experienced perceptual distortions in the last lunar cycle? Hallucinations, auditory anomalies, spatial drift?"
+Silence rippled through the cohort.
 
-"No."
+She swept her arm wide. Snapped it forward. The chain whipped straight, the weighted end striking marble ten paces out. Tiles bowed. Glyphs flared. No fractures. Built for fourth-tier strikes. Strained anyway.
 
-"Have you experienced temporal dislocation?"
+She drew the chain back and swung the sickle overhead, the blade carving a vertical circle above her. At the apex, she let go. The sickle continued its rotation alone, suspended by dark threads that webbed from her fingertips.
 
-"What does that mean?"
+With her hand raised high, she curled her fingers. The sickle dissolved into swirling shadows, then reformed, the shaft appearing again in her left palm.
 
-"Have you lost time? Gaps in continuity? Discrepant intervals?"
+A quiet chime marked the result.
 
-His breathing goes shallow. "No."
+The silence held for a long moment. Then whispers started around the edges of the room, tentative, testing whether it was safe to speak again.
 
-"Have you ever disobeyed a direct order?"
+"Three point six?" Celeste whispered, soft with uncertainty. "The display has to be broken."
 
-"I don't remember receiving any."
+"That can't be right," Elya muttered, eyes fixed on the floor. "First-years don't score that high. Ever."
 
-"Hypothetically. A superior orders you to eliminate a target. You discover the target is unarmed. Proceed or abort?"
+"The glyph bed could have cracked," Masaki said, voice low but clear. "Did you see the ripple? The whole floor bent."
 
-Luce hesitates. "More information needed."
+"Dark affinity always reads hot," another initiate murmured.
 
-"Information unavailable. Decide."
+"Hot doesn't mean stable," Kassian added. "Has to be a fluke."
 
-"Abort."
+Senna's voice carried calculation beneath the words. "My sister told me about the upper-year records. Even the second-years barely crack low threes on initial testing."
 
-"Target escapes and kills three civilians the following day. Assessment?"
+"But she's first-year," Celeste said, glancing toward Lily. "Like us. How is that even possible?"
 
-"I… that's not…"
+"It's not," Elya said, voice dropping in denial. "Bet the Academy's trying to prove something. Make an example."
 
-"Responsibility lies with whom?"
+"Of what?" Masaki asked.
 
-"The system that put me in that position."
+"That anyone can achieve excellence," Kassian said. "Even Burrow rats."
 
-No indication if that was right or wrong.
+"Shut up," someone closer to the steps hissed. "She can hear you."
 
-"Final question. When did you last hesitate?"
+Lily did, but let them talk. She had nothing to prove.
 
-He thinks of Edan's hand on his shoulder. Of signing the intake form. Of the brief moment before he stepped through the checkpoint.
+A nod from the evaluators. A flicker of glances passed between them. Measured. Controlled.
 
-"Just now."
+Around her, the crowd shifted. Some initiates stared with open awe, eyes wide, breaths held. Others leaned back, arms folded, tension drawn tight. A few lowered their gazes, glancing away as if unsure how to hold the moment.
 
-The panel dims.
+The silence condensed. From awe was wishful thinking. More likely from the need to reassess where she now stood among them.
 
-A pause.
-
-The light above him blinks. Once. Twice. Then surges blindingly bright, washing out the grid. A high-pitched whine slips into the intake hum, almost imperceptible.
-
-Luce blinks, and the light pops. A sharp snap, like a capacitor breaking.
-
-Darkness falls, sudden and absolute.
-
-Then a voice.
-
-Softer. Familiar. Wrong.
-
-*"Tired already?"*
-
-Teasing. A playful edge.
-
-Recognition slams through him before thought catches up.
-
-He struggles to picture the mouth speaking. A face more familiar than his own.
-
-The panel above him is still dark. The restraints are still locked.
-
-Yet his body recoils.
-
-"Who…?"
-
-The voice again, closer. Still calm. Still her.
-
-*"C'mon, I'll carry you home."*
-
-His mouth moves before he understands what he's saying.
-
-"Lily…?"
-
-The name lodges between ribs, fragile and uncertain.
-
-The silence after is total. Watching. Like the moment after thunder, when the sky hasn't decided what comes next.
-
-A flicker. The panel lights again, stuttering back with a faint digital whine. The diagnostic tone resumes. Flat, unsympathetic.
-
-"Condition noted."
-
-The restraints click open.
-
-Luce doesn't move right away. Just sits there, the evaluation bed cold through his shirt, his own breathing too loud in the sealed room. The name didn't start in his throat. It started somewhere below his sternum, some mechanism that recognized her before he did, and used his voice to say so.
-
-He presses his palms against the edge of the bed. Cool synthetic surface. Real.
-
-Finally he stands. No confirmation. No denial. Yet more than enough to ruminate on.
-
-The hallway looks the same, but his steps are off. Smells the same too. Recycled air, synthetic flooring, the faint electrical note of equipment running behind walls. He knows this hallway. Knew it twenty minutes ago. But the smell of it sits differently now, like when a word stops making sense the longer you say it. Same smell. Different weight. Like recognition shifted inside his bones without asking.
-
-He walks forward because what choice does he have?
-
-***
-
-Luce doesn't speak as they walk. Edan waits ahead, pale jacket hanging loose around his shoulders. Dark circles ring his eyes.
-
-"How was it?"
-
-"Thorough." Luce's voice comes out rougher than he means.
-
-"That's one word for it." Edan falls into step beside him. "They asked me about loyalty. About following orders even when…" He trails off.
-
-"When what?"
-
-"When they feel wrong." Edan's hands curl into fists. "What kind of question is that for a kid?"
-
-"The kind that tells them what they need to know."
-
-They walk in silence for a moment, boots echoing off steel walls.
-
-"Luce? Do you think we made the right choice?"
-
-"I think we made the only choice."
-
-"That's not the same thing."
-
-"No. It's not."
-
-***
-
-Illum's streets taste like rust and old promises. Neon stutters against wet concrete, each flicker bright and insistent, demanding attention. The rally's echo still thrums somewhere distant, layered under traffic hum and the electric buzz of signs advertising things nobody down here can afford. Luce keeps close to the alley's edge where shadows swallow sound.
-
-"We'll make it," Edan murmurs. "It's not even late. Lisha probably hasn't started her rounds yet."
-
-Luce glances at him. "She's always ahead of us."
-
-Edan grins, but tension vibrates underneath. His earlier fear has burned off into restless energy. He's already somewhere else in his head, already wearing the uniform, already important.
-
-"Not tonight. We were careful."
-
-The shelter's back entrance looms between skeletal infrastructure. A faded mural depicts a child reaching for light, painted over a hazard warning for runoff. A prayer wheel rusts beneath a streetlamp. Even the parts left to rot cling to symbols. Promises that haven't arrived in decades.
-
-Luce presses his fingers to the latch. Worn metal, cool. It creaks as he eases it open. The shelter's smell reaches him before the door fully opens. Boiled starch and old wood and the faint sweetness of whatever antiseptic Lisha dilutes for scrapes and bruises. He knows it so well he stops noticing it most days. Tonight it's almost too much. Like the smell is the shelter, not the building.
-
-They step through.
-
-"You're late."
-
-Luce's stomach twists. He keeps his expression neutral as he turns.
-
-Lisha stands near the stairwell, arms folded, lamplight carving shadows across her face. A young face, not much older than some of those under her care, but it's her eyes that Luce has trouble meeting. Eyes that have seen far more than she ever speaks to. Luce glances from the black hair framing her face to the deep violet shawl across her shoulders, nearly hiding the burn that still creeps up on her neck.
-
-"We weren't gone long," Edan starts, but she cuts him off with a look.
-
-"Long enough." She steps closer. Machine oil and medicinal herbs, the scent that always clings to her. "The Vanguard doesn't take strays out of kindness, boys. They take them because broken things are easier to remake."
-
-Edan's hands tighten. "Maybe some things need remaking."
-
-"And maybe some things break for good once you start." Her gaze settles on Luce. "Especially when they don't know what they're giving up."
-
-She steps back, allowing them passage. The light catches a simple pendant, dangling from her hip: two metal rods welded into a cross. Her expression softens, but the warning remains.
-
-"Get some rest. Tomorrow changes everything."
-
-They walk in silence until they're out of earshot, footsteps muffled by worn carpeting. Only when they reach the junction does Edan speak.
-
-"We could still walk away. Right now. Tell them we changed our minds."
-
-Luce stops. The shelter shields them here. Beyond, uncertainty waits. "And go where? Back to scraping by. Back to being nobody."
-
-Edan extends his hands, gripping the jacket Luce had lent earlier. "What if being nobody is better than being the wrong somebody?"
-
-Luce's laugh comes out hollow. "Look around, Edan. This is the only game in town that's still taking players."
-
-"And if we don't like the rules?"
-
-"Then we learn to break them from the inside."
-
-The words sound certain. Edan's eyes don't look convinced. Luce takes the jacket from him.
-
-They keep walking.
-
-***
-
-Later, Luce lies awake on his cot. Edan's breathing has evened out into sleep. The shelter's familiar sounds press against the darkness. Water pipes. Someone coughing three rooms over. The hum of generators keeping the lights alive.
-
-And the smell of it. Starch and wood, faint and sweet chemicals somewhere under it all. He knows this smell. Has known it since the first night he slept here, when it was wrong and foreign and nothing like what home was supposed to smell like. He doesn't remember anymore what he thought home was supposed to smell like. The shelter smell filled the space where that was. He breathes it in. Doesn't know if that's comfort or defeat. Maybe both.
-
-His hand finds the torn cuff of his jacket. The gesture is automatic, thoughtless.
-
-This time, a notion clicks.
-
-He sits up slowly, careful not to wake Edan.
-
-The Vanguard means structure. Training. But it also means access to information the shelter and streets don't have. If anyone knows about memory loss, about the gaps, it would be them. They even recruit from the Burrows, so they must have seen this before.
-
-Lisha sits awake in the main room, mending a torn blanket by lamplight. She glances up as he approaches, unsurprised.
-
-"Can't sleep?"
-
-"I'm joining the Vanguard." The words come out firmer than expected. "Tomorrow."
-
-Lisha's hands still on the fabric. "That so?"
-
-"Edan wants to too. But this isn't about him." Luce meets her eyes. "I need to know who I was. What I'm missing. The Vanguard has resources. If there's any chance they can help me remember—"
-
-"And if they can't?"
-
-"Then at least I tried. At least I chose something."
-
-His chest loosens. The pressure lifts.
-
-"I'm tired of waiting for my past to find me. I'm going to meet it halfway."
-
-Lisha studies him for a long moment. Then nods once, returning to her mending. "Then you'd better rest. Tomorrow will ask more of you than you think."
-
-Luce returns to his cot.
-
-He pulls the blanket up. It smells like must and body-warmth and something else underneath he can't locate: domestic and almost-familiar, like cedar softening in a closed room, like wool left near a forgotten heat source. He reaches for it the way you reach for a name already leaving. Nothing surfaces. Just the impression of it. Patient. Waiting.
-
-This time, sleep comes easier.
+From the upper balcony, Zaccai watched her with quiet intrigue. One finger tapped the rail. Once. The metal hummed like a suppressed verdict.

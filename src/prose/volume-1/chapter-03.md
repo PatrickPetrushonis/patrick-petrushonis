@@ -5,134 +5,330 @@ kind: chapter
 act: 1
 chapterNumber: 3
 pov: LUCE
-title: "Illum"
+title: "Lacuna"
 publishDate: 2027-01-01T09:00:00-08:00
 ---
 
-Today started wrong, or maybe it was yesterday. He has stopped trusting his own chronology. There are gaps in it, clean ones, the kind that suggest removal rather than forgetting. Illum fills them in as best it can. Tonight he stops letting it.
+They wait outside the profile chamber. The corridor air scrapes his throat: recycled, chemical-dry, wrong in his lungs. A different kind of wrong from the heat and abrasion outside, but no less grating. Edan rubs his arms, sweater sleeves pulled past his knuckles. He doesn't complain. Just shifts foot to foot, holding his body tight against the cold.
 
-He arrived in early spring, or was told he did. Edan got him a place to sleep after talking to Mother Lisha. Food too, so long as he follows the rules. Curfew, for instance, the one they're breaking right now.
+Luce watches. Then unzips the jacket. Doesn't speak. Doesn't glance. Just hands it over: the motion is older than thought.
 
-They heard about the rally yesterday at the market, whispers slipping through the traders and scavengers. A real Vanguard rally, not the curated broadcasts. The kind held in the industrial wards, deep in the city's iron guts, where only the desperate and restless gather.
+Edan blinks, but takes it. Shrugs it on. The sleeves fall too long. Luce smiles, a flicker of one. Recognition passing through muscle.
 
-Edan talks about them nonstop. Their strength, their discipline, the order they bring to a place barely holding together. The Vanguard has to know more than they're letting on. About the city. About the riots. About missing memories and fractured recollections.
+For a second, the image stutters. Not Edan. Someone else, wrapped in bone-white, face turned askew, hair too pale to belong in this moment.
 
-The alley presses close. Neon flickers through steam vents, strobing across metal seams and pooling in rainwater that smells like burnt plastic. His body turns a corner he doesn't remember choosing.
+Gone.
 
-Above, the glass towers of Illum curve inward, sealing the sky. Heat radiates from steel and concrete even at night, turning the city into a furnace that never cools. The smell comes with the heat: metal baked past cooling, recycled air pushed through vents that haven't been cleaned since before he was born, something underneath it all like singed rubber, like the city is burning slowly and has been for years. He breathes through it. Doesn't have a choice. Neon cuts through the dense air like electric veins. High-rises gleam with simulated sunrise, their façades scrubbed clean but hollow inside.
+"Thanks," Edan says, barely above the fabric.
 
-His past is a blank slate. He reaches for the edge of it sometimes, the way you check a bruise, and finds nothing. Not pain. Just the knowledge that something was there. Illum's rhythm settles around him anyway. The days find their shape without him.
+Luce turns away.
 
-A tear in the cuff of his jacket catches his fingers. Like a hook in a memory that won't surface. Bone white, still smelling like wherever he came from, the jacket sits wrong on his frame.
+The cold presses in where warmth had been. He immediately notices how much it muffled, more than temperature. The corridor sharpens against his ribs.
 
-He doesn't know what he expects to feel when he sees them. He keeps walking anyway. If anyone has answers, it's the Vanguard.
+A panel hisses open. Condensation creeps toward them through the doorframe.
 
-Luce sets the pace. Edan hurries to keep up.
+"Recruit Applicant Luce."
 
-"You're really doing this." The words came out flat, more statement than question.
+Luce steps through, leaving Edan in the corridor behind.
 
-Edan kicks a rusted can into the gutter. "You really think they'll have answers? About your… thing?"
+The panel hisses closed.
 
-Luce's fingers find the torn cuff. "Someone has to."
+***
 
-"And if they don't?"
+The scanner bed presses cold against his back. Synthetic material trying for comfort, missing completely. The room smells clean the way something was scrubbed out of it. Antiseptic layered over antiseptic, the particular chemical nothing that doesn't mean sterile so much as erased. He breathes shallow. Whatever was in here before him, they didn't want it to linger. His wrists rest in low-profile restraints, soft but unyielding, their purpose clear even in their attempt at gentleness.
 
-"Then I keep looking."
+Luce stares at the ceiling. Pale light maps his vitals. Breath, pulse, ocular drift. The intake node hums low-frequency, quiet enough to permit thought but insistent enough to make silence impossible.
 
-Edan stops walking. "What if you don't like what you find?"
+"You're not in trouble," Edan had said. "They just want a psych profile. Don't say anything clever."
 
-Luce doesn't turn around. "Then at least I'll know."
+A panel flickers above him. A voice filters through, neutral and flat.
 
-"Sometimes not knowing is safer."
+"Recruit Applicant Luce. You will be asked a series of psychological and moral aptitude queries. Do not fabricate. Deviation will be noted."
 
-"Safe doesn't fill the holes."
+"Understood."
 
-"This is a bad idea."
+"Beginning evaluation."
 
-Luce doesn't slow. "Not if she doesn't find out."
+The panel pulses.
 
-"She will find out. She always finds out."
+"Have you experienced irreparable loss?"
 
-Edan runs a hand through his tousled reddish-brown hair. His freckles catch the light when he moves, boyish in a way that's disappearing fast. His shirt is oversized: the neck hole stretched from countless hand-me-downs. Once burnt orange, now faded to rust. Cracked goggles hang from his collar. More style than utility.
+"Yes."
 
-"You don't get it, Luce. The cutoff's thirteen. I'm gonna look like an idiot even trying."
+"Do you believe this loss has altered your perception of morality?"
 
-Luce keeps walking. "Then don't look like an idiot."
+"No."
 
-Edan doesn't laugh. He usually would.
+"Has it changed how you define loyalty?"
 
-The Vanguard only accepts recruits thirteen and older. Luce is past that. Edan turned twelve a few months ago. Too young to be standing here, pretending he has a shot.
+A beat. "Possibly."
 
-But turning back means giving up before they try.
+"Clarify."
 
-The crowd presses tighter as they near the square. Flood lights flicker on, cutting the night into harsh contrast. Bodies shift, parting just enough for Luce to glimpse the figures stepping onto the platform.
+"Loyalty to whom?"
 
-The Vanguard. The insignia on their armor gleams. Helmets outlined in the shadow of a V. Authority wrapped in steel.
+No answer. Instead the voice fires off the next inquiry.
 
-The smell hits first, dense and wrong, hundreds of bodies in a space built for half that, sweat and damp fabric and the sharp chemical bite of the floodlights warming up. Underneath, something older. Exhaust. Ash. The particular stink of a crowd that hasn't decided yet if it's angry or afraid.
+"Specify the individual you lost."
 
-Edan hesitates, a few steps behind. Luce pushes forward anyway. If they're going to do this, they can't look afraid.
+"I can't."
 
-The noise dies.
+"Cannot or will not?"
 
-Silence spreads through the crowd like a held breath. The loudspeakers kick in, distorting before a voice settles over the square.
+He doesn't respond.
 
-"Illum stands because we do."
+"Do you remember the last words they said to you?"
 
-The words ring out, smooth, unwavering. The speaker stands at the front of the platform. An officer, shoulders squared beneath his dark segmented armor, hands folded behind his back. His helm is off, tucked beneath one arm. Sharp, symmetrical features. Eyes that see through the entire crowd at once.
+Silence.
 
-"The Republics won't come for you. The Federation won't save you. They posture behind their borders while Illum stands alone."
+"No."
 
-He continues. "The Burrows creep closer every day. The city rots from within. And yet, you hesitate. You wait. You let the filth fester beneath your feet, hoping someone else will cleanse it for you."
+"Do you remember your own?"
 
-The air tightens. Expectation pressing down on the square.
+Luce blinks. The question bites colder.
 
-"The Vanguard does not wait."
+He reaches for yes. The word won't come.
 
-A line of soldiers stands at attention behind the officer, each in black-and-silver armor, visors reflecting the floodlights back at the crowd. Luce catches his own reflection in the nearest one, compressed, unrecognizable. He looks away.
+"No."
 
-Edan shifts beside him. The earlier hesitation gave way to unease. The kind that comes when reality doesn't match the fantasy.
+"Define the face of the one you lost."
 
-They spent months talking about this. About the Vanguard's strength. Their discipline. The order they could bring.
+He pictures eyes. Gray, blue. A mouth half-smiling.
 
-The way Edan speaks about them, they're practically holy figures. Now, standing here in the cold glare, listening to them speak, Luce isn't sure if this is faith or fear.
+"I can't."
 
-Edan tugs at his sleeve. "Luce. We could just… watch from the alleys, y'know? Keep a little distance?"
+"Describe their voice."
 
-Luce barely hears him.
+His pulse jumps, rabbit-quick against his wrists.
 
-"Those who serve don't kneel. They don't falter. They stand. And Illum stands with them."
+"Maybe warm."
 
-The final word strikes like a hammer, punctuated by synchronized stomps of armored boots against the platform.
+"Approximate auditory signature invalid. Emotional recall detected. Clarify."
 
-A slow ripple moves through the crowd.
+"It's just… hollow."
 
-Behind them, someone whispers, "About time someone said it."
+"Do you recall their name?"
 
-Another voice, sharper. "Easy words from behind armor."
+The silence stretches. He searches the hollow behind thought where a name should live.
 
-"You got a better plan?"
+"I don't know."
 
-"Yeah. Don't get my kids killed for someone else's order."
+"Have you fabricated any part of this record?"
 
-Edan glances back, then leans close. "They're not all buying it."
+"No."
 
-"Some are." Luce watches a group of young men near the front, their faces lit with hope and hunger.
+"Have you experienced perceptual distortions in the last lunar cycle? Hallucinations, auditory anomalies, spatial drift?"
 
-A woman to their left mutters to her companion. "My brother came back from the Burrows. What came back wasn't my brother."
+"No."
 
-"The city's rotting. Someone has to cut out the infection."
+"Have you experienced temporal dislocation?"
 
-"And if we're the infection?"
+"What does that mean?"
 
-Luce doesn't answer. Neither does anyone else.
+"Have you lost time? Gaps in continuity? Discrepant intervals?"
 
-Some of them have heard these speeches before. Practiced them. Repeated them in dark alleys and underground bars like scripture.
+His breathing goes shallow. "No."
 
-For Luce and Edan, this is the first time seeing it live.
+"Have you ever disobeyed a direct order?"
 
-A bass line reverbs through steel gratings beneath their feet. Overhead, a tram howls across a distant skyway in the upper tiers of the city, its mechanical wail like a choir cut in half. Beyond the crowd, a preacher's voice repeats through a glitching speaker, "Illum does not bend. Illum does not break."
+"I don't remember receiving any."
 
-The crowd doesn't hear it anymore. Maybe they never did.
+"Hypothetically. A superior orders you to eliminate a target. You discover the target is unarmed. Proceed or abort?"
 
-The legend settles over Luce. Imposing. Smaller than he'd imagined. He moves toward it anyway.
+Luce hesitates. "More information needed."
+
+"Information unavailable. Decide."
+
+"Abort."
+
+"Target escapes and kills three civilians the following day. Assessment?"
+
+"I… that's not…"
+
+"Responsibility lies with whom?"
+
+"The system that put me in that position."
+
+No indication if that was right or wrong.
+
+"Final question. When did you last hesitate?"
+
+He thinks of Edan's hand on his shoulder. Of signing the intake form. Of the brief moment before he stepped through the checkpoint.
+
+"Just now."
+
+The panel dims.
+
+A pause.
+
+The light above him blinks. Once. Twice. Then surges blindingly bright, washing out the grid. A high-pitched whine slips into the intake hum, almost imperceptible.
+
+Luce blinks, and the light pops. A sharp snap, like a capacitor breaking.
+
+Darkness falls, sudden and absolute.
+
+Then a voice.
+
+Softer. Familiar. Wrong.
+
+*"Tired already?"*
+
+Teasing. A playful edge.
+
+Recognition slams through him before thought catches up.
+
+He struggles to picture the mouth speaking. A face more familiar than his own.
+
+The panel above him is still dark. The restraints are still locked.
+
+Yet his body recoils.
+
+"Who…?"
+
+The voice again, closer. Still calm. Still her.
+
+*"C'mon, I'll carry you home."*
+
+His mouth moves before he understands what he's saying.
+
+"Lily…?"
+
+The name lodges between ribs, fragile and uncertain.
+
+The silence after is total. Watching. Like the moment after thunder, when the sky hasn't decided what comes next.
+
+A flicker. The panel lights again, stuttering back with a faint digital whine. The diagnostic tone resumes. Flat, unsympathetic.
+
+"Condition noted."
+
+The restraints click open.
+
+Luce doesn't move right away. Just sits there, the evaluation bed cold through his shirt, his own breathing too loud in the sealed room. The name didn't start in his throat. It started somewhere below his sternum, some mechanism that recognized her before he did, and used his voice to say so.
+
+He presses his palms against the edge of the bed. Cool synthetic surface. Real.
+
+Finally he stands. No confirmation. No denial. Yet more than enough to ruminate on.
+
+The hallway looks the same, but his steps are off. Smells the same too. Recycled air, synthetic flooring, the faint electrical note of equipment running behind walls. He knows this hallway. Knew it twenty minutes ago. But the smell of it sits differently now, like when a word stops making sense the longer you say it. Same smell. Different weight. Like recognition shifted inside his bones without asking.
+
+He walks forward because what choice does he have?
+
+***
+
+Luce doesn't speak as they walk. Edan waits ahead, pale jacket hanging loose around his shoulders. Dark circles ring his eyes.
+
+"How was it?"
+
+"Thorough." Luce's voice comes out rougher than he means.
+
+"That's one word for it." Edan falls into step beside him. "They asked me about loyalty. About following orders even when…" He trails off.
+
+"When what?"
+
+"When they feel wrong." Edan's hands curl into fists. "What kind of question is that for a kid?"
+
+"The kind that tells them what they need to know."
+
+They walk in silence for a moment, boots echoing off steel walls.
+
+"Luce? Do you think we made the right choice?"
+
+"I think we made the only choice."
+
+"That's not the same thing."
+
+"No. It's not."
+
+***
+
+Illum's streets taste like rust and old promises. Neon stutters against wet concrete, each flicker bright and insistent, demanding attention. The rally's echo still thrums somewhere distant, layered under traffic hum and the electric buzz of signs advertising things nobody down here can afford. Luce keeps close to the alley's edge where shadows swallow sound.
+
+"We'll make it," Edan murmurs. "It's not even late. Lisha probably hasn't started her rounds yet."
+
+Luce glances at him. "She's always ahead of us."
+
+Edan grins, but tension vibrates underneath. His earlier fear has burned off into restless energy. He's already somewhere else in his head, already wearing the uniform, already important.
+
+"Not tonight. We were careful."
+
+The shelter's back entrance looms between skeletal infrastructure. A faded mural depicts a child reaching for light, painted over a hazard warning for runoff. A prayer wheel rusts beneath a streetlamp. Even the parts left to rot cling to symbols. Promises that haven't arrived in decades.
+
+Luce presses his fingers to the latch. Worn metal, cool. It creaks as he eases it open. The shelter's smell reaches him before the door fully opens. Boiled starch and old wood and the faint sweetness of whatever antiseptic Lisha dilutes for scrapes and bruises. He knows it so well he stops noticing it most days. Tonight it's almost too much. Like the smell is the shelter, not the building.
+
+They step through.
+
+"You're late."
+
+Luce's stomach twists. He keeps his expression neutral as he turns.
+
+Lisha stands near the stairwell, arms folded, lamplight carving shadows across her face. A young face, not much older than some of those under her care, but it's her eyes that Luce has trouble meeting. Eyes that have seen far more than she ever speaks to. Luce glances from the black hair framing her face to the deep violet shawl across her shoulders, nearly hiding the burn that still creeps up on her neck.
+
+"We weren't gone long," Edan starts, but she cuts him off with a look.
+
+"Long enough." She steps closer. Machine oil and medicinal herbs, the scent that always clings to her. "The Vanguard doesn't take strays out of kindness, boys. They take them because broken things are easier to remake."
+
+Edan's hands tighten. "Maybe some things need remaking."
+
+"And maybe some things break for good once you start." Her gaze settles on Luce. "Especially when they don't know what they're giving up."
+
+She steps back, allowing them passage. The light catches a simple pendant, dangling from her hip: two metal rods welded into a cross. Her expression softens, but the warning remains.
+
+"Get some rest. Tomorrow changes everything."
+
+They walk in silence until they're out of earshot, footsteps muffled by worn carpeting. Only when they reach the junction does Edan speak.
+
+"We could still walk away. Right now. Tell them we changed our minds."
+
+Luce stops. The shelter shields them here. Beyond, uncertainty waits. "And go where? Back to scraping by. Back to being nobody."
+
+Edan extends his hands, gripping the jacket Luce had lent earlier. "What if being nobody is better than being the wrong somebody?"
+
+Luce's laugh comes out hollow. "Look around, Edan. This is the only game in town that's still taking players."
+
+"And if we don't like the rules?"
+
+"Then we learn to break them from the inside."
+
+The words sound certain. Edan's eyes don't look convinced. Luce takes the jacket from him.
+
+They keep walking.
+
+***
+
+Later, Luce lies awake on his cot. Edan's breathing has evened out into sleep. The shelter's familiar sounds press against the darkness. Water pipes. Someone coughing three rooms over. The hum of generators keeping the lights alive.
+
+And the smell of it. Starch and wood, faint and sweet chemicals somewhere under it all. He knows this smell. Has known it since the first night he slept here, when it was wrong and foreign and nothing like what home was supposed to smell like. He doesn't remember anymore what he thought home was supposed to smell like. The shelter smell filled the space where that was. He breathes it in. Doesn't know if that's comfort or defeat. Maybe both.
+
+His hand finds the torn cuff of his jacket. The gesture is automatic, thoughtless.
+
+This time, a notion clicks.
+
+He sits up slowly, careful not to wake Edan.
+
+The Vanguard means structure. Training. But it also means access to information the shelter and streets don't have. If anyone knows about memory loss, about the gaps, it would be them. They even recruit from the Burrows, so they must have seen this before.
+
+Lisha sits awake in the main room, mending a torn blanket by lamplight. She glances up as he approaches, unsurprised.
+
+"Can't sleep?"
+
+"I'm joining the Vanguard." The words come out firmer than expected. "Tomorrow."
+
+Lisha's hands still on the fabric. "That so?"
+
+"Edan wants to too. But this isn't about him." Luce meets her eyes. "I need to know who I was. What I'm missing. The Vanguard has resources. If there's any chance they can help me remember—"
+
+"And if they can't?"
+
+"Then at least I tried. At least I chose something."
+
+His chest loosens. The pressure lifts.
+
+"I'm tired of waiting for my past to find me. I'm going to meet it halfway."
+
+Lisha studies him for a long moment. Then nods once, returning to her mending. "Then you'd better rest. Tomorrow will ask more of you than you think."
+
+Luce returns to his cot.
+
+He pulls the blanket up. It smells like must and body-warmth and something else underneath he can't locate: domestic and almost-familiar, like cedar softening in a closed room, like wool left near a forgotten heat source. He reaches for it the way you reach for a name already leaving. Nothing surfaces. Just the impression of it. Patient. Waiting.
+
+This time, sleep comes easier.
