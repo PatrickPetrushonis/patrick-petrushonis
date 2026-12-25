@@ -29,6 +29,15 @@ const front = entry?.front;
           <p class="front__subheading">{front.noticeSubheading}</p>
           {front.notice.map((paragraph) => <p>{paragraph}</p>)}
         </aside>
+        <div class="front__cover">
+          <img
+            src={entry.image}
+            class="panel__cover"
+            alt={`Cover of ${entry.title}`}
+            decoding="async"
+            loading="lazy"
+          />
+        </div>
         <div class="front__title-page">
           <p class="front__title">{entry.title.toUpperCase()}</p>
           <p>{front.format}</p>
