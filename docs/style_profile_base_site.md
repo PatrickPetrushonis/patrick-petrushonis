@@ -167,7 +167,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list`, `.front__notice`, `.front__cover`, `.front__heading`, `.front__subheading`, `.front__title-page`, `.front__title`, `.front__copyright` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
-| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |
 
 Markup hooks with no rule: `.content`, `.tabs`, `.section__container`.
 

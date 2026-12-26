@@ -6,7 +6,7 @@
   border: tokens.$border;
   border-radius: tokens.$border-radius;
   box-shadow: tokens.$box-shadow;
-  color: color(gray, light);
+  color: tokens.$color;
   display: inline-block;
   font-size: 14px;
   line-height: 16px;
