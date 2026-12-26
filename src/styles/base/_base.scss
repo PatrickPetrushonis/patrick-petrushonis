@@ -85,6 +85,28 @@ a {
   padding: $header-height 0 $footer-height;
 }
 
+// Skip link (Layout): the first focusable element of a page, off screen until it takes focus.
+.skip-link {
+  position: fixed;
+  top: $space-sm;
+  left: $space-sm;
+  background-color: theme(surface);
+  border: 2px solid theme(focus);
+  color: theme(text);
+  padding: $space-sm $space-md;
+  transform: translateY(-200%);
+  z-index: $header-container + 1;
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+// The skip link's target: it lands below the fixed header.
+main {
+  scroll-margin-top: $header-height;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

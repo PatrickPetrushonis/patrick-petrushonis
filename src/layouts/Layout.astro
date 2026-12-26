@@ -72,12 +72,13 @@ const hasFeed = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted()).len
       .main-container.
     -->
     <div class="main-container">
+      <a class="skip-link" href="#main">Skip to main content</a>
       <div id="section-top" class="main-content">
         <Header isHomePage={isHomePage} />
 
-        <div class:list={['content', { 'content--center': centered }]}>
+        <main id="main" tabindex="-1" class:list={['content', { 'content--center': centered }]}>
           <slot />
-        </div>
+        </main>
 
         <ScrollToTop />
 

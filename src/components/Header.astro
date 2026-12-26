@@ -13,7 +13,7 @@ const { isHomePage } = Astro.props;
 const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted()).length > 0;
 ---
 
-<div class="header-container fixed" id="site-header">
+<header class="header-container fixed" id="site-header">
   <div class="header-controls">
     <div class="header-logo">
       {isHomePage ? (
@@ -45,48 +45,50 @@ const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted())
          rightmost on wide ones where the hamburger is hidden. -->
     <ThemeToggle />
 
-    <ul id="nav-list">
-      <li>
-        <a
-          class="button"
-          href={isHomePage ? '#section-games' : '/#section-games'}
-          data-scroll="true"
-        >
-          Games
-        </a>
-      </li>
-      <li>
-        <a
-          class="button"
-          href={isHomePage ? '#section-nonprofit' : '/#section-nonprofit'}
-          data-scroll="true"
-        >
-          Nonprofit
-        </a>
-      </li>
-      {showWriting && (
+    <nav aria-label="Primary">
+      <ul id="nav-list">
         <li>
           <a
             class="button"
-            href={isHomePage ? '#section-writing' : '/#section-writing'}
+            href={isHomePage ? '#section-games' : '/#section-games'}
             data-scroll="true"
           >
-            Writing
+            Games
           </a>
         </li>
-      )}
-      <li>
-        <a
-          class="button"
-          href={isHomePage ? '#section-contact' : '/#section-contact'}
-          data-scroll="true"
-        >
-          Contact
-        </a>
-      </li>
-    </ul>
+        <li>
+          <a
+            class="button"
+            href={isHomePage ? '#section-nonprofit' : '/#section-nonprofit'}
+            data-scroll="true"
+          >
+            Nonprofit
+          </a>
+        </li>
+        {showWriting && (
+          <li>
+            <a
+              class="button"
+              href={isHomePage ? '#section-writing' : '/#section-writing'}
+              data-scroll="true"
+            >
+              Writing
+            </a>
+          </li>
+        )}
+        <li>
+          <a
+            class="button"
+            href={isHomePage ? '#section-contact' : '/#section-contact'}
+            data-scroll="true"
+          >
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
 
 <script>
   import { initHeader } from '../utils/header.js';
