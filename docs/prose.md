@@ -42,13 +42,13 @@ only. `description` is optional.
 
 ## Converting a manuscript
 
-`scripts/convert_odt_to_prose.py` converts a manuscript `.odt` into one Markdown
+`scripts/convert_prose_from_odt.py` converts a manuscript `.odt` into one Markdown
 file per section under `src/prose/volume-N/`, with the frontmatter above
 and a `publishDate` for each. It needs Python 3.9 or later and runs from the
 project root. Check the manuscript first with `--dry-run`, which writes nothing:
 
 ```bash
-scripts/convert_odt_to_prose.py MANUSCRIPT.odt --volume 2 --first-release 2027-09-17 --dry-run
+scripts/convert_prose_from_odt.py MANUSCRIPT.odt --volume 2 --first-release 2027-09-17 --dry-run
 ```
 
 Run the same command without `--dry-run` to write the files.
@@ -74,6 +74,26 @@ Run the same command without `--dry-run` to write the files.
   conversion.
 - After a run, check the files with `npm run build`; a section dated in the
   future appears only after its release date.
+
+### Finding a manuscript by volume
+
+`scripts/convert_prose.sh VOLUME` finds the manuscript of a volume and runs the converter on it as
+a dry run. `-w` writes the files, `-l` prints the manuscript location and runs nothing, and every
+option after `VOLUME` goes to the converter. It reads `scripts/prose.env`, which is gitignored;
+`scripts/prose.env.example` shows the layout. An `smb://` manuscript needs its share mounted in
+Files.
+
+| Setting | Meaning |
+| :--- | :--- |
+| `MANUSCRIPT_TEMPLATE` | The manuscript's path, `file://` URL or `smb://` URL, with `{N}` in place of the volume number. |
+| `RELEASE_N` | The first release date of volume N, passed as `-r`. |
+| `TOGETHER_N` | The sections of volume N that release together, passed as `-t`. |
+
+```bash
+scripts/convert_prose.sh -l 2
+scripts/convert_prose.sh 2 -r 2027-09-17
+scripts/convert_prose.sh -w 2 -r 2027-09-17
+```
 
 ## How chapter releases work
 

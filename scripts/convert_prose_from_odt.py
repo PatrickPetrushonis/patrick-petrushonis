@@ -2,7 +2,7 @@
 # Converts a manuscript (.odt) into one Markdown file per prologue, chapter, interlude and
 # epilogue for the `prose` content collection, one volume per run, each dated for release.
 #
-#   scripts/convert_odt_to_prose.py MANUSCRIPT.odt -v 1 -r 2027-01-01 -t 18
+#   scripts/convert_prose_from_odt.py MANUSCRIPT.odt -v 1 -r 2027-01-01 -t 18
 #
 #   -v N           volume number, 1 or more (required)
 #   -r YYYY-MM-DD  release date of the first section (required)
@@ -524,7 +524,7 @@ def take_lock(dest):
     """Takes the non-blocking lock for this destination and returns the open lock file, which the
     caller keeps open for the whole run; a second run against the same destination stops."""
     digest = hashlib.sha256(str(dest).encode()).hexdigest()
-    lock_path = LOCK_DIR / f'convert_odt_to_prose_{digest}.lock'
+    lock_path = LOCK_DIR / f'convert_prose_from_odt_{digest}.lock'
     try:
         handle = open(lock_path, 'w')
     except OSError as error:

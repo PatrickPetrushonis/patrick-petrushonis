@@ -66,7 +66,9 @@ Personal portfolio and serial fiction site, built with Astro 7
 │       └── keepalive.yml
 ├── scripts/
 │   ├── check_styles.py              # style checker; docs/style_profile_base_site.md
-│   ├── convert_odt_to_prose.py      # manuscript .odt to prose Markdown files
+│   ├── convert_prose.sh             # volume number to manuscript, then the converter
+│   ├── convert_prose_from_odt.py    # manuscript .odt to prose Markdown files
+│   ├── prose.env.example            # template of the ignored scripts/prose.env
 │   └── rr_export.py                 # volume to Royal Road HTML pages and schedule
 └── package.json
 ```
@@ -90,17 +92,20 @@ All commands run from the project root:
 
 ## Scripts
 
-Each script in `scripts/` is Python, and the commands below run from the project root.
+The scripts in `scripts/` are Python except `convert_prose.sh`, which is Bash.
+The commands below run from the project root.
 
 | Script | Action |
 | :--- | :--- |
 | `scripts/check_styles.py` | Checks the SCSS in `src/styles` and the markup that uses it against `docs/style_profile_base_site.md`. It prints one line per rule with the items checked and the violations, then each error and warning, and exits 1 on an error. It does not compile Sass. |
-| `scripts/convert_odt_to_prose.py` | Converts a manuscript `.odt` into one dated Markdown file per section under `src/prose/volume-N/`. See [docs/prose.md](docs/prose.md). |
+| `scripts/convert_prose.sh` | Finds the manuscript of a volume from `scripts/prose.env`, which git ignores, and runs `convert_prose_from_odt.py` on it as a dry run. `-w` writes the files and `-l` prints the manuscript location. `scripts/prose.env.example` shows the layout. See [docs/prose.md](docs/prose.md#finding-a-manuscript-by-volume). |
+| `scripts/convert_prose_from_odt.py` | Converts a manuscript `.odt` into one dated Markdown file per section under `src/prose/volume-N/`. See [docs/prose.md](docs/prose.md). |
 | `scripts/rr_export.py` | Writes one paste-ready HTML page per section of a volume and a `schedule.md` (the Title field, release time, word count and file of each section) to `royalroad/volume-N/`, which git ignores. It reads `src/prose/volume-N/` and changes nothing there. |
 
 ```bash
 python3 scripts/check_styles.py --profile docs/style_profile_base_site.md
 python3 scripts/check_styles.py --self-test
+scripts/convert_prose.sh -l 2
 scripts/rr_export.py --volume 1 --dry-run
 ```
 
