@@ -1,12 +1,27 @@
 ---
 // src/components/Games.astro
-// The Games section: one tab per game, from config/games.ts.
+// The Games section: one tab per game, from config/games.ts. With the page prop, which
+// only the /games page passes, its title is the h1 and the Indie section follows it.
 import PageSection from './PageSection.astro';
 import TabGroup from './TabGroup.astro';
-import { GAMES } from '../config/games';
+import { GAMES, INDIE_GAMES } from '../config/games';
+
+interface Props {
+  page?: boolean;
+}
+
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
 ---
 
 <PageSection>
-  <h2 class="section__title" id="section-games">Games</h2>
+  <Heading class="section__title" id="section-games">Games</Heading>
   <TabGroup group="games" entries={GAMES} />
 </PageSection>
+
+{page && (
+  <PageSection>
+    <h2 class="section__title" id="section-indie">Indie</h2>
+    <TabGroup group="indie" entries={INDIE_GAMES} />
+  </PageSection>
+)}

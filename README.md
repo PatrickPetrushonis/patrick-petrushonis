@@ -36,6 +36,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   │   └── Layout.astro
 │   ├── pages/
 │   │   ├── 404.astro
+│   │   ├── [section].astro  # /games, and /writing once a volume has a chapter
 │   │   ├── index.astro
 │   │   ├── rss.xml.js
 │   │   └── volumes/
@@ -149,7 +150,7 @@ Counts by path are in the Cloudflare dashboard under Web Analytics.
 ### Home page sections
 
 The home page's data lives in TypeScript files in `src/config/`: `about.ts`
-(portrait and paragraphs), `games.ts` (one entry per game), `writing.ts` (one
+(portrait and paragraphs), `games.ts` (one entry per game, in the Games and Indie lists), `writing.ts` (one
 entry per volume), `nonprofit.ts` (logo, text and links) and `contact.ts` (the
 form). The types are in `src/config/types.ts`. Adding, removing, or reordering a
 game or a volume means editing its array; the array order is the tab order. An
@@ -158,6 +159,10 @@ No `.astro` file holds this data. A new volume needs an entry with
 `volume: N` in `writing.ts` and a cover at the entry's `image` path
 (`public/app/img/project-volume-N.webp`); its tab appears once the volume
 has a published chapter.
+
+The Games and Writing sections also have pages of their own, `/games` and
+`/writing`, which the header menu links to; `/writing` exists once a volume has a
+published chapter. The Indie list of `games.ts` shows on `/games` only.
 
 A volume's optional `front` field holds the advance-review notice, the title
 page lines and the copyright page. The volume's table of contents page

@@ -1,0 +1,27 @@
+---
+// src/pages/[section].astro
+// The Games and Writing pages: each shows its home page section on a page of its own. The
+// Writing page is built once a volume has a published chapter, the condition the Writing link of
+// the header menu is shown under.
+import Layout from '../layouts/Layout.astro';
+import Games from '../components/Games.astro';
+import Writing from '../components/Writing.astro';
+import { SHOW_PROSE } from '../lib/features.js';
+import { getPublishedChaptersSorted } from '../lib/prose.js';
+import { getVolumes } from '../lib/volumes.js';
+
+export async function getStaticPaths() {
+  const showWriting = SHOW_PROSE && getVolumes(await getPublishedChaptersSorted()).length > 0;
+  return [
+    { params: { section: 'games' }, props: { pagename: 'Games' } },
+    ...(showWriting ? [{ params: { section: 'writing' }, props: { pagename: 'Writing' } }] : []),
+  ];
+}
+
+const { section } = Astro.params;
+const { pagename } = Astro.props;
+---
+
+<Layout pagename={pagename}>
+  {section === 'games' ? <Games page /> : <Writing page />}
+</Layout>

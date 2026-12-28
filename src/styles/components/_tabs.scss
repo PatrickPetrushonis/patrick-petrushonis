@@ -77,6 +77,12 @@
   }
 }
 
+// A game's logo beside its text: the height is capped so a tall logo does not stretch the
+// panel.
+.panel__cover--logo {
+  max-height: 240px;
+}
+
 // The feed link after a volume's reading link: the RSS mark in the link color.
 .panel__feed {
   display: inline-flex;
