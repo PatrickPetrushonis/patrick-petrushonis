@@ -1,0 +1,95 @@
+---
+// src/components/Subscribe.astro
+// The newsletter sign-up page: a form that posts to the contact Worker's /subscribe route.
+// config/subscribe.ts names the endpoint, the choices and the messages; utils/subscribe.js
+// submits the form and shows the outcome of the confirmation link.
+import PageSection from './PageSection.astro';
+import {
+  SUBSCRIBE_CHOOSE_KIND,
+  SUBSCRIBE_CHOOSE_SUBJECT,
+  SUBSCRIBE_ENDPOINT,
+  SUBSCRIBE_ERROR,
+  SUBSCRIBE_GROUPS,
+  SUBSCRIBE_INTRO,
+  SUBSCRIBE_RESULTS,
+  SUBSCRIBE_SENDING_LABEL,
+  SUBSCRIBE_SUBMIT_LABEL,
+  SUBSCRIBE_SUCCESS,
+  SUBSCRIBE_TITLE,
+} from '../config/subscribe';
+---
+
+<PageSection>
+  <h1 class="section__title" id="section-subscribe">{SUBSCRIBE_TITLE}</h1>
+  <p
+    class="form__status"
+    id="subscribe-result"
+    role="status"
+    data-confirmed={SUBSCRIBE_RESULTS.confirmed}
+    data-invalid={SUBSCRIBE_RESULTS.invalid}
+    data-error={SUBSCRIBE_RESULTS.error}
+  ></p>
+  <form
+    class="form"
+    id="subscribe-form"
+    data-endpoint={SUBSCRIBE_ENDPOINT}
+    data-error={SUBSCRIBE_ERROR}
+    data-sending-label={SUBSCRIBE_SENDING_LABEL}
+    data-success={SUBSCRIBE_SUCCESS}
+    data-choose-subject={SUBSCRIBE_CHOOSE_SUBJECT}
+    data-choose-kind={SUBSCRIBE_CHOOSE_KIND}
+  >
+    <p>{SUBSCRIBE_INTRO}</p>
+    <!-- Honeypot: positioned off-screen by CSS rather than type="hidden", since most bots skip
+         hidden inputs but few skip ones merely positioned. A value here is sent as `honeypot`. -->
+    <input
+      type="text"
+      name="company"
+      class="form__honeypot"
+      autocomplete="off"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+    <div class="flex-content">
+      <div class="flex__small--12">
+        <label class="form__label" for="subscribe-email">Email</label>
+        <input
+          type="email"
+          id="subscribe-email"
+          name="email"
+          required
+          maxlength="254"
+          placeholder="jane@example.com"
+          autocomplete="email"
+        />
+      </div>
+      {SUBSCRIBE_GROUPS.map((group) => (
+        <div class="flex__small--12">
+          <fieldset class="form__fieldset">
+            <legend class="form__label">{group.legend}</legend>
+            {group.options.map((option) => (
+              <label class="form__choice">
+                <input
+                  type={group.type}
+                  name={group.name}
+                  value={option.value}
+                  checked={group.checked.includes(option.value)}
+                  required={group.type === 'radio'}
+                />
+                {option.label}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      ))}
+    </div>
+    <button type="submit" class="button form__submit">{SUBSCRIBE_SUBMIT_LABEL}</button>
+    <p class="form__status" role="status"></p>
+  </form>
+</PageSection>
+
+<script>
+  import { initSubscribeForm, showSubscribeResult } from '../utils/subscribe.js';
+  initSubscribeForm('subscribe-form');
+  showSubscribeResult('subscribe-form', 'subscribe-result');
+</script>

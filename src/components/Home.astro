@@ -5,7 +5,7 @@ import Games from './Games.astro';
 import Writing from './Writing.astro';
 import Contact from './Contact.astro';
 import Nonprofit from './Nonprofit.astro';
-import { ABOUT_PARAGRAPHS, ABOUT_PORTRAIT } from '../config/about';
+import { ABOUT_CLOSING, ABOUT_PARAGRAPHS, ABOUT_PORTRAIT } from '../config/about';
 ---
 
 <h1 class="visually-hidden">Patrick Petrushonis</h1>
@@ -23,6 +23,13 @@ import { ABOUT_PARAGRAPHS, ABOUT_PORTRAIT } from '../config/about';
       {ABOUT_PARAGRAPHS.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
+      <p>
+        {ABOUT_CLOSING.lead}
+        <a href={ABOUT_CLOSING.subscribe.href}>{ABOUT_CLOSING.subscribe.label}</a>
+        {ABOUT_CLOSING.middle}
+        <a href={ABOUT_CLOSING.contact.href} data-scroll="true">{ABOUT_CLOSING.contact.label}</a>
+        {ABOUT_CLOSING.tail}
+      </p>
     </div>
   </div>
 </PageSection>

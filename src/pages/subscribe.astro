@@ -1,0 +1,15 @@
+---
+// src/pages/subscribe.astro
+// The newsletter sign-up page, /subscribe. The Footer links to it, and the Worker's
+// confirmation link sends visitors back to it with the outcome in the address.
+import Layout from '../layouts/Layout.astro';
+import Subscribe from '../components/Subscribe.astro';
+---
+
+<Layout
+  pagename="Subscribe"
+  centered
+  description="Email updates about writing and games from Patrick Petrushonis."
+>
+  <Subscribe />
+</Layout>

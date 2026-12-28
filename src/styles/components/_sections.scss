@@ -30,6 +30,12 @@
   min-height: calc(
     100vh - var(--header-height, #{$header-height}) - var(--footer-height, #{$footer-height})
   );
+
+  // A flex item is as wide as its content, which would shrink a form to the width
+  // of its fields; the section fills the row and its content centers itself.
+  > .section__container {
+    width: 100%;
+  }
 }
 
 // The grid item inside the notice keeps the narrow item padding.

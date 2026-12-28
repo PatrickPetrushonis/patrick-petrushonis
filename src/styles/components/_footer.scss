@@ -37,6 +37,18 @@
       text-align: center;
     }
   }
+
+  // The link to the sign-up page, in the signature line: underlined, since the line's text
+  // is not.
+  .footer-link {
+    color: tokens.$signature-color;
+    text-decoration: underline;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.75;
+    }
+  }
 }
 
 .social-icon__container {

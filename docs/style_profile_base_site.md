@@ -158,10 +158,10 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 |---|---|---|
 | `_header-bar` | `.header-container`, `.header-controls`, `.header-logo`, `.header-controls__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
-| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.footer-link`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
-| `_forms` | `.form`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
-| `_sections` | `.section__content`, `.section__title`, `.flex__small--alt`, `.content--center`, `.section__content--notice` | Themed |
+| `_forms` | `.form`, `.form__choice`, `.form__fieldset`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
+| `_sections` | `.section__container`, `.section__content`, `.section__title`, `.flex__small--alt`, `.content--center`, `.section__content--notice` | Themed |
 | `_about` | `.about__portrait-cell`, `.about__portrait` | Themed |
 | `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover`, `.panel__cover--logo`, `.panel__feed` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list`, `.front__notice`, `.front__cover`, `.front__heading`, `.front__subheading`, `.front__title-page`, `.front__title`, `.front__copyright` | Themed |
@@ -169,9 +169,9 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |
 
-Markup hooks with no rule: `.content`, `.tabs`, `.section__container`.
+Markup hooks with no rule: `.content`, `.tabs`.
 
-The `.content` hook wraps the page slot in `Layout.astro`, which adds `.content--center` when a page passes `centered`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` hook wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`, which adds `.content--center` when a page passes `centered`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` class wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 

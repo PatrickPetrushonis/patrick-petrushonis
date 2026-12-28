@@ -10,7 +10,7 @@ $select-arrow: (
   '%27/%3E%3C/svg%3E'
 );
 
-// The Contact form of the home page.
+// The forms of the site: the Contact form and the newsletter sign-up.
 .form {
   margin: 0 auto;
   max-width: 720px;
@@ -86,6 +86,32 @@ $select-arrow: (
 .form__honeypot {
   position: absolute;
   left: -9999px;
+}
+
+// A group of related choices under a legend (the sign-up page): the browser's border
+// and padding are removed, and min-width lets it shrink on a narrow screen.
+.form__fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+// One radio button or checkbox with its text. `.form input` makes every input full
+// width and 38px tall; this follows it, so the control keeps its own 24px size by
+// source order.
+.form__choice {
+  align-items: center;
+  display: flex;
+  margin: $space-sm 0 0;
+
+  input {
+    display: inline-block;
+    flex: none;
+    height: 24px;
+    margin: 0 $space-sm 0 0;
+    width: 24px;
+  }
 }
 
 // The bare <button> takes the .button look from _buttons.scss; its fill and border come from

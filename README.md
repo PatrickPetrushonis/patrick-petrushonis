@@ -21,10 +21,11 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   │   ├── Nonprofit.astro
 │   │   ├── PageSection.astro
 │   │   ├── ScrollToTop.astro
+│   │   ├── Subscribe.astro
 │   │   ├── TabGroup.astro
 │   │   ├── ThemeToggle.astro
 │   │   └── Writing.astro
-│   ├── config/                  # home page data: about, games, writing, nonprofit, contact
+│   ├── config/                  # page data: about, games, writing, nonprofit, contact, subscribe
 │   ├── content.config.ts        # schema for the prose collection
 │   ├── prose/
 │   │   └── volume-1/
@@ -39,6 +40,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   │   ├── [section].astro  # /games, and /writing once a volume has a chapter
 │   │   ├── index.astro
 │   │   ├── rss.xml.js
+│   │   ├── subscribe.astro
 │   │   └── volumes/
 │   │       └── [volume]/
 │   │           ├── index.astro  # one route, every volume's table of contents
@@ -56,6 +58,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │       ├── pre.js               # dedents <pre> blocks
 │       ├── scroll.js            # scroll helpers
 │       ├── share.js             # chapter share button
+│       ├── subscribe.js         # newsletter sign-up submission
 │       ├── tabs.js              # tab group wiring
 │       └── theme.js             # stored theme choice
 ├── docs/
@@ -138,6 +141,17 @@ The Worker checks a shared token that the build bakes into the bundle. Set the r
 secret `PUBLIC_CONTACT_FORM_TOKEN` to the Worker's `CONTACT_FORM_TOKEN` value; a build without it sends
 an empty header and the Worker answers `403`. To submit the form from `npm run dev`, copy `.env.example`
 to `.env` and fill it.
+
+## Newsletter sign-up
+
+The `/subscribe` page, linked from the footer, posts to the `/subscribe` route of the Worker that
+receives the Contact form, with the same `PUBLIC_CONTACT_FORM_TOKEN`. The choices (weekly or
+monthly, writing and games, updates and releases) and the messages are in
+`src/config/subscribe.ts`, and `src/utils/subscribe.js` submits the form. The Worker mails a
+confirmation link and adds the address to Resend only after the link is opened; the link returns
+to `/subscribe?status=confirmed`, `invalid` or `error`, and the page shows that outcome. A choice
+added to the config needs the Worker and the Resend topics changed; the Worker's setup is in its
+README.
 
 ## Analytics
 
