@@ -33,3 +33,6 @@ exports/
 
 # Local manuscript locations
 scripts/prose.env
+
+# Python bytecode
+__pycache__/
