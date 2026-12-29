@@ -2,21 +2,22 @@
 """Static checks for the SCSS in <src>/styles and the markup that uses it.
 
 Usage:
-  python3 check_styles.py [SRC_DIR] --profile PROFILE.md
-  python3 check_styles.py --self-test
+  python3 check_styles.py [SRC_DIR] -p PROFILE.md
+  python3 check_styles.py -T
 
 SRC_DIR defaults to ../src relative to this script (scripts/check_styles.py).
---profile names the site's profile (guide §16). Site facts come from it: the
+-p, --profile names the site's profile (guide §16). Site facts come from it: the
 state-toggled selectors (§12.2), the markup hooks that have no rule (§12.3), the
 contrast thresholds (§3.5.1) and the checker settings (§15.9). The checker also
 compares the profile's tables to the code (rule 15.7).
---self-test runs the built-in fixtures (rule 15.6).
+-T, --self-test runs the built-in fixtures (rule 15.6).
 
 Output: one line per rule ID with the number of items checked and the number
 of violations, then every ERROR and WARN line. ERROR exits 1; WARN does not.
 Every message begins with the ID of the guide rule it enforces.
 This does not compile Sass.
 """
+# check_scripts: skip S1 the history rule's phrases and fixtures are its subject
 import argparse
 import glob
 import os
@@ -621,9 +622,10 @@ def text_shadow_files():
     """Files the profile's 15.9 `text-shadow files` row lists (rule 9.1.4)."""
     import sys
     argv = sys.argv
-    if '--profile' not in argv or argv.index('--profile') + 1 >= len(argv):
+    flags = [a for a in ('-p', '--profile') if a in argv]
+    if not flags or argv.index(flags[0]) + 1 >= len(argv):
         return set()
-    row = re.search(r'^\|\s*`text-shadow files`\s*\|(.*)\|\s*$', open(argv[argv.index('--profile') + 1]).read(), re.M)
+    row = re.search(r'^\|\s*`text-shadow files`\s*\|(.*)\|\s*$', open(argv[argv.index(flags[0]) + 1]).read(), re.M)
     return set(re.findall(r'`([^`]+)`', row.group(1))) if row else set()
 
 
@@ -1444,8 +1446,8 @@ def main():
     ap = argparse.ArgumentParser(description='Static checks for src/styles.')
     ap.add_argument('src', nargs='?', default=os.path.normpath(
         os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')))
-    ap.add_argument('--profile', help="the site's profile (guide §16); required unless --self-test")
-    ap.add_argument('--self-test', action='store_true')
+    ap.add_argument('-p', '--profile', help="the site's profile (guide §16); required unless --self-test")
+    ap.add_argument('-T', '--self-test', action='store_true')
     args = ap.parse_args()
     if args.self_test:
         sys.exit(1 if self_test() else 0)
