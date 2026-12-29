@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-# Exports the published-order chapters of one volume as paste-ready HTML for Royal Road, plus a
-# schedule table, without changing anything under src/.
+# Exports the published-order chapters of one volume as paste-ready HTML for Royal Road, Patreon
+# and Ream, plus a schedule table for each, without changing anything under src/.
 #
-#   scripts/rr_export.py --volume 1
+#   scripts/export_prose.py -v 1
 #
-# Reads src/prose/volume-<N>/*.md and writes, to royalroad/volume-<N>/ of this repository unless
+# Reads src/prose/volume-<N>/*.md and writes, to exports/volume-<N>/ of this repository unless
 # --dest names a directory: one <file name>.html per section (a page whose body holds only the
 # paragraphs, `<em>` for italics and `<hr />` for a scene break, so the rendered page copies into
-# the editor's Chapter Content field) and schedule.md (the Title field, release time in --zone,
-# word count and file of each section, in reading order). The Title field is the heading the site
+# the editor's Chapter Content field) and one schedule table for each --platform: schedule.md
+# (Royal Road: the Title field, release time in --zone, word count and file of each section
+# in reading order), schedule_patreon.md (the same columns for Patreon posts) and
+# schedule_ream.md (Ream releases queued chapters on a schedule, so it lists the sections that
+# share a release and a suggested schedule). The Title field is the heading the site
 # shows, written as chapterHeading in src/lib/prose.js writes it. Paragraphs of an interlude or
 # epilogue log come out as plain paragraphs: the log styling is a site class.
-# Refuses root, a destination inside this repository that is not under an ignored royalroad/,
-# existing destination files without --force, and any file whose front matter, Markdown or words
-# do not parse and match; writes nothing unless every section passes.
+# Refuses root, a destination inside this repository that is not under an ignored exports/,
+# existing destination files without -f, a destination another run is writing, and any file whose
+# front matter, Markdown or words do not parse and match; writes nothing unless every section
+# passes.
 import argparse
+import errno
+import fcntl
+import hashlib
 import html
 import json
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
-from typing import List, NamedTuple, Optional
+from typing import List, NamedTuple
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 if sys.version_info < (3, 9):
@@ -34,6 +42,13 @@ FIELDS = ('volume', 'order', 'kind', 'act', 'chapterNumber', 'pov', 'title', 'pu
 REQUIRED = ('volume', 'order', 'kind', 'title', 'publishDate')
 LOG_OPEN = '<div class="prose__log">'
 LOG_CLOSE = '</div>'
+PLATFORMS = ('royalroad', 'patreon', 'ream')
+SCHEDULE_FILES = {
+    'royalroad': 'schedule.md',
+    'patreon': 'schedule_patreon.md',
+    'ream': 'schedule_ream.md',
+}
+STAMP = '%a %Y-%m-%d %H:%M %Z'
 ENTITY_RE = re.compile(r'&(?:#\d+|#x[0-9a-fA-F]+|\w+);')
 
 
@@ -50,6 +65,7 @@ class Section(NamedTuple):
 
 
 def die(message):
+    """Prints message to stderr as a refusal and exits with status 1."""
     print('REFUSED: ' + message, file=sys.stderr)
     sys.exit(1)
 
@@ -74,6 +90,7 @@ def parse_front(name, text):
 
 
 def to_int(name, fields, key):
+    """Returns fields[key] as an int; stops with a message when it is not a whole number."""
     try:
         return int(fields[key])
     except ValueError:
@@ -200,40 +217,173 @@ def page_of(section):
     return '\n'.join(lines + section.paragraphs + ['</body>', '</html>']) + '\n'
 
 
-def schedule_of(sections, volume, zone):
-    """The schedule table in Markdown."""
-    rows = ['| Order | Title field | Release | Words | File |', '|---|---|---|---|---|']
+def schedule_rows(sections, title_label, release_label):
+    """The table rows of a schedule: a header and one row per section, in reading order."""
+    columns = f'| Order | {title_label} | {release_label} | Words | File |'
+    rows = [columns, '|---|---|---|---|---|']
     for section in sections:
-        release = section.release.strftime('%a %Y-%m-%d %H:%M %Z')
+        release = section.release.strftime(STAMP)
         rows.append(f'| {section.order} | {section.heading} | {release} | {section.words} '
                     f'| {section.name}.html |')
+    return rows
+
+
+def schedule_of(sections, volume, zone):
+    """The schedule table in Markdown."""
+    rows = schedule_rows(sections, 'Title field', 'Release')
     total = sum(section.words for section in sections)
     head = [f'# Royal Road schedule: volume {volume} ({zone.key})', '']
     return '\n'.join(head + rows + ['', f'{len(sections)} sections, {total} words.']) + '\n'
 
 
+def patreon_schedule_of(sections, volume, zone):
+    """The Patreon schedule table in Markdown: one post per section."""
+    rows = schedule_rows(sections, 'Title', 'Publish date')
+    total = sum(section.words for section in sections)
+    head = [f'# Patreon schedule: volume {volume} ({zone.key})', '']
+    notes = [
+        '',
+        'Every post needs a title. Patreon takes the publish date and time in the time zone of',
+        'the device that makes the post, so set the device to the zone above or convert the times',
+        '(Patreon Help Center, article 115004048046, read 2026-12-28).',
+        '',
+        f'{len(sections)} posts, {total} words.',
+    ]
+    return '\n'.join(head + rows + notes) + '\n'
+
+
+def release_groups(sections):
+    """The sections that share one release time, in reading order."""
+    groups = []
+    for section in sections:
+        if groups and groups[-1][0].release == section.release:
+            groups[-1].append(section)
+        else:
+            groups.append([section])
+    return groups
+
+
+def is_weekly(groups):
+    """True when every group holds one section and each falls a week after the one before."""
+    if any(len(group) != 1 for group in groups):
+        return False
+    for before, after in zip(groups, groups[1:]):
+        first, second = before[0].release, after[0].release
+        if (second.date() - first.date()).days != 7 or second.time() != first.time():
+            return False
+    return True
+
+
+def ream_plan(groups):
+    """The lines that say how to queue and release the sections on Ream."""
+    opening, rest = groups[0], groups[1:]
+    first, last = opening[0].order, opening[-1].order
+    plan = [
+        '- Add the sections to the story\'s Content page in reading order (the order of the',
+        '  table below); Ream releases queued chapters in that order.',
+        f'- Opening release: {len(opening)} section(s), orders {first}-{last}, at '
+        f'{opening[0].release.strftime(STAMP)}: Publish Now, or a schedule that releases '
+        f'{len(opening)} chapters per release.',
+    ]
+    if rest and is_weekly(rest):
+        start = rest[0][0].release
+        plan.append(f'- Then one weekly schedule: {start.strftime("%A")} at '
+                    f'{start.strftime("%H:%M")}, start {start.strftime("%Y-%m-%d")}, 1 chapter '
+                    f'per release, {len(rest)} sections.')
+    elif rest:
+        plan.append('- The remaining releases are not one section a week at one clock time; make '
+                    'one schedule for each run that is.')
+    return plan
+
+
+def ream_notes(groups, zone):
+    """The notes under the Ream plan: the scheduler's time rules and what is not known."""
+    notes = [
+        'Ream releases on a schedule (interval, days, time, start date, chapters per release) and',
+        'not per chapter. Its scheduler uses your local time zone and has not observed daylight',
+        'saving time since July 2024, so a summer release comes one hour earlier than the time',
+        'selected (Ream help, "How to Publish and Schedule Chapters on Ream", read 2026-12-28).',
+        'The times here are in ' + zone.key + '.',
+    ]
+    offsets = {group[0].release.utcoffset() for group in groups}
+    if len(offsets) > 1:
+        notes.append('These releases cross a daylight-saving change; whether one schedule keeps '
+                     'the clock time after it is Unknown, so check the first release after it.')
+    backwards = any(after[0].release < before[0].release
+                    for before, after in zip(groups, groups[1:]))
+    if backwards:
+        notes.append('A release comes before an earlier section\'s; Ream releases queued chapters '
+                     'in order, so the plan does not hold.')
+    notes.append('The Ream help does not say whether a chapter has a title field; the table '
+                 'carries the headings the site shows.')
+    return notes
+
+
+def ream_schedule_of(sections, volume, zone):
+    """The Ream plan in Markdown: the releases of the volume, since Ream schedules releases."""
+    groups = release_groups(sections)
+    rows = ['| Release | Sections | Orders | First title | Last title |', '|---|---|---|---|---|']
+    for group in groups:
+        rows.append(f'| {group[0].release.strftime(STAMP)} | {len(group)} '
+                    f'| {group[0].order}-{group[-1].order} | {group[0].heading} '
+                    f'| {group[-1].heading} |')
+    total = sum(section.words for section in sections)
+    head = [f'# Ream schedule: volume {volume} ({zone.key})', '']
+    tail = ['', f'{len(sections)} sections in {len(groups)} releases, {total} words.']
+    return '\n'.join(head + ream_plan(groups) + [''] + rows + [''] + ream_notes(groups, zone)
+                     + tail) + '\n'
+
+
+SCHEDULES = {
+    'royalroad': schedule_of,
+    'patreon': patreon_schedule_of,
+    'ream': ream_schedule_of,
+}
+
+
 def check_destination(dest):
-    """Stops on a destination inside the repository that is not an ignored royalroad/."""
-    root = SITE / 'royalroad'
+    """Stops on a destination inside the repository that is not an ignored exports/."""
+    root = SITE / 'exports'
     if SITE not in dest.parents and dest != SITE:
         return
     if dest != root and root not in dest.parents:
-        die(f'{dest} is inside the repository but not under royalroad/')
+        die(f'{dest} is inside the repository but not under exports/')
     ignore = SITE / '.gitignore'
     lines = ignore.read_text(encoding='utf-8').split('\n') if ignore.is_file() else []
-    if 'royalroad/' not in (line.strip() for line in lines):
-        die('.gitignore has no royalroad/ line')
+    if 'exports/' not in (line.strip() for line in lines):
+        die('.gitignore has no exports/ line')
+
+
+def lock_destination(dest):
+    """Returns the open lock file of dest; stops when another run holds it. Closing it unlocks."""
+    name = hashlib.sha256(str(dest).encode()).hexdigest()
+    handle = open(Path(tempfile.gettempdir()) / f'export_prose-{name}.lock', 'w')
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as error:
+        handle.close()
+        if error.errno in (errno.EACCES, errno.EAGAIN):
+            die(f'another run is writing {dest}')
+        raise
+    return handle
 
 
 def parse_args():
+    """Returns the arguments with zone as a ZoneInfo and dest as an absolute Path."""
     parser = argparse.ArgumentParser(
-        description='Export a volume as paste-ready HTML and a schedule table for Royal Road.')
-    parser.add_argument('--volume', type=int, required=True, help='volume number, 1 or more')
-    parser.add_argument('--zone', default='America/Los_Angeles', help='IANA zone of the schedule')
-    parser.add_argument('--dest', type=Path, metavar='DIR',
-                        help='output directory (default royalroad/volume-N)')
-    parser.add_argument('--force', action='store_true', help='overwrite files already there')
-    parser.add_argument('--dry-run', action='store_true', help='check everything, write nothing')
+        description='Export a volume as paste-ready HTML and a schedule table for each of '
+                    'Royal Road, Patreon and Ream.')
+    parser.add_argument('-v', '--volume', type=int, required=True, help='volume number, 1 or more')
+    parser.add_argument('-z', '--zone', default='America/Los_Angeles',
+                        help='IANA zone of the schedule')
+    parser.add_argument('-p', '--platform', choices=PLATFORMS + ('all',), default='all',
+                        help='which schedule tables to write (default all)')
+    parser.add_argument('-d', '--dest', type=Path, metavar='DIR',
+                        help='output directory (default exports/volume-N)')
+    parser.add_argument('-f', '--force', action='store_true',
+                        help='overwrite files already there')
+    parser.add_argument('-n', '--dry-run', action='store_true',
+                        help='check everything, write nothing')
     args = parser.parse_args()
     if args.volume < 1:
         die('--volume must be 1 or more')
@@ -242,12 +392,13 @@ def parse_args():
     except (ValueError, ZoneInfoNotFoundError) as error:
         die(f'invalid --zone: {error}')
     args.dest = (args.dest.expanduser().resolve() if args.dest
-                 else SITE / 'royalroad' / f'volume-{args.volume}')
+                 else SITE / 'exports' / f'volume-{args.volume}')
     return args
 
 
 def main():
-    if os.geteuid() == 0:
+    """Exports the volume and returns 0; a refusal exits through die() instead."""
+    if hasattr(os, 'geteuid') and os.geteuid() == 0:
         die('run as a normal user, not root')
     args = parse_args()
     source = SITE / 'src' / 'prose' / f'volume-{args.volume}'
@@ -256,10 +407,12 @@ def main():
     check_destination(args.dest)
     sections = read_sections(source, args.volume, args.zone)
     outputs = [(args.dest / f'{section.name}.html', page_of(section)) for section in sections]
-    outputs.append((args.dest / 'schedule.md', schedule_of(sections, args.volume, args.zone)))
+    for platform in (PLATFORMS if args.platform == 'all' else (args.platform,)):
+        text = SCHEDULES[platform](sections, args.volume, args.zone)
+        outputs.append((args.dest / SCHEDULE_FILES[platform], text))
     existing = [path.name for path, _ in outputs if path.exists()]
     if existing and not args.force and not args.dry_run:
-        die(f'{args.dest} already holds {len(existing)} of these files; --force overwrites them')
+        die(f'{args.dest} already holds {len(existing)} of these files; -f overwrites them')
     logged = [section.name for section in sections if section.has_log]
     if args.dry_run:
         for path, _ in outputs:
@@ -270,6 +423,7 @@ def main():
     args.dest.mkdir(parents=True, exist_ok=True)
     mode = 'w' if args.force else 'x'
     written = []
+    lock = lock_destination(args.dest)
     try:
         for path, text in outputs:
             with open(path, mode, encoding='utf-8') as handle:
@@ -279,6 +433,8 @@ def main():
         for path in written:
             path.unlink(missing_ok=True)
         die(f'write failed, files removed: {error}')
+    finally:
+        lock.close()
     print(f'{len(written)} files written to {args.dest}; '
           f'log paragraphs in: {", ".join(logged) or "none"}')
     return 0

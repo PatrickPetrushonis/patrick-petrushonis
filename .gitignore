@@ -28,8 +28,8 @@ pnpm-debug.log*
 !.env.example
 *.log
 
-# Royal Road export
-royalroad/
+# Prose exports
+exports/
 
 # Local manuscript locations
 scripts/prose.env

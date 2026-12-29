@@ -72,8 +72,9 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   ├── check_styles.py              # style checker; docs/style_profile_base_site.md
 │   ├── convert_prose.sh             # volume number to manuscript, then the converter
 │   ├── convert_prose_from_odt.py    # manuscript .odt to prose Markdown files
-│   ├── prose.env.example            # template of the ignored scripts/prose.env
-│   └── rr_export.py                 # volume to Royal Road HTML pages and schedule
+│   ├── export_prose.py              # volume to Royal Road, Patreon and Ream pages and schedules
+│   ├── export_prose.sh              # export_prose.py by volume number; -n for a dry run
+│   └── prose.env.example            # template of the ignored scripts/prose.env
 └── package.json
 ```
 
@@ -96,7 +97,7 @@ All commands run from the project root:
 
 ## Scripts
 
-The scripts in `scripts/` are Python except `convert_prose.sh`, which is Bash.
+The scripts in `scripts/` are Python except `convert_prose.sh` and `export_prose.sh`, which are Bash.
 The commands below run from the project root.
 
 | Script | Action |
@@ -104,17 +105,22 @@ The commands below run from the project root.
 | `scripts/check_styles.py` | Checks the SCSS in `src/styles` and the markup that uses it against `docs/style_profile_base_site.md`. It prints one line per rule with the items checked and the violations, then each error and warning, and exits 1 on an error. It does not compile Sass. |
 | `scripts/convert_prose.sh` | Finds the manuscript of a volume from `scripts/prose.env`, which git ignores, and runs `convert_prose_from_odt.py` on it as a dry run. `-w` writes the files and `-l` prints the manuscript location. `scripts/prose.env.example` shows the layout. See [docs/prose.md](docs/prose.md#finding-a-manuscript-by-volume). |
 | `scripts/convert_prose_from_odt.py` | Converts a manuscript `.odt` into one dated Markdown file per section under `src/prose/volume-N/`. See [docs/prose.md](docs/prose.md). |
-| `scripts/rr_export.py` | Writes one paste-ready HTML page per section of a volume and a `schedule.md` (the Title field, release time, word count and file of each section) to `royalroad/volume-N/`, which git ignores. It reads `src/prose/volume-N/` and changes nothing there. |
+| `scripts/export_prose.py` | Writes one paste-ready HTML page per section of a volume and a schedule table for Royal Road (`schedule.md`), Patreon (`schedule_patreon.md`) and Ream (`schedule_ream.md`) to `exports/volume-N/`, which git ignores. It reads `src/prose/volume-N/` and changes nothing there. |
+| `scripts/export_prose.sh` | Runs `export_prose.py` for a volume and overwrites the files already there; `-n` runs it as a dry run. `-p` picks the platform, `-z` the time zone and `-d` the destination; options after `VOLUME` go to the exporter. |
 
 ```bash
 python3 scripts/check_styles.py --profile docs/style_profile_base_site.md
 python3 scripts/check_styles.py --self-test
 scripts/convert_prose.sh -l 2
-scripts/rr_export.py --volume 1 --dry-run
+scripts/export_prose.py -v 1 -n
+scripts/export_prose.sh 1
+scripts/export_prose.sh -n 1
 ```
 
-`rr_export.py` takes `--volume N` (required), `--zone ZONE` (default `America/Los_Angeles`),
-`--dest DIR`, `--force` to overwrite files already there and `--dry-run` to write nothing. It
+`export_prose.py` takes `-v N` (`--volume`, required), `-z ZONE` (`--zone`, default
+`America/Los_Angeles`), `-p NAME` (`--platform`: `royalroad`, `patreon`, `ream` or `all`, the
+default), `-d DIR` (`--dest`), `-f` (`--force`) to overwrite files already there and `-n`
+(`--dry-run`) to write nothing. It
 stops without writing when a section's front matter or Markdown does not parse or a paragraph's
 words change in conversion.
 
