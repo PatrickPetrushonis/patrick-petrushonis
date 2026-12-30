@@ -2,7 +2,7 @@
 export interface FooterSocial {
   label: string;
   href: string;
-  icon: 'github' | 'instagram' | 'linkedin';
+  icon: 'github' | 'goodreads' | 'instagram' | 'linkedin';
 }
 
 // Footer text. The two lines are separated by a line break on narrow screens
@@ -14,10 +14,11 @@ export const FOOTER_LINE_TWO = 'All rights reserved.';
 export const FOOTER_NOTES: readonly string[] = [];
 
 // Social links shown as icons above the notes. Each has a label, an href and an icon
-// ('github', 'instagram' or 'linkedin'). An empty list shows none.
+// ('github', 'goodreads', 'instagram' or 'linkedin'). An empty list shows none.
 //   { label: 'Instagram', href: 'https://www.instagram.com/name/', icon: 'instagram' }
 export const FOOTER_SOCIAL: readonly FooterSocial[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/patrick-petrushonis/', icon: 'linkedin' },
   { label: 'GitHub', href: 'https://github.com/PatrickPetrushonis', icon: 'github' },
   { label: 'Instagram', href: 'https://www.instagram.com/pat.w.pet', icon: 'instagram' },
+  { label: 'Goodreads', href: 'https://www.goodreads.com/pwpetrushonis', icon: 'goodreads' },
 ];
