@@ -1,4 +1,4 @@
-// One social link of the footer. The icon names a drawing in the footer component.
+// One social link of the footer. The icon names the platform whose icon file the footer draws.
 export interface FooterSocial {
   label: string;
   href: string;
@@ -14,7 +14,8 @@ export const FOOTER_LINE_TWO = 'All rights reserved.';
 export const FOOTER_NOTES: readonly string[] = [];
 
 // Social links shown as icons above the notes. Each has a label, an href and an icon
-// ('github', 'goodreads', 'instagram' or 'linkedin'). An empty list shows none.
+// ('github', 'goodreads', 'instagram' or 'linkedin'), the key of the platform's icon file in
+// config/platform_icons.ts. An empty list shows none.
 //   { label: 'Instagram', href: 'https://www.instagram.com/name/', icon: 'instagram' }
 export const FOOTER_SOCIAL: readonly FooterSocial[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/patrick-petrushonis/', icon: 'linkedin' },

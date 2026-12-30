@@ -125,10 +125,16 @@ scripts/export_prose.sh 1
 ## Platform links
 
 `src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses, each a platform's home page
-until the page of the series is known, and an optional `image`, the platform's own icon file under
-`public/`; without one the icon is a generic outline. The Writing panel of
-volume 1 shows an icon for each after the start link, before the feed icon: a link when its `href`
-is set and a plain icon when it is empty. The latest released chapter shows "Support on Patreon" and
+until the page of the series is known, and the platform's icon file under `public/app/img/`; without
+one the icon is a generic outline. The icon files come from each platform's brand kit and are saved by
+hand as `public/app/img/platform-<key>.<extension>` (`royalroad`, `patreon`, `ream`, `goodreads`,
+`github`, `instagram` or `linkedin`), with a white version as `platform-<key>-white.<extension>` for a
+dark background. The footer bar is dark in both themes, so it draws the white file when there is one;
+the Writing panel shows the white file in the dark theme. `scripts/list_platform_icons.sh` lists the
+files present in `src/config/platform_icons.ts`, which `platforms.ts` and the footer read; `-n`
+reports without writing, and nothing is downloaded. The Writing panel of volume 1 shows a row
+under the start link: an icon for each platform, then the feed icon. A platform icon is a link
+when its `href` is set and a plain icon when it is empty. The latest released chapter shows "Support on Patreon" and
 "Support on Ream" where the next-chapter link would be, for each whose `href` is set.
 
 ## How chapter releases work

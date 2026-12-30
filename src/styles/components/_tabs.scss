@@ -83,11 +83,17 @@
   max-height: 240px;
 }
 
-// The feed link after a volume's reading link: the RSS mark in the link color.
+// The row of links under a volume's reading link: the platform icons, then the feed icon. An
+// icon file is 20px high and the first icon of the row has no left margin. The generic outline
+// drawn when no file is saved takes the link color.
 .panel__feed {
   display: inline-flex;
   margin-left: $space-sm;
   vertical-align: middle;
+
+  &:first-child {
+    margin-left: 0;
+  }
 
   &:hover,
   &:focus-visible {
@@ -97,6 +103,29 @@
   svg {
     height: 20px;
     width: 20px;
+  }
+}
+
+.panel__feed-icon {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+// A platform with a white version carries two files: .panel__feed-icon--light shows in the light
+// theme and .panel__feed-icon--dark in the dark one, set by [data-theme] on <html> (the inline
+// theme script and the toggle component).
+.panel__feed-icon--dark {
+  display: none;
+}
+
+:root[data-theme='dark'] {
+  .panel__feed-icon--light {
+    display: none;
+  }
+
+  .panel__feed-icon--dark {
+    display: block;
   }
 }
 

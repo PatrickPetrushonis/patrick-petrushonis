@@ -140,7 +140,7 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
-| `[data-theme]` on `<html>` | `Layout.astro` inline script; `theme.js` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
+| `[data-theme]` on `<html>` | `Layout.astro` inline script; `theme.js` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss`, `components/_tabs.scss` |
 | `.fixed` | markup (hard-coded) | `.header-container` | `_header-bar.scss` |
 | `.header-container--slim` | `header.js` (`initScrollThresholdClass`, 100px) | `.header-container` | `_header-bar.scss`, `_theme-toggle.scss` |
 | `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
@@ -163,7 +163,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_forms` | `.form`, `.form__choice`, `.form__fieldset`, `.form__honeypot`, `.form__label`, `.form__status`, `.form__submit` | Brand fills; themed labels |
 | `_sections` | `.section__container`, `.section__content`, `.section__title`, `.flex__small--alt`, `.content--center`, `.section__content--notice` | Themed |
 | `_about` | `.about__portrait-cell`, `.about__portrait` | Themed |
-| `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover`, `.panel__cover--logo`, `.panel__feed` | Brand fill; themed borders |
+| `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover`, `.panel__cover--logo`, `.panel__feed`, `.panel__feed-icon`, `.panel__feed-icon--light`, `.panel__feed-icon--dark` | Brand fill; themed borders |
 | `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list`, `.front__notice`, `.front__cover`, `.front__heading`, `.front__subheading`, `.front__title-page`, `.front__title`, `.front__copyright` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |

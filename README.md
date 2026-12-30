@@ -74,6 +74,8 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   ├── convert_prose_from_odt.py    # manuscript .odt to prose Markdown files
 │   ├── export_prose.py              # volume to Royal Road, Patreon and Ream pages and schedules
 │   ├── export_prose.sh              # export_prose.py by volume number; -n for a dry run
+│   ├── list_platform_icons.py       # saved platform icon files to src/config/platform_icons.ts
+│   ├── list_platform_icons.sh       # list_platform_icons.py; -n for a dry run
 │   ├── set_release_dates.py         # volume to the publishDate of every section
 │   ├── set_release_dates.sh         # set_release_dates.py by volume number; -n for a dry run
 │   └── prose.env.example            # template of the ignored scripts/prose.env
@@ -99,7 +101,7 @@ All commands run from the project root:
 
 ## Scripts
 
-The scripts in `scripts/` are Python except `convert_prose.sh`, `export_prose.sh` and `set_release_dates.sh`, which are Bash.
+The scripts in `scripts/` are Python except `convert_prose.sh`, `export_prose.sh`, `list_platform_icons.sh` and `set_release_dates.sh`, which are Bash.
 The commands below run from the project root.
 
 | Script | Action |
@@ -109,6 +111,8 @@ The commands below run from the project root.
 | `scripts/convert_prose_from_odt.py` | Converts a manuscript `.odt` into one dated Markdown file per section under `src/prose/volume-N/`. See [docs/prose.md](docs/prose.md). |
 | `scripts/export_prose.py` | Writes one paste-ready HTML page per section of a volume and a schedule table for Royal Road (`schedule.md`), Patreon (`schedule_patreon.md`) and Ream (`schedule_ream.md`) to `exports/volume-N/`, which git ignores. It reads `src/prose/volume-N/` and changes nothing there. The `publishDate` of a section is its public release, which the website and Royal Road share; the Patreon and Ream tables show the paid release of each section: all of act 1 at the first release time, then one section a week. |
 | `scripts/export_prose.sh` | Runs `export_prose.py` for a volume and overwrites the files already there; `-n` runs it as a dry run. `-p` picks the platform, `-z` the time zone and `-d` the destination; options after `VOLUME` go to the exporter. |
+| `scripts/list_platform_icons.py` | Lists the icon files saved by hand under `public/app/img` as `platform-<key>.<extension>`, and as `platform-<key>-white.<extension>` for a white version, in `src/config/platform_icons.ts`. Nothing is downloaded. `-n` reports the files found and writes nothing. |
+| `scripts/list_platform_icons.sh` | Runs `list_platform_icons.py`; `-n` runs it as a dry run. |
 | `scripts/set_release_dates.py` | Sets the `publishDate` of every section of a volume to the public release schedule and changes no other line: two sections a day until the volume reaches 10,000 words, one every two days until 20,000, one every three days until day 42, then one a week. `-v N` is the volume, `-r DATE` the first release date, `-T TIME` the time (default 09:00), `-z ZONE` the time zone and `-n` a dry run. |
 | `scripts/set_release_dates.sh` | Runs `set_release_dates.py` for a volume; `-n` runs it as a dry run. `-r` gives the first release date, which otherwise comes from `RELEASE_<VOLUME>` in `scripts/prose.env`; `-T` and `-z` set the time and the time zone. |
 
@@ -120,6 +124,7 @@ scripts/export_prose.py -v 1 -n
 scripts/export_prose.sh 1
 scripts/export_prose.sh -n 1
 scripts/set_release_dates.sh -n -r 2027-02-01 1
+scripts/list_platform_icons.sh -n
 ```
 
 `export_prose.py` takes `-v N` (`--volume`, required), `-z ZONE` (`--zone`, default
