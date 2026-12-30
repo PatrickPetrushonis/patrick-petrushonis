@@ -134,7 +134,7 @@ the Writing panel shows the white file in the dark theme. `scripts/list_platform
 files present in `src/config/platform_icons.ts`, which `platforms.ts` and the footer read; `-n`
 reports without writing, and nothing is downloaded. The Writing panel of volume 1 shows a row
 under the start link: an icon for each platform, then the feed icon. A platform icon is a link
-when its `href` is set and a plain icon when it is empty. The latest released chapter shows "Support on Patreon / Ream" where
+when its `href` is set and a plain icon when it is empty. The latest released chapter shows "Read ahead on Patreon / Ream" where
 the next-chapter link would be, with a link on each platform name whose `href` is set.
 
 ## How chapter releases work

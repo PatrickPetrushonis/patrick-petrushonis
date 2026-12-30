@@ -67,7 +67,7 @@ function feedAnchor(): string {
 export function platformAnchors(): string {
   return PLATFORM_LINKS.map((platform) => {
     const { name, href, support } = platform;
-    const label = `${support ? 'Support on' : 'Read on'} ${name}`;
+    const label = `${support ? 'Read ahead on' : 'Read on'} ${name}`;
     const icon = iconMarkup(platform);
     if (href === '') {
       return ` <span class='panel__feed' title='${label}' role='img' aria-label='${label}'>${icon}</span>`;
