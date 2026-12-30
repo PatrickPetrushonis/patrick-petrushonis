@@ -124,8 +124,12 @@ scripts/export_prose.sh 1
 
 ## Platform links
 
-`src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses shown under every chapter.
-A link with an empty `href` is not rendered.
+`src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses, each a platform's home page
+until the page of the series is known, and an optional `image`, the platform's own icon file under
+`public/`; without one the icon is a generic outline. The Writing panel of
+volume 1 shows an icon for each after the start link, before the feed icon: a link when its `href`
+is set and a plain icon when it is empty. The latest released chapter shows "Support on Patreon" and
+"Support on Ream" where the next-chapter link would be, for each whose `href` is set.
 
 ## How chapter releases work
 
