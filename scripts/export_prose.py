@@ -11,7 +11,11 @@
 # (Royal Road: the Title field, release time in --zone, word count and file of each section
 # in reading order), schedule_patreon.md (the same columns for Patreon posts) and
 # schedule_ream.md (Ream releases queued chapters on a schedule, so it lists the sections that
-# share a release and a suggested schedule). The Title field is the heading the site
+# share a release and a suggested schedule). The publishDate of a section is its public release,
+# the time on the website and Royal Road. Patreon and Ream release the paid track: every section
+# up to the last one of act 1 at the first release time, then one section a week from a week after
+# it, which keeps each later section at least as early as its public release; the script stops
+# when a section would be released later. The Title field is the heading the site
 # shows, written as chapterHeading in src/lib/prose.js writes it. Paragraphs of an interlude or
 # epilogue log come out as plain paragraphs: the log styling is a site class.
 # Refuses root, a destination inside this repository that is not under an ignored exports/,
@@ -28,9 +32,9 @@ import os
 import re
 import sys
 import tempfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
-from typing import List, NamedTuple
+from typing import List, NamedTuple, Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 if sys.version_info < (3, 9):
@@ -49,6 +53,7 @@ SCHEDULE_FILES = {
     'ream': 'schedule_ream.md',
 }
 STAMP = '%a %Y-%m-%d %H:%M %Z'
+RR_MIN_CHARS = 500  # Royal Road's minimum chapter length, Royal Road Knowledge Base article 83
 ENTITY_RE = re.compile(r'&(?:#\d+|#x[0-9a-fA-F]+|\w+);')
 
 
@@ -62,6 +67,10 @@ class Section(NamedTuple):
     paragraphs: List[str]
     words: int
     has_log: bool
+    chars: int
+    act: int
+    public: datetime
+    paid: Optional[datetime] = None
 
 
 def die(message):
@@ -160,9 +169,10 @@ def render_inline(name, text):
 
 
 def render_body(name, body):
-    """Returns (HTML paragraphs, word count, has log); checks every paragraph's words."""
+    """Returns (HTML paragraphs, word count, has log, character count of the text without tags);
+    checks every paragraph's words."""
     chunks = [chunk for chunk in re.split(r'\n{2,}', body.strip('\n')) if chunk.strip()]
-    paragraphs, words, in_log, has_log = [], 0, False, False
+    paragraphs, words, chars, in_log, has_log = [], 0, 0, False, False
     for chunk in chunks:
         if chunk == LOG_OPEN:
             if in_log:
@@ -182,10 +192,38 @@ def render_body(name, body):
             if written != plain.split():
                 die(f'{name}: the words changed in a paragraph: {chunk[:60]!r}')
             words += len(written)
+            chars += len(plain)
             paragraphs.append(f'<p>{rendered}</p>')
     if in_log:
         die(f'{name}: a log is not closed')
-    return paragraphs, words, has_log
+    return paragraphs, words, has_log, chars
+
+
+def paid_releases(sections):
+    """The paid release time of each section, in reading order: the first release time up to the
+    last section of act 1, then one a week at the same clock time. Without an act 1 section the
+    paid time is the public time. Stops when a paid time falls after the public time."""
+    head = max((section.order for section in sections if section.act == 1), default=0)
+    first = sections[0].release
+    paid = []
+    for section in sections:
+        if head == 0:
+            stamp = section.release
+        elif section.order <= head:
+            stamp = first
+        else:
+            day = first.date() + timedelta(days=7 * (section.order - head))
+            stamp = datetime.combine(day, first.time(), tzinfo=first.tzinfo)
+        if stamp > section.release:
+            die(f'{section.name}: the paid release {stamp.strftime(STAMP)} is after the public '
+                f'release {section.release.strftime(STAMP)}')
+        paid.append(stamp)
+    return paid
+
+
+def on_paid_track(sections):
+    """The sections with the paid time as their release, which the Patreon and Ream schedules show."""
+    return [section._replace(release=section.paid) for section in sections]
 
 
 def read_sections(source, volume, zone):
@@ -198,16 +236,17 @@ def read_sections(source, volume, zone):
         fields, body = parse_front(path.name, path.read_text(encoding='utf-8'))
         if to_int(path.name, fields, 'volume') != volume:
             die(f'{path.name}: volume {fields["volume"]} in a volume {volume} folder')
-        paragraphs, words, has_log = render_body(path.name, body)
+        paragraphs, words, has_log, chars = render_body(path.name, body)
+        release = release_of(path.name, fields['publishDate'], zone)
         sections.append(Section(
             path.stem, volume, to_int(path.name, fields, 'order'), fields['kind'],
-            heading_of(path.name, fields), release_of(path.name, fields['publishDate'], zone),
-            paragraphs, words, has_log))
+            heading_of(path.name, fields), release, paragraphs, words, has_log, chars,
+            to_int(path.name, fields, 'act') if 'act' in fields else 0, release))
     sections.sort(key=lambda section: section.order)
     orders = [section.order for section in sections]
     if orders != list(range(1, len(orders) + 1)):
         die(f'order values {orders} are not 1 to {len(orders)}')
-    return sections
+    return [section._replace(paid=paid) for section, paid in zip(sections, paid_releases(sections))]
 
 
 def page_of(section):
@@ -217,15 +256,23 @@ def page_of(section):
     return '\n'.join(lines + section.paragraphs + ['</body>', '</html>']) + '\n'
 
 
-def schedule_rows(sections, title_label, release_label):
-    """The table rows of a schedule: a header and one row per section, in reading order."""
-    columns = f'| Order | {title_label} | {release_label} | Words | File |'
-    rows = [columns, '|---|---|---|---|---|']
+def schedule_rows(sections, title_label, release_label, public_label=None):
+    """The table rows of a schedule: a header and one row per section, in reading order. With
+    public_label the table also shows each section's public release."""
+    extra = f' {public_label} |' if public_label else ''
+    columns = f'| Order | {title_label} | {release_label} |{extra} Words | File |'
+    rows = [columns, '|---|---|---|' + ('---|' if public_label else '') + '---|---|']
     for section in sections:
         release = section.release.strftime(STAMP)
-        rows.append(f'| {section.order} | {section.heading} | {release} | {section.words} '
+        extra = f' {section.public.strftime(STAMP)} |' if public_label else ''
+        rows.append(f'| {section.order} | {section.heading} | {release} |{extra} {section.words} '
                     f'| {section.name}.html |')
     return rows
+
+
+def short_sections(sections):
+    """The names of the sections whose text is under Royal Road's minimum length."""
+    return [section.name for section in sections if section.chars < RR_MIN_CHARS]
 
 
 def schedule_of(sections, volume, zone):
@@ -233,12 +280,17 @@ def schedule_of(sections, volume, zone):
     rows = schedule_rows(sections, 'Title field', 'Release')
     total = sum(section.words for section in sections)
     head = [f'# Royal Road schedule: volume {volume} ({zone.key})', '']
-    return '\n'.join(head + rows + ['', f'{len(sections)} sections, {total} words.']) + '\n'
+    short = short_sections(sections)
+    notes = []
+    if short:
+        notes = ['', f'Under Royal Road\'s minimum of {RR_MIN_CHARS} characters (text without tags): '
+                 + ', '.join(short) + '.']
+    return '\n'.join(head + rows + notes + ['', f'{len(sections)} sections, {total} words.']) + '\n'
 
 
 def patreon_schedule_of(sections, volume, zone):
     """The Patreon schedule table in Markdown: one post per section."""
-    rows = schedule_rows(sections, 'Title', 'Publish date')
+    rows = schedule_rows(sections, 'Title', 'Publish date', 'Public release')
     total = sum(section.words for section in sections)
     head = [f'# Patreon schedule: volume {volume} ({zone.key})', '']
     notes = [
@@ -278,13 +330,19 @@ def ream_plan(groups):
     """The lines that say how to queue and release the sections on Ream."""
     opening, rest = groups[0], groups[1:]
     first, last = opening[0].order, opening[-1].order
+    sample = [section for section in opening if section.public == section.release]
     plan = [
         '- Add the sections to the story\'s Content page in reading order (the order of the',
         '  table below); Ream releases queued chapters in that order.',
         f'- Opening release: {len(opening)} section(s), orders {first}-{last}, at '
         f'{opening[0].release.strftime(STAMP)}: Publish Now, or a schedule that releases '
-        f'{len(opening)} chapters per release.',
+        f'{len(opening)} chapters per release. Publish them within 5 minutes of each other and '
+        'Ream sends readers one notification email (Ream help, "How to Publish and Schedule '
+        'Chapters on Ream").',
     ]
+    if sample and len(sample) < len(opening):
+        plan.append(f'- Of these, orders {sample[0].order}-{sample[-1].order} release publicly on '
+                    'every platform at the same time: leave them open to everyone as the sample.')
     if rest and is_weekly(rest):
         start = rest[0][0].release
         plan.append(f'- Then one weekly schedule: {start.strftime("%A")} at '
@@ -407,18 +465,22 @@ def main():
     check_destination(args.dest)
     sections = read_sections(source, args.volume, args.zone)
     outputs = [(args.dest / f'{section.name}.html', page_of(section)) for section in sections]
+    paid = on_paid_track(sections)
     for platform in (PLATFORMS if args.platform == 'all' else (args.platform,)):
-        text = SCHEDULES[platform](sections, args.volume, args.zone)
+        text = SCHEDULES[platform](sections if platform == 'royalroad' else paid,
+                                   args.volume, args.zone)
         outputs.append((args.dest / SCHEDULE_FILES[platform], text))
     existing = [path.name for path, _ in outputs if path.exists()]
     if existing and not args.force and not args.dry_run:
         die(f'{args.dest} already holds {len(existing)} of these files; -f overwrites them')
     logged = [section.name for section in sections if section.has_log]
+    short = short_sections(sections)
     if args.dry_run:
         for path, _ in outputs:
             print(f'[DRY RUN] Would write: {path}')
         print(f'[DRY RUN] {len(outputs)} files, {len(existing)} already there; '
-              f'log paragraphs in: {", ".join(logged) or "none"}')
+              f'log paragraphs in: {", ".join(logged) or "none"}; '
+              f'under {RR_MIN_CHARS} characters: {", ".join(short) or "none"}')
         return 0
     args.dest.mkdir(parents=True, exist_ok=True)
     mode = 'w' if args.force else 'x'
@@ -436,7 +498,8 @@ def main():
     finally:
         lock.close()
     print(f'{len(written)} files written to {args.dest}; '
-          f'log paragraphs in: {", ".join(logged) or "none"}')
+          f'log paragraphs in: {", ".join(logged) or "none"}; '
+          f'under {RR_MIN_CHARS} characters: {", ".join(short) or "none"}')
     return 0
 
 
