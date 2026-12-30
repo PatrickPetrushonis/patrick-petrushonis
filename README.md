@@ -25,7 +25,7 @@ Personal portfolio and serial fiction site, built with Astro 7
 │   │   ├── TabGroup.astro
 │   │   ├── ThemeToggle.astro
 │   │   └── Writing.astro
-│   ├── config/                  # page data: about, games, writing, nonprofit, contact, subscribe
+│   ├── config/                  # page data: about, games, writing, nonprofit, contact, subscribe, platforms
 │   ├── content.config.ts        # schema for the prose collection
 │   ├── prose/
 │   │   └── volume-1/

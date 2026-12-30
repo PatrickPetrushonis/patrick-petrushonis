@@ -58,7 +58,7 @@ Run the same command without `--dry-run` to write the files.
 | `MANUSCRIPT.odt` | The manuscript. A relative path or an absolute path. |
 | `--volume N` | The volume number. It sets `volume` in the frontmatter and the output directory `src/prose/volume-N/`. |
 | `--first-release YYYY-MM-DD` | The release date of the first section. |
-| `--together N` | How many sections, from the first, release together on that date (default 1). Each later section releases on the next Friday. |
+| `--together N` | How many sections, from the first, release together on that date (default 1). Each later section releases a week after the one before it. |
 | `--time HH:MM` and `--zone ZONE` | The release time and its IANA zone (default `09:00` and `America/Los_Angeles`). The offset in each `publishDate` follows daylight saving time. |
 | `--dest DIR` | An output directory in place of `src/prose/volume-N/`. |
 | `--heading-style`, `--back-matter-style`, `--log-style` | The manuscript's paragraph style names (defaults `Heading_20_2`, `Heading_20_1` and `normal`). |
@@ -95,18 +95,50 @@ scripts/convert_prose.sh 2 -r 2027-09-17
 scripts/convert_prose.sh -w 2 -r 2027-09-17
 ```
 
+## Setting the release dates
+
+`scripts/set_release_dates.sh VOLUME` rewrites the `publishDate` line of every section of a volume
+to the public release schedule, which the website and Royal Road share, and changes nothing else.
+`-r DATE` is the first release date (otherwise `RELEASE_N` from `scripts/prose.env`), `-T` the time,
+`-z` the time zone and `-n` a dry run. The converter writes its own dates, so run this script after
+every conversion.
+
+| Phase | Releases |
+| :--- | :--- |
+| Batch | Two sections a day, until the volume reaches 10,000 words |
+| Ramp | One section every 2 days, until 20,000 words |
+| Middle | One section every 3 days, while the day is before day 42 |
+| Weekly | One section a week from day 42 |
+
+The thresholds come from one author's 2023 account of Royal Road's Rising Stars list, which Royal
+Road has not confirmed. Patreon and Ream release the paid track: all of act 1 at the first release
+time, then one section a week, so each later section is paid before it is public.
+`scripts/export_prose.sh VOLUME` derives those dates from `publishDate` and writes the schedule
+tables of the three platforms.
+
+```bash
+scripts/set_release_dates.sh -n -r 2027-02-01 1
+scripts/set_release_dates.sh -r 2027-02-01 1
+scripts/export_prose.sh 1
+```
+
+## Platform links
+
+`src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses shown under every chapter.
+A link with an empty `href` is not rendered.
+
 ## How chapter releases work
 
 Read this before writing a chapter ahead of its release date.
 
 This is a static site with no server checking the date on each request.
 A chapter's `publishDate` is evaluated at build time, when `npm run build`
-runs or the deploy workflow rebuilds the site. A chapter dated next
-Friday appears on the first rebuild after that time has passed.
+runs or the deploy workflow rebuilds the site. A chapter dated
+tomorrow appears on the first rebuild after that time has passed.
 
 The deploy workflow rebuilds the site on every push to `main`, on a
-manual `workflow_dispatch` run, and on a `schedule:` trigger that runs
-every Friday at 16:03 and 17:03 UTC. A chapter written and committed in
+manual `workflow_dispatch` run, and on a `schedule:` trigger that runs at 16:03 and 17:03
+UTC every day from 2027-02-01 to 2027-03-14 and every Monday. A chapter written and committed in
 advance goes live on the first run after its `publishDate`. Cron runs
 in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
 run is 9:03 am Pacific in standard time, so the other run of each

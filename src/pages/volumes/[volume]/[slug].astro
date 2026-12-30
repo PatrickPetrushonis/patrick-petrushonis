@@ -10,6 +10,7 @@ import {
   chapterSlug,
   chapterUrl,
 } from '../../../lib/prose.js';
+import { PLATFORM_LINKS } from '../../../config/platforms';
 
 export async function getStaticPaths() {
   const chapters = await getPublishedChaptersSorted();
@@ -28,6 +29,8 @@ const { Content } = await render(entry);
 const { wordCount, readTimeMinutes } = estimateReadingStats(entry.body);
 const heading = chapterHeading(entry.data);
 const act = actLabel(entry.data);
+// A platform link renders only when its address is set in config/platforms.ts.
+const platformLinks = PLATFORM_LINKS.filter(({ href }) => href !== '');
 ---
 
 <Layout pagename={heading} description={entry.data.description}>
@@ -62,6 +65,20 @@ const act = actLabel(entry.data);
       {next && <a class="chapter__nav-link--next" href={chapterUrl(next)}>Next chapter</a>}
     </nav>
     <p class="chapter__meta" role="status" data-share-status></p>
+    {
+      platformLinks.length > 0 && (
+        <p class="chapter__meta">
+          {platformLinks.map(({ label, href }, index) => (
+            <>
+              {index > 0 && ' · '}
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            </>
+          ))}
+        </p>
+      )
+    }
   </PageSection>
 </Layout>
 
