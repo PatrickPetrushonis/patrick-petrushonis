@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 16
 pov: LUCE
 title: "Pyre"
-publishDate: 2027-03-02T09:00:00-08:00
+publishDate: 2027-01-30T09:00:00-08:00
 ---
 
 Luce steps back into the party.

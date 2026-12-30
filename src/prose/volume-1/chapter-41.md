@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 41
 pov: LUCE
 title: "Seraphim"
-publishDate: 2027-08-16T09:00:00-07:00
+publishDate: 2027-07-16T09:00:00-07:00
 ---
 
 Luce leans against the back wall of the shelter where the shadows pool deepest, his jacket still damp from his early walk. The scent of boiled rice and pan-fried root cuts through the stale air. Sharper than usual, intrusive. Lisha moves between the counter and the long table, metal ladle clinking softly against dented bowls. She's in no rush, both steady and focused in her domain.

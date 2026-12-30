@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 44
 pov: LILY
 title: "Masquerade"
-publishDate: 2027-09-06T09:00:00-07:00
+publishDate: 2027-08-06T09:00:00-07:00
 ---
 
 Lily stood stiffly as hands fastened, stitched, and smoothed fabric over her body, their movements soundless in the Atelier's dressing chamber. Luxury breathed around her: mirrored lights casting soft radiance across pearlescent threads, golden clasps shimmering as gowns were pinned and draped. Perfume and powder and the chemical undertone of fabric sizing, the smell of preparation, of surfaces being altered to meet an occasion. Too many scents layered too precisely, each one selected and applied. The dressing chamber smelled like intent. She breathed through it and kept her expression neutral.

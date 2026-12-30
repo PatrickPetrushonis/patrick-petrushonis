@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 18
 pov: LILY
 title: "Novitiate"
-publishDate: 2027-03-11T09:00:00-08:00
+publishDate: 2027-02-08T09:00:00-08:00
 ---
 
 She pressed her palm to the scanner outside her new quarters. The door opened. That was all. No other claim required.

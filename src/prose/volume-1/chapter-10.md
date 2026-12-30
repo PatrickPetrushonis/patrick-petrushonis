@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 10
 pov: LILY
 title: "Marked"
-publishDate: 2027-02-12T09:00:00-08:00
+publishDate: 2027-01-12T09:00:00-08:00
 ---
 
 Lily slipped away after evening drills. The alcove behind the lower dormitories stretched deep, dark stone and careful shadows. A gentle coolness and mineral dampness: the smell of a space that did not receive routine traffic. Slightly stale, slightly cold. Institutions forgot corners. She found that useful. Marble caught the light even here, the surfaces were still polished to reflection. Constructed pristine elegance.

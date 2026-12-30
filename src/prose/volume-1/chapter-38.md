@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 38
 pov: LILY
 title: "Severance"
-publishDate: 2027-07-26T09:00:00-07:00
+publishDate: 2027-06-25T09:00:00-07:00
 ---
 
 Lily stood outside Zaccai's office, hands behind her back, boots planted on marble gone cold. Her evaluation loomed, at the Consul's behest. She tried giving it no thought. Nothing would prepare her for what was coming.

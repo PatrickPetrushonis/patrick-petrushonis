@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 49
 pov: LILY
 title: "Residue"
-publishDate: 2027-10-11T09:00:00-07:00
+publishDate: 2027-09-10T09:00:00-07:00
 ---
 
 The term thinned, bells ringing before falling silent, steps fading down empty corridors. Assignments ceased. The cadence of authority loosened, drifting rather than disappearing.

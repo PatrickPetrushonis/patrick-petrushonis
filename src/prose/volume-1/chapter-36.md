@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 36
 pov: LILY
 title: "Vacancy"
-publishDate: 2027-07-12T09:00:00-07:00
+publishDate: 2027-06-11T09:00:00-07:00
 ---
 
 The tablet pulsed. Another vote.

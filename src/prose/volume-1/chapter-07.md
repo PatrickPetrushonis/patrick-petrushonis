@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 7
 pov: LILY
 title: "Splinters"
-publishDate: 2027-02-06T09:00:00-08:00
+publishDate: 2027-01-06T09:00:00-08:00
 ---
 
 Lily woke to reveille, a series of orchestral chimes that came from everywhere and nowhere. Nervous murmurs filled the dormitory's recycled air. Whatever sleep she had gotten had been too shallow for restoration, ceremonial in its emptiness.

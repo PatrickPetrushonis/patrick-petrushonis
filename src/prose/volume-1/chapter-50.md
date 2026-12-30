@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 50
 pov: LUCE
 title: "Umbra"
-publishDate: 2027-10-18T09:00:00-07:00
+publishDate: 2027-09-17T09:00:00-07:00
 ---
 
 The walk with Edan blurs at the edges. Knowing coils tight in Luce's chest, a cold certainty that won't let him breathe right. They're coming for him. For whatever he did, but can't piece together.

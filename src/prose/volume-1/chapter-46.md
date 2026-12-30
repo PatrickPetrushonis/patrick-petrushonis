@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 46
 pov: LILY
 title: "Specimen"
-publishDate: 2027-09-20T09:00:00-07:00
+publishDate: 2027-08-20T09:00:00-07:00
 ---
 
 The upper balconies overlooked the ballroom below, but the atmosphere here was starkly different. The laughter and music was distant, muffled by layers of quiet conversation and the low clink of crystal against gold-rimmed plates. Officials stood in small clusters along the carved balustrades. Some paused to observe the dance floor below, others retreating into the candlelit alcoves to engage in hushed discussions. The air carried a sharper refinement. An undercurrent of unspoken dealings woven between poised gestures and calculated glances.

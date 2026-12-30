@@ -3,7 +3,7 @@ volume: 1
 order: 1
 kind: prologue
 title: "Prologue"
-publishDate: 2027-02-01T09:00:00-08:00
+publishDate: 2027-01-01T09:00:00-08:00
 ---
 
 Wind rips tears from his eyes. His mouth opens. The scream shears off his tongue before sound forms.

@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 3
 pov: LUCE
 title: "Lacuna"
-publishDate: 2027-02-02T09:00:00-08:00
+publishDate: 2027-01-02T09:00:00-08:00
 ---
 
 They wait outside the profile chamber. The corridor air scrapes his throat: recycled, chemical-dry, wrong in his lungs. A different kind of wrong from the heat and abrasion outside, but no less grating. Edan rubs his arms, sweater sleeves pulled past his knuckles. He doesn't complain. Just shifts foot to foot, holding his body tight against the cold.

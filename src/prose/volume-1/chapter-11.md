@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 11
 pov: LUCE
 title: "Apostasy"
-publishDate: 2027-02-15T09:00:00-08:00
+publishDate: 2027-01-15T09:00:00-08:00
 ---
 
 The back of Luce's neck prickles. Hair standing up, skin tight, goosebumps forming. He can't see anyone watching but his body knows anyway.

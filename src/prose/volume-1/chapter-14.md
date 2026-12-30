@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 14
 pov: LILY
 title: "Anchor"
-publishDate: 2027-02-24T09:00:00-08:00
+publishDate: 2027-01-24T09:00:00-08:00
 ---
 
 She entered. The chamber sealed behind her, stone walls drinking sound while the acoustics curved inward and upward. Carved murals lined the space: psyphers bound in marble relief, their emanations frozen mid-surge. A gallery built to bear witness. The architecture funneled towards a single point, a chair, positioned where all lines converged.

@@ -8,13 +8,13 @@ on:
   # so the date filter only runs when the site is rebuilt. Cron runs in
   # UTC; 16:03 is 9:03 am Pacific in daylight time and 17:03 is 9:03 am
   # Pacific in standard time, so one run per season is a spare. The
-  # public schedule of volume 1 releases most days from 2027-02-01 to
-  # 2027-03-14 and then every Monday, so the first two lines run daily
-  # over those dates and the third runs every Monday.
+  # public schedule of volume 1 releases most days from 2027-01-01 to
+  # 2027-02-11 and then every Friday, so the first two lines run daily
+  # over those dates and the third runs every Friday.
   schedule:
-    - cron: '3 16,17 * 2 *'
-    - cron: '3 16,17 1-14 3 *'
-    - cron: '3 16,17 * * 1'
+    - cron: '3 16,17 * 1 *'
+    - cron: '3 16,17 1-11 2 *'
+    - cron: '3 16,17 * * 5'
   # Allows running this workflow manually from the Actions tab.
   workflow_dispatch:
 

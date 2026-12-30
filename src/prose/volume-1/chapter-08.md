@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 8
 pov: LILY
 title: "Aperture"
-publishDate: 2027-02-08T09:00:00-08:00
+publishDate: 2027-01-08T09:00:00-08:00
 ---
 
 Whispers followed Lily through the corridors. Glances flicked away when she turned. The earlier evaluations still clung to her skin. Most initiates carried themselves with renewed purpose, their ratings fresh in their minds. Those heads were held high while others now questioned their place.

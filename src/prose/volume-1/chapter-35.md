@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 35
 pov: LILY
 title: "Fault"
-publishDate: 2027-07-05T09:00:00-07:00
+publishDate: 2027-06-04T09:00:00-07:00
 ---
 
 The commons stretched three stories high, glass and black stone reflecting every movement. Alcove booths lined the perimeter with privacy screens that fooled no one. Lily counted fourteen before stopping herself.

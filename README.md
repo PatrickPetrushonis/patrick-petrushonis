@@ -123,7 +123,7 @@ scripts/convert_prose.sh -l 2
 scripts/export_prose.py -v 1 -n
 scripts/export_prose.sh 1
 scripts/export_prose.sh -n 1
-scripts/set_release_dates.sh -n -r 2027-02-01 1
+scripts/set_release_dates.sh -n -r 2027-01-01 1
 scripts/list_platform_icons.sh -n
 ```
 

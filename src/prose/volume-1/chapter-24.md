@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 24
 pov: LUCE
 title: "Contrition"
-publishDate: 2027-04-12T09:00:00-07:00
+publishDate: 2027-03-12T09:00:00-08:00
 ---
 
 The dormitory is empty.

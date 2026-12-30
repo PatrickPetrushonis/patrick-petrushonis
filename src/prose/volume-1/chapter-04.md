@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 4
 pov: LILY
 title: "Atelier"
-publishDate: 2027-02-03T09:00:00-08:00
+publishDate: 2027-01-03T09:00:00-08:00
 ---
 
 The tram's doors hissed open at the Atelier platform. The platform air hit first: recycled and pressurized, carrying the particular flatness of a space scrubbed of anything organic. Metal. Ozone. The faint mineral sting of the transit rails. Nothing like the Burrows. She cataloged the absence. Two legionnaires flanked the exit: seven feet tall, pearlescent armor trimmed with gold, crimson capes draping like banners. Their armor hummed.

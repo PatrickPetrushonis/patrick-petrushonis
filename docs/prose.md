@@ -117,8 +117,8 @@ time, then one section a week, so each later section is paid before it is public
 tables of the three platforms.
 
 ```bash
-scripts/set_release_dates.sh -n -r 2027-02-01 1
-scripts/set_release_dates.sh -r 2027-02-01 1
+scripts/set_release_dates.sh -n -r 2027-01-01 1
+scripts/set_release_dates.sh -r 2027-01-01 1
 scripts/export_prose.sh 1
 ```
 
@@ -148,7 +148,7 @@ tomorrow appears on the first rebuild after that time has passed.
 
 The deploy workflow rebuilds the site on every push to `main`, on a
 manual `workflow_dispatch` run, and on a `schedule:` trigger that runs at 16:03 and 17:03
-UTC every day from 2027-02-01 to 2027-03-14 and every Monday. A chapter written and committed in
+UTC every day from 2027-01-01 to 2027-02-11 and every Friday. A chapter written and committed in
 advance goes live on the first run after its `publishDate`. Cron runs
 in UTC: the 16:03 run is 9:03 am Pacific in daylight time and the 17:03
 run is 9:03 am Pacific in standard time, so the other run of each

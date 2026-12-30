@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 47
 pov: LILY
 title: "Dissolution"
-publishDate: 2027-09-27T09:00:00-07:00
+publishDate: 2027-08-27T09:00:00-07:00
 ---
 
 Lily released a controlled breath. The night continued around them, but she and Ariele had been dismissed, their presence no longer necessary in the machinations of politics. Without a word, Ariele stepped away from the main gathering, weaving toward the quieter edges of the hall.

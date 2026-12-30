@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 30
 pov: LILY
 title: "Ash"
-publishDate: 2027-05-24T09:00:00-07:00
+publishDate: 2027-04-23T09:00:00-07:00
 ---
 
 The dormitory door yielded with a gasp of warm air, sharp against the silence and cold of the corridor.

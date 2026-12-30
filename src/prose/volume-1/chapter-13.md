@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 13
 pov: LUCE
 title: "Quarry"
-publishDate: 2027-02-21T09:00:00-08:00
+publishDate: 2027-01-21T09:00:00-08:00
 ---
 
 He can't move at first.

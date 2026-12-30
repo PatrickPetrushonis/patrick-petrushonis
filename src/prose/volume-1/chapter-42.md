@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 42
 pov: LILY
 title: "Sediment"
-publishDate: 2027-08-23T09:00:00-07:00
+publishDate: 2027-07-23T09:00:00-07:00
 ---
 
 She pulled a memory from the stream: shallow, surface-level, someone pressed into a darkened alcove while a patrol swept past. Fear-driven. Survival-focused. Her dark affinity recognized it before she had fully grasped it, the darkness responding at the edges of her form where light would normally define her shape. The Atelier's sensors were sophisticated. Invisibility was detectable in a way obscurity was not. Instead, she would read as another shadow among shadows. Natural enough not to trigger alerts.

@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 17
 pov: LUCE
 title: "Vanguard"
-publishDate: 2027-03-08T09:00:00-08:00
+publishDate: 2027-02-05T09:00:00-08:00
 ---
 
 The gear-up room presses inward, air metallic and stale enough to coat his throat.

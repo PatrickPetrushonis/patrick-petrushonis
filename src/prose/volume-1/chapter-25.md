@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 25
 pov: LILY
 title: "Rupture"
-publishDate: 2027-04-19T09:00:00-07:00
+publishDate: 2027-03-19T09:00:00-07:00
 ---
 
 Lily stood half-in, half-out of the dueling ring, one foot grounded beyond the glyph line. Her sickle hung slack in her grip, chain pooled beside her boot like a discarded mechanism.

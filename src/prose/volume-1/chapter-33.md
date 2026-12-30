@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 33
 pov: LUCE
 title: "Faust"
-publishDate: 2027-06-21T09:00:00-07:00
+publishDate: 2027-05-21T09:00:00-07:00
 ---
 
 After Boom and Sabi leave, the night stretches longer.
