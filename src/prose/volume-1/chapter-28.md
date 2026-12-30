@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 28
 pov: LILY
 title: "Bleeding"
-publishDate: 2027-03-26T09:00:00-07:00
+publishDate: 2027-05-10T09:00:00-07:00
 ---
 
 The mezzanine circled the hall like a silent cloister. Cold mineral, faint. The particular smell of stone that stayed in shadow. Not damp, nor dry, the quality of a surface that held its temperature against everything. She noticed it in the way she noticed architecture: as structure, as given. Every footfall pulled a subtle ripple of light across the frescoed ceiling, marking each traveler's passage as the building recorded their burdens. Empty at the mid-afternoon hour of fire, besides Brie, herself, and the two laughing boys at the far bench.

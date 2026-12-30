@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 39
 pov: LILY
 title: "Ward"
-publishDate: 2027-06-18T09:00:00-07:00
+publishDate: 2027-08-02T09:00:00-07:00
 ---
 
 The Atrium was quieter in the poison hour. Conversation and movement were subdued to whispers and careful footfall.

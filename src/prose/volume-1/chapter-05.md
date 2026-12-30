@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 5
 pov: LILY
 title: "Remnant"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-03T09:00:00-08:00
 ---
 
 Proctors moved forward, dividing first-years. Boys west, girls east. The split had always been coming, but standing at its edge made it real. She processed the distance. Separate wings. Separate halls. Luce, for the first time since Rutsubo, beyond reach.

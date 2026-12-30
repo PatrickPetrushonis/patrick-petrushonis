@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 15
 pov: LILY
 title: "Omen"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-27T09:00:00-08:00
 ---
 
 Faint steps bounced once off the stone before being swallowed by the corridor. Her reflection walked beside her, golden light turning each footfall into evidence against the polished stone.

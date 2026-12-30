@@ -4,7 +4,7 @@ order: 34
 kind: interlude
 act: 2
 title: "Recollection Log: AZ-1002"
-publishDate: 2027-04-23T09:00:00-07:00
+publishDate: 2027-06-07T09:00:00-07:00
 ---
 
 <div class="prose__log">

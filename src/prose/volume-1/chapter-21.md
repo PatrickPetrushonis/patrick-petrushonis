@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 21
 pov: LILY
 title: "Refinement"
-publishDate: 2027-02-05T09:00:00-08:00
+publishDate: 2027-03-22T09:00:00-07:00
 ---
 
 They had not given her time to rest. No debrief, no reflection. Just another corridor, another test without spectators.

@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 37
 pov: LUCE
 title: "Interstice"
-publishDate: 2027-06-04T09:00:00-07:00
+publishDate: 2027-07-19T09:00:00-07:00
 ---
 
 Memory surfaces without an anchor, clarifying nothing.

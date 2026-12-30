@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 48
 pov: LILY
 title: "Solemnity"
-publishDate: 2027-08-20T09:00:00-07:00
+publishDate: 2027-10-04T09:00:00-07:00
 ---
 
 She was not the guide. Just the one being carried.

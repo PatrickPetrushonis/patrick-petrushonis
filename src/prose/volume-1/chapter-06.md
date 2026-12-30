@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 6
 pov: LUCE
 title: "Baubles"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-04T09:00:00-08:00
 ---
 
 Metal cold, the kind that seeps through scratchy blankets and settles in his chest. The blanket smells like the shelter at its most concentrated. Every body that's slept under it, every morning that's started exactly like this. He should be used to it. He is used to it. That's the part that gets him, lying here breathing in something that already knows him better than he knows himself. Luce's eyes open to rusted piping overhead, crooked lines like the city carved into the ceiling.

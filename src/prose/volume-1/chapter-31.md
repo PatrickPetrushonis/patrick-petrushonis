@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 31
 pov: LILY
 title: "Excavation"
-publishDate: 2027-04-16T09:00:00-07:00
+publishDate: 2027-05-31T09:00:00-07:00
 ---
 
 Seamless alloy curved into a chamber with one dim glass pane. Elegant enough to suggest privilege, obscured enough to hide what happened behind it.

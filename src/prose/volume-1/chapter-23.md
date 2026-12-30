@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 23
 pov: LILY
 title: "Furor"
-publishDate: 2027-02-19T09:00:00-08:00
+publishDate: 2027-04-05T09:00:00-07:00
 ---
 
 Lily returned to the Evaluation Annex with the east corridor in her periphery, the western archway already mapped, instincts that ran whether she wanted them to or not. The walls curved in perfect arcs, polished stone that eliminated shadows, beauty that left nowhere to hide. Which was probably the point.

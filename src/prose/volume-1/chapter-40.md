@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 40
 pov: LILY
 title: "Prelude"
-publishDate: 2027-06-25T09:00:00-07:00
+publishDate: 2027-08-09T09:00:00-07:00
 ---
 
 The Grand Hall clock pointed past dark. The dome cycled towards its deepest phase.

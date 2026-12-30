@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 27
 pov: LUCE
 title: "Vigil"
-publishDate: 2027-03-19T09:00:00-07:00
+publishDate: 2027-05-03T09:00:00-07:00
 ---
 
 The sounds, the sights, the smells: it's all wrong, but somehow familiar. The bass hits first, vibration crawling up through Luce's chest before sound registers. The air has texture: burnt cardamom cut with whiskey and acrid chemicals that coat his throat. Inside, polished past the point of accident, the kind of surface that costs enough to stay that way. Everything presses inward: bodies, heat, gold veins threading through black marble that reflects faces back in fractured pieces.

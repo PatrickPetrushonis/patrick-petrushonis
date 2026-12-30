@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 2
 pov: LUCE
 title: "Covenant"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-02T09:00:00-08:00
 ---
 
 Luce breathes through his teeth, trying not to taste it: chemicals and electricity, sharp as copper wiring. His chest tightens before he registers why. The buzz of fluorescents scrapes against his skull. Paper forms slide across metal desks with a sound that makes his teeth ache. Rows of applicants sit rigid, all nerves, and the wrongness of it seeps into his skin like cold water.

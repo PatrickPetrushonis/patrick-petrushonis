@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 19
 pov: LUCE
 title: "Hollow"
-publishDate: 2027-01-22T09:00:00-08:00
+publishDate: 2027-03-14T09:00:00-07:00
 ---
 
 The air tastes wrong. Sweet-rot and chemical, thick enough to sting his nose and throat. No ventilation in this concrete box, just stagnant heat pressing against his lungs.

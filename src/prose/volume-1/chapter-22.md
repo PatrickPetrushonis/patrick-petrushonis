@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 22
 pov: LUCE
 title: "Mercy"
-publishDate: 2027-02-12T09:00:00-08:00
+publishDate: 2027-03-29T09:00:00-07:00
 ---
 
 His chest won't expand right as the Burrows sprawl below, all rusted fire escapes and crumbling overpasses that bleed into each other until street level and the warren underneath become indistinguishable. Chemical stink rises from the lower levels, sharp enough to taste: sewage and rust and vegetation baking in the heat. Long forgotten neon signs flicker to life as they pass, throwing green and red across broken concrete: each color shift making the shadows twitch like they're alive. The alleys stretch endlessly, the blind spots even more so.

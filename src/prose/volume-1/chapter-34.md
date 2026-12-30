@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 34
 pov: LILY
 title: "Vectors"
-publishDate: 2027-05-14T09:00:00-07:00
+publishDate: 2027-06-28T09:00:00-07:00
 ---
 
 Lily stepped out of the infirmary, sterile scent still clinging to her skin. The hallway stretched long and empty beneath cold artificial light, its silence pressing in like held breath. She stood there, thoughts snagged on polished marble and the quiet horror behind that curtain.

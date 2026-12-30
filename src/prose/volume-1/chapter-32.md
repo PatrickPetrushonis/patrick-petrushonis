@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 32
 pov: LILY
 title: "Terror"
-publishDate: 2027-04-30T09:00:00-07:00
+publishDate: 2027-06-14T09:00:00-07:00
 ---
 
 The scream caught in her throat.

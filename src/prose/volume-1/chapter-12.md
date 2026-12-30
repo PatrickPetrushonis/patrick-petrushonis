@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 12
 pov: LILY
 title: "Measure"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-18T09:00:00-08:00
 ---
 
 Two days later, the first formal combat evaluations began. Unlike the simulated war game, this was real.

@@ -4,7 +4,7 @@ order: 54
 kind: epilogue
 act: 3
 title: "Recollection Log: AZ-1003"
-publishDate: 2027-09-10T09:00:00-07:00
+publishDate: 2027-10-25T09:00:00-07:00
 ---
 
 <div class="prose__log">

@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 45
 pov: LILY
 title: "Revelry"
-publishDate: 2027-07-30T09:00:00-07:00
+publishDate: 2027-09-13T09:00:00-07:00
 ---
 
 The gilded staircase curved up to doors of alabaster and gold, veins of luminous filigree shifting beneath the surface like liquid gold. The Dominion emblem marked both doors: the seven winged ouroboros, encircling the great eye.

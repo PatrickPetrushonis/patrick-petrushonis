@@ -6,7 +6,7 @@ act: 3
 chapterNumber: 43
 pov: LILY
 title: "Intrusion"
-publishDate: 2027-07-16T09:00:00-07:00
+publishDate: 2027-08-30T09:00:00-07:00
 ---
 
 The hall outside her room was dim, lit only by the low pulse of white lights woven into the floor. Gold light flared beneath her steps. The change was ambient at this point.

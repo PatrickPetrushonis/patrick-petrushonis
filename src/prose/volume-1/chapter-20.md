@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 20
 pov: LILY
 title: "Threshold"
-publishDate: 2027-01-29T09:00:00-08:00
+publishDate: 2027-03-15T09:00:00-07:00
 ---
 
 The seventh lunar mark stirred winter's first breath through the watchful halls.

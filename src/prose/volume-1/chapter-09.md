@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 9
 pov: LILY
 title: "Premise"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-10T09:00:00-08:00
 ---
 
 Next was philosophy, as though they had been waiting to see how she fought before deciding how she should think.

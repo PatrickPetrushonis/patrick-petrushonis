@@ -6,7 +6,7 @@ act: 1
 chapterNumber: 1
 pov: LUCE
 title: "Illum"
-publishDate: 2027-01-01T09:00:00-08:00
+publishDate: 2027-02-01T09:00:00-08:00
 ---
 
 Today started wrong, or maybe it was yesterday. He has stopped trusting his own chronology. There are gaps in it, clean ones, the kind that suggest removal rather than forgetting. Illum fills them in as best it can. Tonight he stops letting it.

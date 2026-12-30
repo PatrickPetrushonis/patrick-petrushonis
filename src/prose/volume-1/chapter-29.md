@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 29
 pov: LILY
 title: "Judgment"
-publishDate: 2027-04-02T09:00:00-07:00
+publishDate: 2027-05-17T09:00:00-07:00
 ---
 
 The corridor stretched ahead, onyx and empty. Lily's boots struck marble in measured rhythm, each step carrying her deeper into the Atelier's heart. The walls pressed closer with every stride, their sacred radiance dimming as if the building itself held its breath.

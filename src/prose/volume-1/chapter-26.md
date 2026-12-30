@@ -6,7 +6,7 @@ act: 2
 chapterNumber: 26
 pov: LUCE
 title: "Harbinger"
-publishDate: 2027-03-12T09:00:00-08:00
+publishDate: 2027-04-26T09:00:00-07:00
 ---
 
 Pathetic.
