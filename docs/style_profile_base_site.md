@@ -146,11 +146,12 @@ The layout component is `Layout` (`src/layouts/Layout.astro`). The page-section 
 | `.show-nav` | `header.js` (checkbox change) | `#nav-list` | `_header-bar.scss` |
 | `.is-visible` | `scroll.js` (`initScrollThresholdClass`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.selected` | `tabs.js`; markup (hard-coded in `Nonprofit.astro`) | `.tabs__link`, `.panel` | `_tabs.scss` |
+| `.content--center` | `Layout.astro` (`centered` prop); `subscribe.js` (`showSubscribeResult`) | `main.content` | `_sections.scss` |
 | `.button--primary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
 | `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.header-container--slim`, `.button--primary`, `.button--secondary`, `.button--gray`.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.header-container--slim`, `.content--center`, `.button--primary`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 
@@ -171,7 +172,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 
 Markup hooks with no rule: `.content`, `.tabs`.
 
-The `.content` hook wraps the page slot in `Layout.astro`, which adds `.content--center` when a page passes `centered`. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` class wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
+The `.content` hook wraps the page slot in `Layout.astro`, which adds `.content--center` when a page passes `centered`; `utils/subscribe.js` adds it on the subscribe page while it shows an outcome. The `.tabs` hook is the container that `utils/tabs.js` queries. The `.section__container` class wraps `.section__content` in `PageSection.astro`. Brand bars: `_header-bar`, `_theme-toggle`, `_footer`.
 
 ## 12.4 Runtime class names
 

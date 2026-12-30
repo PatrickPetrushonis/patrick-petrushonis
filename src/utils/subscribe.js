@@ -67,7 +67,8 @@ export function initSubscribeForm(formId) {
 }
 
 // Shows the message for the `status` in the page address and hides the form, so a visitor who
-// followed the confirmation link sees the outcome and not an empty form.
+// followed the confirmation link sees the outcome and not an empty form. The outcome is
+// centered in the window with .content--center; the sign-up form is not.
 export function showSubscribeResult(formId, resultId) {
   const form = document.getElementById(formId);
   const result = document.getElementById(resultId);
@@ -76,4 +77,5 @@ export function showSubscribeResult(formId, resultId) {
   if (!RESULT_STATUSES.includes(status)) return;
   result.textContent = result.dataset[status];
   form.hidden = true;
+  form.closest('main')?.classList.add('content--center');
 }

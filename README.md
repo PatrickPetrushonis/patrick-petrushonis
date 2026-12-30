@@ -165,7 +165,7 @@ receives the Contact form, with the same `PUBLIC_CONTACT_FORM_TOKEN`. The choice
 monthly, writing and games, updates and releases) and the messages are in
 `src/config/subscribe.ts`, and `src/utils/subscribe.js` submits the form. The Worker mails a
 confirmation link and adds the address to Resend only after the link is opened; the link returns
-to `/subscribe?status=confirmed`, `invalid` or `error`, and the page shows that outcome. A choice
+to `/subscribe?status=confirmed`, `invalid` or `error`, and the page shows that outcome centered in the window. A choice
 added to the config needs the Worker and the Resend topics changed; the Worker's setup is in its
 README.
 

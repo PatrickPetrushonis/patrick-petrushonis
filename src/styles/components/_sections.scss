@@ -19,10 +19,11 @@
   align-items: stretch;
 }
 
-// Centers a page's single block both ways inside .content, whose height is the viewport less the
-// header and footer that #section-top pads for. initShellPadding publishes their measured
-// heights as --header-height and --footer-height; the fixed variables apply until it does.
-// Layout.astro adds the class when a page passes `centered`.
+// .content--center centers a page's single block both ways inside .content, whose height is the
+// viewport less the header and footer that #section-top pads for. initShellPadding publishes
+// their measured heights as --header-height and --footer-height; the fixed variables apply
+// until it does. Layout.astro adds the class when a page passes `centered`, and
+// utils/subscribe.js adds it when the subscribe page shows an outcome.
 .content--center {
   align-items: center;
   display: flex;
