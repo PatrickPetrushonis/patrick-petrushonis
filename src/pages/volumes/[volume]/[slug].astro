@@ -69,11 +69,17 @@ const support = supportLinks();
         ) : (
           support.length > 0 && (
             <div class="chapter__nav-link--next">
+              Support on{' '}
               {support.map(({ name, href }, index) => (
                 <>
-                  {index > 0 && ' · '}
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    Support on {name}
+                  {index > 0 && ' / '}
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Support on ${name}`}
+                  >
+                    {name}
                   </a>
                 </>
               ))}
