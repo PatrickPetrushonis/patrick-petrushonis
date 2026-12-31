@@ -9,7 +9,7 @@
 # paragraphs, `<em>` for italics and `<hr />` for a scene break, so the rendered page copies into
 # the editor's Chapter Content field) and one schedule table for each --platform: schedule.md
 # (Royal Road: the Title field, release time in --zone, word count and file of each section
-# in reading order), schedule_patreon.md (the same columns for Patreon posts) and
+# in reading order), schedule_patreon.md (the same plus access and act for Patreon) and
 # schedule_ream.md (Ream releases queued chapters on a schedule, so it lists the sections that
 # share a release and a suggested schedule). The publishDate of a section is its public release,
 # the time on the website and Royal Road. Patreon and Ream release the paid track: every section
@@ -256,17 +256,25 @@ def page_of(section):
     return '\n'.join(lines + section.paragraphs + ['</body>', '</html>']) + '\n'
 
 
-def schedule_rows(sections, title_label, release_label, public_label=None):
+def schedule_rows(sections, title_label, release_label, public_label=None, access=False):
     """The table rows of a schedule: a header and one row per section, in reading order. With
-    public_label the table also shows each section's public release."""
+    public_label the table also shows each section's public release; with access it also shows
+    whether the post is open to everyone (its release is its public release) or paid, and its
+    act."""
     extra = f' {public_label} |' if public_label else ''
-    columns = f'| Order | {title_label} | {release_label} |{extra} Words | File |'
-    rows = [columns, '|---|---|---|' + ('---|' if public_label else '') + '---|---|']
+    kept = ' Access | Act |' if access else ''
+    columns = f'| Order | {title_label} | {release_label} |{extra}{kept} Words | File |'
+    rows = [columns, '|---|---|---|' + ('---|' if public_label else '')
+            + ('---|---|' if access else '') + '---|---|']
     for section in sections:
         release = section.release.strftime(STAMP)
         extra = f' {section.public.strftime(STAMP)} |' if public_label else ''
-        rows.append(f'| {section.order} | {section.heading} | {release} |{extra} {section.words} '
-                    f'| {section.name}.html |')
+        kept = ''
+        if access:
+            level = 'Public' if section.release == section.public else 'Paid'
+            kept = f' {level} | {section.act or "-"} |'
+        rows.append(f'| {section.order} | {section.heading} | {release} |{extra}{kept} '
+                    f'{section.words} | {section.name}.html |')
     return rows
 
 
@@ -290,10 +298,13 @@ def schedule_of(sections, volume, zone):
 
 def patreon_schedule_of(sections, volume, zone):
     """The Patreon schedule table in Markdown: one post per section."""
-    rows = schedule_rows(sections, 'Title', 'Publish date', 'Public release')
+    rows = schedule_rows(sections, 'Title', 'Publish date', 'Public release', access=True)
     total = sum(section.words for section in sections)
     head = [f'# Patreon schedule: volume {volume} ({zone.key})', '']
     notes = [
+        '',
+        'Access is Public when the post releases at its public release time and Paid otherwise;',
+        'Act names the collection of the post.',
         '',
         'Every post needs a title. Patreon takes the publish date and time in the time zone of',
         'the device that makes the post, so set the device to the zone above or convert the times',
