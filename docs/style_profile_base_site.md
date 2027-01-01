@@ -128,6 +128,8 @@ The scoped block is `.prose`, in `components/_prose.scss`. Rendered markdown (`<
 
 Chapter metadata is `.chapter__meta` (14px, `text-muted`, centered). Chapter navigation is `.chapter__nav` (three-column grid, `gap: $space-md`, `border-subtle` top rule: previous link, share control, next link). The share control is `.chapter__share` holding `.chapter__share-button` (44px circle, `border` role, `text-muted` icon) as the middle cell of the nav; a `.chapter__meta` status line below the nav takes the text `utils/share.js` writes.
 
+The unreleased sections of a volume are `.chapter-upcoming`: a heading and a `.chapter-upcoming__list` of disabled `.chapter-upcoming__button`s, each with a heading and a release date. A button has a 135deg gradient from `surface` to `border-subtle` for its glass sheen, a `border` edge and `text` on it; the text measures 7.10 in the light theme and 7.77 in the dark theme against the `border-subtle` end, the lower end of the gradient, computed from the §3.2 colors.
+
 ## 11.5 Control sizes
 
 The theme toggle is 42px; return-to-top is 44px; the hamburger (28 × 24px) is exempt, because its size sets `$header-height-mobile` (2.3).
@@ -165,7 +167,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.show-nav`, `.selected`, `.head
 | `_sections` | `.section__container`, `.section__content`, `.section__title`, `.flex__small--alt`, `.content--center`, `.section__content--notice` | Themed |
 | `_about` | `.about__portrait-cell`, `.about__portrait` | Themed |
 | `_tabs` | `.tabs__item`, `.tabs__item--title`, `.tabs__link`, `.tabs__link--title`, `.tabs__row--single`, `.tabs__image`, `.tabs__radio`, `.panel`, `.panel__cover`, `.panel__cover--logo`, `.panel__feed`, `.panel__feed-icon`, `.panel__feed-icon--light`, `.panel__feed-icon--dark` | Brand fill; themed borders |
-| `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list`, `.front__notice`, `.front__cover`, `.front__heading`, `.front__subheading`, `.front__title-page`, `.front__title`, `.front__copyright` | Themed |
+| `_prose` | `.prose`, `.prose__log`, `.chapter__meta`, `.chapter__share`, `.chapter__share-button`, `.chapter__nav`, `.chapter__nav-link--prev`, `.chapter__nav-link--next`, `.chapter-list`, `.chapter-upcoming`, `.chapter-upcoming__list`, `.chapter-upcoming__button`, `.chapter-upcoming__heading`, `.chapter-upcoming__date`, `.front__notice`, `.front__cover`, `.front__heading`, `.front__subheading`, `.front__title-page`, `.front__title`, `.front__copyright` | Themed |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |

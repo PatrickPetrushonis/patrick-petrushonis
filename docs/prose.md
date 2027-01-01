@@ -146,6 +146,8 @@ A chapter's `publishDate` is evaluated at build time, when `npm run build`
 runs or the deploy workflow rebuilds the site. A chapter dated
 tomorrow appears on the first rebuild after that time has passed.
 
+The volume page (`/volumes/N/`) lists each unreleased section of the volume below the chapter list, as a disabled button with the section's heading and its release date and time in Pacific time (`America/Los_Angeles`). Only the heading and the date are built; the text of a section is built once it is released. The dev server lists every section as released, so these buttons appear only in the output of `npm run build`, which `npm run preview` serves.
+
 The deploy workflow rebuilds the site on every push to `main`, on a
 manual `workflow_dispatch` run, and on a `schedule:` trigger that runs at 16:03 and 17:03
 UTC every day from 2027-01-01 to 2027-02-11 and every Friday. A chapter written and committed in

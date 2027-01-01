@@ -132,6 +132,47 @@
   }
 }
 
+// The unreleased sections of a volume, on the volume's table of contents page: a disabled button
+// for each. The gradient from the surface to the subtle border color gives a button its glass
+// sheen in both themes. The button's text states the release date, so the disabled look is not
+// the only sign of the state.
+.chapter-upcoming {
+  margin: $space-lg auto 0;
+  max-width: $prose-measure;
+}
+
+.chapter-upcoming__list {
+  display: grid;
+  gap: $space-sm;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter-upcoming__button {
+  background-image: linear-gradient(135deg, theme(surface), theme(border-subtle));
+  border: 1px solid theme(border);
+  border-radius: $space-xs;
+  color: theme(text);
+  cursor: not-allowed;
+  display: flex;
+  flex-wrap: wrap;
+  font: inherit;
+  gap: $space-xs $space-md;
+  justify-content: space-between;
+  padding: $space-sm $space-md;
+  text-align: left;
+  width: 100%;
+}
+
+.chapter-upcoming__heading {
+  font-weight: 700;
+}
+
+.chapter-upcoming__date {
+  font-size: 14px;
+}
+
 // The front matter of a volume's table of contents page: the advance-review notice, the title
 // page and the copyright page.
 .front__notice {

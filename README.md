@@ -197,7 +197,8 @@ published chapter. The Indie list of `games.ts` shows on `/games` only.
 A volume's optional `front` field holds the advance-review notice, the title
 page lines and the copyright page. The volume's table of contents page
 (`/volumes/N/`) shows them above the chapter list; a volume without `front`
-shows none, so removing the field removes all three.
+shows none, so removing the field removes all three. The unreleased sections of the volume follow
+the chapter list as disabled buttons with their release date and time.
 
 ### Chapters
 

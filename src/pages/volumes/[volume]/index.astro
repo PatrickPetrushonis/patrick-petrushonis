@@ -1,20 +1,29 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PageSection from '../../../components/PageSection.astro';
-import { getPublishedChaptersSorted, chapterHeading, chapterUrl } from '../../../lib/prose.js';
+import {
+  getChaptersByRelease,
+  chapterHeading,
+  chapterUrl,
+  releaseLabel,
+} from '../../../lib/prose.js';
 import { getVolumes } from '../../../lib/volumes.js';
 import { VOLUMES } from '../../../config/writing';
 
 export async function getStaticPaths() {
-  const chapters = await getPublishedChaptersSorted();
-  return getVolumes(chapters).map((volume) => ({
+  const { published, unreleased } = await getChaptersByRelease();
+  return getVolumes(published).map((volume) => ({
     params: { volume: String(volume) },
-    props: { chapters: chapters.filter((c) => c.data.volume === volume) },
+    props: {
+      chapters: published.filter((c) => c.data.volume === volume),
+      // Only the data of an unreleased section is passed on, never its text.
+      upcoming: unreleased.filter((c) => c.data.volume === volume).map(({ data }) => ({ data })),
+    },
   }));
 }
 
 const { volume } = Astro.params;
-const { chapters } = Astro.props;
+const { chapters, upcoming } = Astro.props;
 const entry = VOLUMES.find((item) => item.volume === Number(volume));
 const front = entry?.front;
 ---
@@ -60,5 +69,22 @@ const front = entry?.front;
         </li>
       ))}
     </ul>
+    {upcoming.length > 0 && (
+      <section class="chapter-upcoming" aria-labelledby="chapter-upcoming-title">
+        <h2 id="chapter-upcoming-title">Coming soon</h2>
+        <ul class="chapter-upcoming__list">
+          {upcoming.map(({ data }) => (
+            <li>
+              <button class="chapter-upcoming__button" type="button" disabled>
+                <span class="chapter-upcoming__heading">{chapterHeading(data)}</span>
+                <span class="chapter-upcoming__date">
+                  Releases <time datetime={data.publishDate.toISOString()}>{releaseLabel(data.publishDate)}</time>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </PageSection>
 </Layout>

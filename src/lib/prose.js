@@ -1,24 +1,59 @@
 import { getCollection } from 'astro:content';
 
-// Only chapters whose publishDate has actually passed - a static
-// build has no server to re-check this later, so a chapter dated in
-// the future stays invisible until the site is rebuilt again after
-// that date, not the moment it arrives. The dev server lists every
-// chapter so unreleased ones can be read locally.
-export async function getPublishedChaptersSorted() {
+// Every section of the collection, sorted by volume and then by order.
+async function getSortedEntries() {
   const entries = await getCollection('prose');
   // A wrong loader `base` in content.config.ts gives an empty collection and no error, and every
   // chapter is dated ahead, so an empty result would pass for a correct one.
   if (entries.length === 0) {
     throw new Error('The prose collection holds no entries: check `base` in src/content.config.ts.');
   }
-  const chapters = entries.filter(
-    ({ data }) => import.meta.env.DEV || data.publishDate <= new Date(),
-  );
-  return chapters.sort((a, b) => {
+  return entries.sort((a, b) => {
     if (a.data.volume !== b.data.volume) return a.data.volume - b.data.volume;
     return a.data.order - b.data.order;
   });
+}
+
+// A static build has no server to re-check a date later, so a section dated in the future stays
+// unreleased until the site is rebuilt after that date, not the moment it arrives. The dev server
+// lists every section as released so that unreleased ones can be read locally.
+function isReleased(data, now) {
+  return import.meta.env.DEV || data.publishDate <= now;
+}
+
+// Only the sections whose publishDate has passed.
+export async function getPublishedChaptersSorted() {
+  const now = new Date();
+  return (await getSortedEntries()).filter(({ data }) => isReleased(data, now));
+}
+
+// The released and the unreleased sections of every volume, split by one reading of the clock so
+// that a section is in exactly one of the two lists.
+export async function getChaptersByRelease() {
+  const now = new Date();
+  const entries = await getSortedEntries();
+  return {
+    published: entries.filter(({ data }) => isReleased(data, now)),
+    unreleased: entries.filter(({ data }) => !isReleased(data, now)),
+  };
+}
+
+// A release time as the reader sees it, in the zone the release times are set in:
+// "Fri, Jan 8, 2027, 9:00 AM PST".
+const RELEASE_ZONE = 'America/Los_Angeles';
+const RELEASE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short',
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: RELEASE_ZONE,
+  timeZoneName: 'short',
+});
+
+export function releaseLabel(date) {
+  return RELEASE_FORMAT.format(date);
 }
 
 // Derived from the actual body text, never authored in frontmatter,
