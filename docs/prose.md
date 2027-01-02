@@ -124,8 +124,8 @@ scripts/export_prose.sh 1
 
 ## Platform links
 
-`src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses, each a platform's home page
-until the page of the series is known, and the platform's icon file under `public/app/img/`; without
+`src/config/platforms.ts` holds the Royal Road, Patreon and Ream addresses, each the address of the series
+or of the author's page on the platform, and the platform's icon file under `public/app/img/`; without
 one the icon is a generic outline. The icon files come from each platform's brand kit and are saved by
 hand as `public/app/img/platform-<key>.<extension>` (`royalroad`, `patreon`, `ream`, `goodreads`,
 `github`, `instagram` or `linkedin`), with a white version as `platform-<key>-white.<extension>` for a
@@ -133,7 +133,7 @@ dark background. The footer bar is dark in both themes, so it draws the white fi
 the Writing panel shows the white file in the dark theme. `scripts/list_platform_icons.sh` lists the
 files present in `src/config/platform_icons.ts`, which `platforms.ts` and the footer read; `-n`
 reports without writing, and nothing is downloaded. The Writing panel of volume 1 shows a row
-under the start link: an icon for each platform, then the feed icon. A platform icon is a link
+under the start link: an icon for each platform, then the feed icon, and below the row a line links to eidetus.com. A platform icon is a link
 when its `href` is set and a plain icon when it is empty. The latest released chapter shows "Read ahead on Patreon / Ream" where
 the next-chapter link would be, with a link on each platform name whose `href` is set.
 
